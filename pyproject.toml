@@ -41,6 +41,8 @@ packages = ["src/bitterload"]
 line-length = 100
 target-version = "py312"
 src = ["src"]
+# Exploratory simulations behind the gate specifications; kept as run, not linted.
+extend-exclude = ["analysis"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "N", "W", "SIM", "RUF", "PL"]
