@@ -1,0 +1,52 @@
+# Pea (Pisum sativum) protein isolate as a set of mature chains.
+# Only complete reviewed entries are used for the globulins: P14594 (Legumin B), P05693
+# (Legumin K), P02854 and P02855 (provicilins) and P13919 (convicilin) are sequence fragments.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+# Mixture weights (11S:7S ratio, albumin share) are sampled in the ranking phase, not fixed here.
+name = "pea"
+organism = "Pisum sativum"
+taxon = 3888
+
+[[proteins]]
+accession = "P02857"  # Legumin A: signal 1-21, alpha 22-332, beta 333-517
+class = "legumin"
+sequence_md5 = "833DD09124157E9CA98EF3AF8B43A66D"
+
+[[proteins]]
+accession = "P15838"  # Legumin A2
+class = "legumin"
+sequence_md5 = "7A5B36DBC959D91905272A65DC44DAD6"
+
+[[proteins]]
+accession = "P05692"  # Legumin J
+class = "legumin"
+sequence_md5 = "181AC0DEA7D1B3C03385C8C2FABFFEEA"
+
+[[proteins]]
+accession = "P13918"  # Vicilin; its further in-seed cleavage sites are not annotated as chains
+class = "vicilin"
+sequence_md5 = "F0E73914BDDCB007C754B93B1AE3CE18"
+
+[[proteins]]
+accession = "P13915"  # Convicilin
+class = "convicilin"
+sequence_md5 = "1F27036006235CCCC8CD26F0F92EF590"
+
+[[proteins]]
+accession = "P08688"  # Albumin-2 (PA2)
+class = "albumin"
+sequence_md5 = "3389D818AD24B61103897A477EF793CD"
+
+# Albumin-1. Chain b (PA1b, 37 residues, three disulfides) is a free peptide in the isolate and
+# the bitter compound isolated from pea protein isolate (J. Agric. Food Chem. 2023, 71:7477).
+# The published sequence is residues 27-63 of this unreviewed entry; the reviewed isoforms
+# P62926-P62931 differ from it at several positions.
+[[proteins]]
+accession = "A0A9D5GVC2"
+class = "albumin"
+sequence_md5 = "8ED7714FE880EA17AA747BFE8F737B6F"
+native_peptides = ["Albumin-1 chain b (PA1b)"]
+chains = [
+    { name = "Albumin-1 chain b (PA1b)", start = 27, end = 63 },
+    { name = "Albumin-1 chain a (PA1a)", start = 70, end = 122 },
+]

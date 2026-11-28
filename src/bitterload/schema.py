@@ -1,0 +1,166 @@
+"""Column contracts for the tables that modules exchange.
+
+Stages hand each other DataFrames; these contracts are the interface between them. A stage
+validates what it reads and what it writes, so a wrong unit or a missing column fails at the
+boundary instead of inside a ranking.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass
+from pathlib import Path
+
+import pandas as pd
+
+from bitterload import chem
+
+
+@dataclass(frozen=True)
+class Column:
+    name: str
+    kind: str  # str | float | int | bool
+    nullable: bool = False
+    allowed: tuple[str, ...] = ()
+    peptide: bool = False  # values must be canonical amino-acid sequences
+
+
+@dataclass(frozen=True)
+class Table:
+    name: str
+    columns: tuple[Column, ...]
+    key: tuple[str, ...] = ()
+
+
+# One record per published measurement of a peptide; pooling and de-duplication happen later.
+LABELS = Table(
+    "labels",
+    (
+        Column("peptide", "str", peptide=True),
+        Column("bitter", "bool"),
+        # Human bitter threshold, log10 of mol/L. Empty when only the class is known.
+        Column("log10_threshold_m", "float", nullable=True),
+        # Non-bitter peptides are right-censored: not bitter up to this log10 mol/L.
+        Column("tested_up_to_log10_m", "float", nullable=True),
+        Column("source", "str"),  # dataset name in configs/datasets.toml
+        Column("reference", "str", nullable=True),  # DOI of the original measurement
+        Column(
+            "food_source",
+            "str",
+            allowed=("dairy", "legume", "potato", "cereal", "other", "unspecified"),
+        ),
+        # A: CC BY transcription. B: open repository copy. C: non-commercial, never released.
+        Column("licence_tier", "str", allowed=("A", "B", "C")),
+    ),
+)
+
+# One row per peptide per digestion condition, averaged over replicate digests.
+PEPTIDOME = Table(
+    "peptidome",
+    (
+        Column("substrate", "str"),
+        Column("enzyme", "str"),
+        Column("dh_percent", "float"),
+        Column("peptide", "str", peptide=True),
+        Column("umol_per_g_protein", "float"),
+        # simulated | measured | native (present in the isolate before hydrolysis)
+        Column("origin", "str", allowed=("simulated", "measured", "native")),
+    ),
+    key=("substrate", "enzyme", "dh_percent", "peptide", "origin"),
+)
+
+# The sensory corpus is three tables so that model inputs and measured outcomes stay apart.
+ROLES = ("development", "confirmatory", "secondary", "excluded")
+
+# One row per within-study group: one substrate tasted by one panel on one scale.
+STUDIES = Table(
+    "studies",
+    (
+        Column("study_id", "str"),
+        Column("citation", "str"),
+        Column("doi", "str"),
+        Column("substrate", "str"),
+        Column("n_enzymes", "int"),
+        Column("sensory_tier", "str", allowed=("panel", "etongue")),
+        Column("sensory_method", "str", nullable=True),
+        Column("bitterness_scale", "str", nullable=True),
+        Column("panel_n", "int", nullable=True),
+        # OPA-TCA is OPA on a TCA supernatant: it counts free amino acids and is not a bond count.
+        Column("dh_method", "str", nullable=True, allowed=("OPA", "TNBS", "pH-stat", "OPA-TCA")),
+        Column("dh_method_detail", "str", nullable=True),
+        Column("role", "str", allowed=ROLES),
+        Column("role_reason", "str"),
+    ),
+    key=("study_id",),
+)
+
+# One row per enzyme treatment: everything the model may see.
+TREATMENTS = Table(
+    "treatments",
+    (
+        Column("treatment_id", "str"),
+        Column("study_id", "str"),
+        Column("enzyme_preparation", "str"),  # "none" is the untreated reference
+        Column("supplier", "str", nullable=True),
+        Column("e_s", "str", nullable=True),
+        Column("ph", "str", nullable=True),
+        Column("temperature_c", "str", nullable=True),
+        Column("time_min", "str", nullable=True),
+        Column("dh_percent", "float", nullable=True),
+        Column("notes", "str", nullable=True),
+    ),
+    key=("treatment_id",),
+)
+
+# Measured bitterness on each study's own scale; never comparable across studies.
+OUTCOMES = Table(
+    "outcomes",
+    (
+        Column("treatment_id", "str"),
+        Column("bitterness", "float"),
+        Column("approximate", "bool"),  # read from a figure
+        Column("error", "float", nullable=True),
+        Column("error_kind", "str", nullable=True, allowed=("SD", "SEM")),
+        Column("value_source", "str"),
+    ),
+    key=("treatment_id",),
+)
+
+
+def problems(frame: pd.DataFrame, table: Table) -> list[str]:
+    """Every way a frame breaks its contract; empty when it conforms."""
+    found = []
+    missing = [c.name for c in table.columns if c.name not in frame.columns]
+    if missing:
+        return [f"{table.name}: missing columns {missing}"]
+    for column in table.columns:
+        values = frame[column.name]
+        present = values.dropna()
+        if not column.nullable and len(present) != len(values):
+            found.append(f"{table.name}.{column.name}: {values.isna().sum()} empty value(s)")
+        if column.allowed:
+            bad = sorted(set(present.astype(str)) - set(column.allowed))
+            if bad:
+                found.append(f"{table.name}.{column.name}: values outside {column.allowed}: {bad}")
+        if column.peptide:
+            bad = sorted({p for p in present.astype(str) if not chem.is_canonical(p)})
+            if bad:
+                found.append(f"{table.name}.{column.name}: non-canonical sequences {bad[:5]}")
+        if column.kind in {"float", "int"}:
+            numeric = pd.to_numeric(present, errors="coerce")
+            if numeric.isna().any():
+                found.append(f"{table.name}.{column.name}: non-numeric value(s)")
+    if table.key and frame.duplicated(list(table.key)).any():
+        found.append(f"{table.name}: duplicate rows for key {table.key}")
+    return found
+
+
+def validate(frame: pd.DataFrame, table: Table) -> pd.DataFrame:
+    found = problems(frame, table)
+    if found:
+        raise ValueError("; ".join(found))
+    return frame
+
+
+def read_csv(path: Path, table: Table) -> pd.DataFrame:
+    """Read a committed table; lines starting with # carry provenance and are skipped."""
+    return validate(pd.read_csv(path, comment="#"), table)

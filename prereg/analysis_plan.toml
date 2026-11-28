@@ -1,0 +1,64 @@
+# Confirmatory analysis plan. Every choice here is fixed before confirmatory outcomes are read:
+# `bitterload prereg lock` hashes this file together with the prediction file, and the corpus
+# module releases sealed outcomes only while both are unchanged.
+# status moves draft -> frozen when Phase 4 ends. Entries marked "set in phase N" are filled then.
+status = "draft"
+
+[question]
+primary = "Does predicted bitter load rank proteases within a study in agreement with measured hydrolysate bitterness, beyond what degree of hydrolysis alone explains?"
+
+[corpus]
+# A study group qualifies as confirmatory when it has at least five distinct single-enzyme
+# preparations of model class a or b on one substrate, trained-panel bitterness, and DH by a
+# bond-counting method (OPA, TNBS or pH-stat). Roles are recorded in data/curated/corpus/studies.csv.
+min_enzymes_per_study = 5
+min_studies = 3
+dh_methods = ["OPA", "TNBS", "pH-stat"]
+sensory_tier = "panel"
+development_studies = ["meinlschmidt2016", "sun2022"]  # never enter the confirmatory pool
+
+[unit_of_analysis]
+unit = "enzyme preparation within study"
+time_series_rule = "the longest hydrolysis time reported for each enzyme"
+dh_input = "each treatment's reported DH, converted to a bond fraction with the study's own h_tot"
+reference_rows = "untreated isolate is excluded from rank statistics and kept as the baseline of the native-compound term"
+
+[objective]
+primary_aggregation = "sum_dot"
+sensitivity_aggregations = ["sum_dot_suprathreshold", "max_dot", "sum_log1p_dot", "sum_sqrt_dot"]
+tasting_concentration = "each study's stated protein g/L; soluble fraction 1.0 unless the study tasted a supernatant"
+out_of_domain = "bounded: zero and worst-case threshold for the peptide's length stratum; an ordering is claimed only if it holds at both bounds"
+free_amino_acids = "included as a separate term and reported with and without"
+native_compounds = "PA1b held constant across enzymes with a wide prior; reported with and without"
+
+[test]
+# Tested in this order; the second is estimation, not a second chance at significance.
+primary = "partial Spearman of bitter load against bitterness given DH, pooled as T = sum_j sqrt(n_j - 1) * rho_j"
+null_distribution = "permutation of enzyme labels, applied consistently across studies that share an enzyme"
+alpha_one_sided = 0.025
+estimate = "Fisher-z random effects with Hartung-Knapp-Sidik-Jonkman interval"
+underpowered_rule = "below min_studies the pooled statistic is reported as an estimate with its interval and no pass or fail is claimed"
+
+[comparators]
+# Every one is scored on the same treatments; the model must beat the first to claim anything.
+hydrolysate_level = [
+    "DH only",
+    "bitter load with thresholds that depend on peptide length only",
+    "abundance-weighted Q-value",
+    "fraction of cuts leaving F, L, Y, W, I or V at P1",
+    "composition-matched shuffled substrate",
+    "length-matched random fragments",
+    "complete digestion",
+    "free amino acids only",
+]
+
+[frozen_in_phase_2]
+threshold_predictor = "set in phase 2"
+splits = "leave-study-out over reference groups, food-source holdout, strata of 2, 3, 4-7 and 8+ residues"
+conformal_alpha = "set in phase 2"
+domain_cutoffs = "set in phase 2"
+
+[frozen_in_phase_3]
+enzyme_definitions = "configs/enzymes.toml at the locked commit"
+mechanism = "set in phase 3: one-by-one, zipper, or the fitted intact-protein fraction"
+substrate_composition = "set in phase 3: 11S:7S ratio and albumin share with ranges"

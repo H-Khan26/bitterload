@@ -1,0 +1,26 @@
+# Source: Rohrl et al. J Agric Food Chem 2026;74:1357-1366. doi:10.1021/acs.jafc.5c10819. PMC12814519 (CC-BY 4.0). Table 3 "Bitter Threshold Concentrations [umol/L] of the Newly Identified Peptides".
+# Thresholds: triangle tests, 1 mmol/L start, 1:2 dilutions in water pH 5.5; panel average of individual geometric means. Hydrolysate KH4 (commercial, Solabia; producing enzyme stated as unknown). No pea peptides in this paper.
+# Transcribed from the paper; check a row against its source before relying on it.
+sequence,bitter_threshold_umol_per_L
+VDDDKDFLPF,108.0
+DDKDFLPF,707.0
+LVLPE,250.0
+IPFY,63.0
+ALL,412.4
+ALI,353.6
+AIL,125.0
+AII,134.0
+PAF,48.0
+LTL,88.4
+ITL,88.4
+ITI,354.0
+LTI,237.9
+ELW,222.7
+LLI,311.7
+LIL,136.3
+LII,295.3
+III,176.8
+IIL,176.8
+ILL,94.7
+ILI,292.7
+LLL,200.5

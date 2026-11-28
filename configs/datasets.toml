@@ -1,0 +1,119 @@
+# Every external file the project reads. `bitterload data status` shows what is present.
+#   open       fetched from its URL into data/raw/<name>/ and pinned by SHA-256
+#   curated    transcribed from a paper, committed under data/curated/<name>/ (git is the pin)
+#   restricted needs permission or a manual download; placed under data/restricted/<name>/
+# used_in names the plan phase that reads the dataset.
+
+# ---- Bitter-peptide labels -------------------------------------------------------------------
+
+[datasets.bps-dump]
+title = "BPS-1000 curated table as deposited with the de novo design paper (1044 rows, 430 thresholds)"
+access = "open"
+licence = "MIT (repository). The BPS-1000 website asks for written permission before systematic reuse: confirm with Leibniz-LSB before redistributing anything derived from it."
+source = "https://github.com/DiPizio-Lab/bitter-peptide-design (commit 2c48980); Steuer et al., npj Sci. Food 2026, doi 10.1038/s41538-026-00942-0"
+used_in = ["phase-2"]
+files = [
+    { name = "BPS_20AUG_all.csv", url = "https://raw.githubusercontent.com/DiPizio-Lab/bitter-peptide-design/2c48980c8ebd197b5b6915efef3c69c8e44987eb/data/BPS_20AUG_all.csv", sha256 = "b02047ea5b045ae3c27c5ec108bb3e2f0a118df984a4769e2515bb909c85aa0f" },
+    { name = "BPS1000.csv", url = "https://raw.githubusercontent.com/DiPizio-Lab/bitter-peptide-design/2c48980c8ebd197b5b6915efef3c69c8e44987eb/data/BPS1000.csv", sha256 = "89fe7655aa9fde3825b61c2bcebb5cf358f5b7a822fda89a1a5077ae435ef49e" },
+    { name = "Bitterpeptides.csv", url = "https://raw.githubusercontent.com/DiPizio-Lab/bitter-peptide-design/2c48980c8ebd197b5b6915efef3c69c8e44987eb/data/Bitterpeptides.csv", sha256 = "a7d5e3b1836674113b722c4c9ad0b51734adc8e38ae83a519e7e3d5dee83aeb3" },
+]
+
+[datasets.xu-chung2019]
+title = "Bitter thresholds of 123 di-, tri- and tetrapeptides, as log(1/T) with T in mol/L"
+access = "curated"
+licence = "CC BY 4.0"
+source = "Xu & Chung, Molecules 2019, 24(15):2846, doi 10.3390/molecules24152846, supplementary tables"
+used_in = ["phase-2"]
+files = [{ name = "thresholds.csv" }]
+
+[datasets.rohrl2026]
+title = "Bitter thresholds of 22 potato hydrolysate peptides (48-707 umol/L)"
+access = "curated"
+licence = "CC BY 4.0"
+source = "Rohrl et al., J. Agric. Food Chem. 2026, 74:1357, doi 10.1021/acs.jafc.5c10819, Table 3"
+used_in = ["phase-2"]
+files = [{ name = "thresholds.csv" }]
+
+[datasets.btp]
+title = "BTP640 and BTP720 classification benchmarks with their published train/test splits"
+access = "open"
+licence = "No data licence stated; benchmarking only, never redistributed. Negatives in BTP640 were sampled from BIOPEP and never tasted."
+source = "https://github.com/cbbl-skku-org/xBitterT5 (commit b8d29c0, repository Apache-2.0)"
+used_in = ["phase-2"]
+files = [
+    { name = "btp640_train.csv", url = "https://raw.githubusercontent.com/cbbl-skku-org/xBitterT5/b8d29c0c0b276b96f7bd78c43b8dc75dcda95f1a/data/BTP640/train.csv", sha256 = "807729543fd9948315ef53dde73be8e49de707427f4f50eaf5dbce9e01328fed" },
+    { name = "btp640_test.csv", url = "https://raw.githubusercontent.com/cbbl-skku-org/xBitterT5/b8d29c0c0b276b96f7bd78c43b8dc75dcda95f1a/data/BTP640/test.csv", sha256 = "e184a8b068a0bde9f51c1a24f0930424c5c22dd9d53535b78f8027fd2e3d75b9" },
+    { name = "btp720_train.csv", url = "https://raw.githubusercontent.com/cbbl-skku-org/xBitterT5/b8d29c0c0b276b96f7bd78c43b8dc75dcda95f1a/data/BTP720/train.csv", sha256 = "dcaa60e4225d960968c7950151418840d637ff2929a6805e9fb9290b43fe61aa" },
+    { name = "btp720_test.csv", url = "https://raw.githubusercontent.com/cbbl-skku-org/xBitterT5/b8d29c0c0b276b96f7bd78c43b8dc75dcda95f1a/data/BTP720/test.csv", sha256 = "892935544b54eed2ee70b60b053fd8f7ebf9bf9d0a00baa6e999991bc7586d94" },
+]
+
+[datasets.kuhfeld2023]
+title = "Cheese-derived bitter peptides: 226 peptides, 70 with thresholds"
+access = "restricted"
+licence = "Article CC BY 4.0; the supplement needs a manual browser download"
+source = "Kuhfeld et al., Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792"
+used_in = ["phase-2"]
+
+[datasets.igf-pea]
+title = "Pea and potato hydrolysate peptides with human thresholds (38 peptides; 22 potato rows are public)"
+access = "restricted"
+licence = "Final report on request from the TUM Chair of Food Chemistry"
+source = "IGF project 01IF21916N, https://fei-bonn.de/download/01if21916n.projekt"
+used_in = ["phase-2"]
+
+# ---- Sensory corpus --------------------------------------------------------------------------
+
+[datasets.corpus]
+title = "Enzyme treatments with measured hydrolysate bitterness: 13 study groups, 189 treatments"
+access = "curated"
+licence = "Numbers transcribed from the cited papers and datasets; each study's licence is in the plan"
+source = "See data/curated/corpus/studies.csv for the citation and DOI of each group"
+used_in = ["phase-1", "phase-5"]
+files = [{ name = "studies.csv" }, { name = "treatments.csv" }, { name = "outcomes.csv" }]
+
+[datasets.garcia-arteaga2020]
+title = "Eleven proteases on pea protein isolate: composition, functionality and sensory tables (PDF)"
+access = "open"
+licence = "CC BY 4.0"
+source = "Mendeley Data, doi 10.17632/ddf6tpn2vb.2; paper doi 10.1016/j.ifset.2020.102449"
+used_in = ["phase-1"]
+files = [
+    { name = "Datasets_14022020.pdf", url = "https://data.mendeley.com/public-files/datasets/ddf6tpn2vb/files/f4c739e3-2d44-4dcc-9dad-d4e2a74761c1/file_downloaded", sha256 = "d836fdf0f02e3bbcf611fb036289537f8c1226a571f18ea48f1d809de335fb60" },
+]
+
+# ---- Digestion calibration -------------------------------------------------------------------
+
+[datasets.pxd034139]
+title = "Potato protein hydrolysed with Alcalase, Neutrase, Flavourzyme and trypsin at three doses: identified peptides with intensities"
+access = "open"
+licence = "CC0 (PRIDE); paper CC BY"
+source = "PRIDE PXD034139; Gregersen Echers et al., Food Hydrocolloids 137:108299"
+used_in = ["phase-3"]
+files = [
+    { name = "peptides.txt", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/peptides.txt", sha256 = "223f6afc33ab98ead3840aeb90232b4a34bf026e20b4d223999b3a672a3c6ae8" },
+    { name = "sdrf.tsv", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/PXD034139_community_annotated.sdrf.tsv", sha256 = "7aec4dd3f12a3b27fd36d4fee0c3cd7d63d7dcaa10d2b0c6392056f73ac17673" },
+]
+
+[datasets.merops]
+title = "MEROPS substrate cleavage collection (108,180 cleavages with P4-P4' residues)"
+access = "open"
+licence = "EMBL-EBI terms of use"
+source = "MEROPS release 12.5, https://ftp.ebi.ac.uk/pub/databases/merops/current_release/database_files/"
+used_in = ["phase-3"]
+files = [
+    { name = "Substrate_search.txt", url = "https://ftp.ebi.ac.uk/pub/databases/merops/current_release/database_files/Substrate_search.txt", sha256 = "a42b67a58666b5a61c94bfeb92dd66dc89116ea4d7926b3131280771ac640ec2" },
+]
+
+[datasets.deng2018]
+title = "Trypsin on alpha-lactalbumin, beta-casein and beta-lactoglobulin: peptide concentrations in uM at five DH points"
+access = "curated"
+licence = "Thesis, copyright retained: transcribe for analysis, do not redistribute"
+source = "Deng, Towards predicting enzymatic protein hydrolysis (2018), Annex 3.4, 4.5, 4.6, https://edepot.wur.nl/429305"
+used_in = ["phase-3"]
+
+[datasets.butre2014]
+title = "Glu/Asp-specific Bacillus licheniformis protease on whey protein isolate: peptide concentrations in uM"
+access = "curated"
+licence = "Thesis, copyright retained: transcribe for analysis, do not redistribute"
+source = "Butre, Introducing enzyme selectivity as a quantitative parameter (2014), Annex 3 and 4, https://edepot.wur.nl/311399"
+used_in = ["phase-3"]

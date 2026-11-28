@@ -1,0 +1,27 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Fetched and derived data: rebuilt from configs/datasets.toml and the pipeline
+data/raw/**
+data/restricted/**
+data/interim/**
+data/processed/**
+!data/**/.gitkeep
+
+# Run outputs: summaries (run.json, *.csv, *.json) are committed, bulky artefacts are not
+results/**/*.parquet
+results/**/*.npy
+results/**/*.npz
+results/**/*.pt
+results/**/cache/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,70 @@
+# Soy (Glycine max) protein isolate as a set of mature chains. All reviewed glycinin and
+# beta-conglycinin entries are complete. P0DO15 (alpha subunit 2) has the same sequence as
+# P0DO16 and is left out. sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+# Mixture weights (11S:7S ratio, albumin share) are sampled in the ranking phase, not fixed here.
+name = "soy"
+organism = "Glycine max"
+taxon = 3847
+
+[[proteins]]
+accession = "P04776"  # Glycinin G1 (A1a, Bx)
+class = "glycinin"
+sequence_md5 = "D248EC16BDBF6155120C3F118B81E840"
+
+[[proteins]]
+accession = "P04405"  # Glycinin G2 (A2, B1a)
+class = "glycinin"
+sequence_md5 = "017054BBF0C9E309081AB4C120C0C4C2"
+
+[[proteins]]
+accession = "P11828"  # Glycinin G3 (A1b, B2)
+class = "glycinin"
+sequence_md5 = "DB7EC98CB04DFDA7D31C518B3DB816D3"
+
+[[proteins]]
+accession = "P02858"  # Glycinin G4 (A5, A4, B3)
+class = "glycinin"
+sequence_md5 = "64C1C746E2D2803294E514C3732264B9"
+
+[[proteins]]
+accession = "P04347"  # Glycinin G5 (A3, B4)
+class = "glycinin"
+sequence_md5 = "D9BB77BCF9DA40911AEEE35C06716187"
+
+[[proteins]]
+accession = "P0DO16"  # Beta-conglycinin alpha subunit
+class = "conglycinin"
+sequence_md5 = "C00B08E5237A559D14EC9C415F2B70CC"
+
+[[proteins]]
+accession = "P11827"  # Beta-conglycinin alpha' subunit
+class = "conglycinin"
+sequence_md5 = "9F3577D151DF76EB92C10438F447BBA2"
+
+[[proteins]]
+accession = "P25974"  # Beta-conglycinin beta subunit 1
+class = "conglycinin"
+sequence_md5 = "1483CDA7727B5461692780338512B642"
+
+[[proteins]]
+accession = "F7J077"  # Beta-conglycinin beta subunit 2
+class = "conglycinin"
+sequence_md5 = "C333FC58C17D65CD98F3E2C658B3A556"
+
+# Albumin-1: chain b (leginsulin) is the soy counterpart of pea PA1b.
+[[proteins]]
+accession = "Q39837"
+class = "albumin"
+sequence_md5 = "0AB231ED46247681AD66355C51E2EE48"
+native_peptides = ["Albumin-1 chain b"]
+
+[[proteins]]
+accession = "P19594"  # 2S albumin
+class = "albumin"
+sequence_md5 = "C76FE93CD14DA646422770C88A2C3526"
+
+# Kunitz trypsin inhibitor A: part of the substrate and an inhibitor of serine proteases.
+[[proteins]]
+accession = "P01070"
+class = "inhibitor"
+sequence_md5 = "4D84635F3BC812CF4B3B20D0855AAD1F"

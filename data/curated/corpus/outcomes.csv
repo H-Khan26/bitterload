@@ -1,0 +1,191 @@
+# Measured bitterness per treatment, on each study's own scale. approximate = read from a figure.
+treatment_id,bitterness,approximate,error,error_kind,value_source
+garcia-arteaga2020:01,3.0,false,2.4,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:02,2.7,false,2.1,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:03,2.7,false,2.5,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:04,3.7,false,3.0,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:05,2.4,false,2.1,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:06,6.7,false,1.7,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:07,6.5,false,1.9,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:08,3.5,false,2.5,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:09,2.2,false,1.7,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:10,6.5,false,1.8,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:11,5.4,false,2.1,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:12,2.5,false,2.1,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:13,2.2,false,1.5,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:14,2.7,false,2.3,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:15,3.1,false,1.9,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:16,4.3,false,2.7,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:17,6.4,false,1.8,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:18,2.4,false,2.3,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:19,2.5,false,1.4,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:20,2.6,false,2.0,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:21,3.7,false,1.3,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:22,3.5,false,2.2,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+garcia-arteaga2020:23,2.4,false,2.1,SD,dataset file v2_Datasets_14022020.pdf Table C-1 (identical in v1 file)
+meinlschmidt2016:01,2.8,false,0.9,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:02,8.7,false,1.4,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:03,8.6,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:04,9.2,false,0.8,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:05,9.2,false,1.1,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:06,4.5,false,1.2,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:07,4.7,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:08,6.9,false,1.2,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:09,7.6,false,1.7,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:10,6.8,false,1.7,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:11,6.3,false,1.7,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:12,7.0,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:13,7.7,false,1.8,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:14,4.1,false,1.2,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:15,4.5,false,1.4,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:16,4.3,false,1.8,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:17,2.1,false,1.7,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:18,4.4,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:19,4.5,false,1.4,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:20,7.0,false,1.2,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:21,7.1,false,0.9,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:22,3.5,false,1.3,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:23,4.0,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:24,3.8,false,1.8,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:25,3.9,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:26,4.3,false,1.4,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:27,4.8,false,1.1,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:28,3.1,false,1.1,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:29,3.1,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:30,3.3,false,1.5,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:31,3.3,false,1.9,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:32,3.0,false,1.1,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:33,3.0,false,1.2,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:34,6.4,false,1.1,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:35,4.4,false,1.6,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:36,5.4,false,1.6,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:37,6.4,false,1.7,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:38,2.7,false,1.9,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:39,4.5,false,1.6,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:40,4.6,false,1.8,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:41,5.5,false,1.3,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:42,3.3,false,1.0,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:43,6.2,false,1.1,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:44,4.4,false,1.3,SD,Table 1 (DH) and Table 2 (bitterness)
+meinlschmidt2016:45,6.1,false,1.3,SD,Table 1 (DH) and Table 2 (bitterness)
+sun2022:01,0.65,false,,,Results text
+sun2022:02,2.85,true,,,Figure 1 read by eye (approximate)
+sun2022:03,4.38,false,,,Results text
+sun2022:04,0.59,false,,,Results text
+sun2022:05,2.15,true,,,Figure 1 read by eye (approximate)
+sun2022:06,3.4,false,,,Results text
+daher2020:01,5.68,false,1.24,SD,Table 1
+daher2020:02,5.01,false,1.58,SD,Table 1
+daher2020:03,3.31,false,1.84,SD,Table 1
+daher2020:04,4.81,false,1.58,SD,Table 1
+daher2020:05,4.58,false,1.74,SD,Table 1
+daher2020:06,4.78,false,1.71,SD,Table 1
+daher2020:07,4.67,false,1.58,SD,Table 1
+daher2020:08,4.33,false,1.64,SD,Table 1
+daher2020:09,4.5,false,1.71,SD,Table 1
+daher2020:10,5.1,false,1.64,SD,Table 1
+daher2020:11,4.57,false,1.59,SD,Table 1
+daher2020:12,3.37,false,1.43,SD,Table 1
+daher2020:13,3.47,false,1.39,SD,Table 1
+daher2020:14,4.77,false,1.56,SD,Table 1
+daher2020:15,4.3,false,1.75,SD,Table 1
+daher2020:16,3.33,false,1.41,SD,Table 1
+garcia-arteaga2022:01,38,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+garcia-arteaga2022:02,35,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+garcia-arteaga2022:03,28,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+garcia-arteaga2022:04,60,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+garcia-arteaga2022:05,63,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+garcia-arteaga2022:06,43,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+garcia-arteaga2022:07,41,true,,,Figure 4 read by eye (approximate); sums reproduce exactly from raw ranks in Mendeley RawData.pdf Table 7; DH from Table 5
+cui2021:01,4.88,false,0.46,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:02,8.22,false,0.05,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:03,8.4,false,0.04,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:04,8.25,false,0.08,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:05,8.14,false,0.12,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:06,8.41,false,0.29,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:07,8.11,false,0.38,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:08,6.48,false,0.5,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:09,6.42,false,0.51,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:10,6.32,false,0.68,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:11,6.18,false,0.74,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:12,6.36,false,0.12,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:13,6.5,false,0.04,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:14,7.71,false,0.08,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:15,7.57,false,0.03,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:16,7.47,false,0.28,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:17,7.18,false,0.14,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:18,7.39,false,0.12,SD,Table 1 (DH) and Table 3 (e-tongue)
+cui2021:19,7.14,false,0.36,SD,Table 1 (DH) and Table 3 (e-tongue)
+rohrl2026:01,1.9,true,,,Results text (Figure 1 ~1.85)
+rohrl2026:02,3.2,false,,,Results text
+rohrl2026:03,3.55,true,,,Figure 1 read by eye (approximate)
+rohrl2026:04,3.75,true,,,Figure 1 read by eye (approximate)
+rohrl2026:05,4.3,false,,,Results text
+schlegel2019:01,1.1,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:02,7.2,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:03,0.9,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:04,1.1,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:05,1.3,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:06,0.7,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:07,2.4,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:08,0.5,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:09,2.0,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2019:10,0.8,false,,,"Table 3 (DH) and Table 6 (bitter, median)"
+schlegel2020:01,1.9,false,,,text (bitterness 1.9) and Table 3
+schlegel2020:02,4.15,true,2.7,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:03,5.3,true,2.6,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:04,3.55,true,2.9,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:05,3.35,true,2.5,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:06,5.7,false,1.85,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:07,1.2,false,1.05,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:08,3.75,true,2.6,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:09,4.1,true,2.55,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:10,3.3,true,2.9,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:11,4.35,true,2.9,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:12,5.0,true,2.8,SD,Figure 4 read by eye (approximate); DH Table 3
+schlegel2020:13,2.1,false,1.75,SD,Figure 4 read by eye (approximate); DH Table 3
+grossmann2021-soy:01,0.45,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-soy:02,1.68,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-soy:03,1.79,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-soy:04,1.12,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-soy:05,0.84,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-soy:06,0.57,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-soy:07,2.4,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:01,0.95,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:02,1.6,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:03,1.19,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:04,1.25,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:05,0.89,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:06,0.66,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-pea:07,2.07,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:01,1.36,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:02,1.19,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:03,1.42,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:04,0.96,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:05,0.77,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:06,1.07,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+grossmann2021-canola:07,2.72,true,,,"dissertation reprint of the article (Hohenheim repository), page 79: Figure 3 bar heights measured from the embedded image (approximate); DH Table 1"
+nongonierma2017:01,11.6,false,,,Table 1
+nongonierma2017:02,12.6,false,3.3,SEM,Table 1
+nongonierma2017:03,12.8,false,2.9,SEM,Table 1
+nongonierma2017:04,35.4,false,4.3,SEM,Table 1
+nongonierma2017:05,67.4,false,4.9,SEM,Table 1
+nongonierma2017:06,70.8,false,3.9,SEM,Table 1
+nongonierma2017:07,66.8,false,4.8,SEM,Table 1
+nongonierma2017:08,11.7,false,,,Table 1
+nongonierma2017:09,18.8,false,3.9,SEM,Table 1
+nongonierma2017:10,31.5,false,3.1,SEM,Table 1
+nongonierma2017:11,79.6,false,4.7,SEM,Table 1
+nongonierma2017:12,66.0,false,4.8,SEM,Table 1
+nongonierma2017:13,14.4,false,,,Table 1
+nongonierma2017:14,20.0,false,3.4,SEM,Table 1
+nongonierma2017:15,22.9,false,4.1,SEM,Table 1
+nongonierma2017:16,20.6,false,3.4,SEM,Table 1
+nongonierma2017:17,25.7,false,2.9,SEM,Table 1
+nongonierma2017:18,25.7,false,4.2,SEM,Table 1
+nongonierma2017:19,18.7,false,,,Table 1
+nongonierma2017:20,16.1,false,3.3,SEM,Table 1
+nongonierma2017:21,21.4,false,4.5,SEM,Table 1
+nongonierma2017:22,24.2,false,3.8,SEM,Table 1
+nongonierma2017:23,39.5,false,6.0,SEM,Table 1
+nongonierma2017:24,54.5,false,6.7,SEM,Table 1

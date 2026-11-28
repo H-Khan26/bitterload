@@ -1,0 +1,193 @@
+# Enzyme preparations as the simulator sees them. A commercial preparation is a product, not an
+# enzyme: each entry lists its constituent activities and how well each can be modelled.
+#
+# model_class
+#   a  specificity taken from a cited profile (MEROPS matrix or a kinetic study)
+#   b  constituents known, weights fitted: a starting rule here, refined on peptidomics
+#   c  constituents or specificity not established; not simulated until they are
+#
+# rule keys (residues are one-letter codes; a cut is between P1 and P1')
+#   p1, p2, p1_prime            residues that make a site
+#   block_p1_prime, block_p2_prime   residues that veto a site
+#   exo = "aminopeptidase"      removes the N-terminal residue
+#   exo = "dipeptidyl"          removes an N-terminal dipeptide; p1 is its second residue
+# merops = [all cleavages, non-synthetic cleavages, distinct protein substrates] in the
+# MEROPS bulk file dated 2023-02-22.
+
+[trypsin]
+label = "Trypsin"
+model_class = "a"
+aliases = ["trypsin", "pancreatic trypsin"]
+note = "Pancreatic preparations such as PTN 6.0 S carry chymotrypsin side activity."
+[[trypsin.components]]
+name = "trypsin"
+merops_id = "S01.151"
+merops = [22991, 22957, 4462]
+rule = { p1 = "KR", block_p1_prime = "P" }
+source = "MEROPS; Deng et al. 2018 Process Biochem. 65:81 (charged P2 or P2' slows hydrolysis)"
+
+[chymotrypsin]
+label = "Chymotrypsin"
+model_class = "a"
+aliases = ["chymotrypsin"]
+[[chymotrypsin.components]]
+name = "chymotrypsin"
+merops_id = "S01.001"
+merops = [1059, 1032, 322]
+rule = { p1 = "YFWL", block_p1_prime = "P" }
+source = "MEROPS; Y, F, W far above L"
+
+[pepsin]
+label = "Pepsin"
+model_class = "a"
+aliases = ["pepsin"]
+[[pepsin.components]]
+name = "pepsin A"
+merops_id = "A01.001"
+merops = [970, 928, 31]
+rule = { p1 = "FLMY" }
+source = "MEROPS; Vreeke et al. 2023 Process Biochem. 134:351 (40 of 122 bonds of alpha-lactalbumin cut)"
+
+[alcalase]
+label = "Alcalase 2.4L"
+model_class = "b"
+aliases = ["alcalase"]
+[[alcalase.components]]
+name = "subtilisin Carlsberg"
+merops_id = "S08.001"
+merops = [43, 37, 10]
+rule = { p1 = "FWYMLASK" }
+source = "Doucet et al. 2003 J. Agric. Food Chem. (130 peptides)"
+[[alcalase.components]]
+name = "glutamyl endopeptidase BL"
+merops_id = "S01.271"
+merops = [72, 46, 3]
+rule = { p1 = "ED" }
+source = "Svendsen & Breddam 1992 (Glu-Xaa far above Asp-Xaa)"
+
+[neutrase]
+label = "Neutrase 0.8L"
+model_class = "b"
+aliases = ["neutrase"]
+[[neutrase.components]]
+name = "bacillolysin"
+merops_id = "M04.014"
+merops = [41, 17, 2]
+rule = { p1_prime = "ILVF", block_p2_prime = "P" }
+source = "thermolysin (M04.001) used as the specificity proxy"
+
+[corolase-7089]
+label = "Corolase 7089"
+model_class = "b"
+aliases = ["corolase 7089"]
+[[corolase-7089.components]]
+name = "Bacillus subtilis neutral endopeptidase"
+merops_id = "M04.014"
+merops = [41, 17, 2]
+rule = { p1_prime = "ILVF", block_p2_prime = "P" }
+source = "Meinlschmidt et al. 2016 for the organism; thermolysin proxy"
+
+[corolase-2ts]
+label = "Corolase 2TS"
+model_class = "b"
+aliases = ["corolase 2ts"]
+[[corolase-2ts.components]]
+name = "Bacillus stearothermophilus endopeptidase"
+merops_id = "M04.018"
+merops = [5, 1, 1]
+rule = { p1_prime = "ILVF", block_p2_prime = "P" }
+source = "Meinlschmidt et al. 2016 for the organism; MEROPS id inferred; thermolysin proxy"
+
+[protamex]
+label = "Protamex"
+model_class = "b"
+aliases = ["protamex"]
+note = "Composition is proprietary; the subtilisin to neutral-protease ratio is a fitted parameter."
+[[protamex.components]]
+name = "Bacillus licheniformis subtilisin"
+merops_id = "S08.001"
+merops = [43, 37, 10]
+rule = { p1 = "FWYMLASK" }
+source = "Meinlschmidt et al. 2016 for the organisms"
+[[protamex.components]]
+name = "Bacillus amyloliquefaciens neutral protease"
+merops_id = "M04.014"
+merops = [41, 17, 2]
+rule = { p1_prime = "ILVF", block_p2_prime = "P" }
+source = "thermolysin proxy"
+
+[flavourzyme]
+label = "Flavourzyme 1000L"
+model_class = "b"
+aliases = ["flavourzyme"]
+note = "Endo pass, then an exo pass on its products; both extents are fitted parameters."
+[[flavourzyme.components]]
+name = "oryzin (alkaline protease ALP1)"
+merops_id = "S08.053"
+merops = [3, 0, 0]
+rule = { p1 = "FWYMLASK" }
+source = "Merz et al. 2015 J. Agric. Food Chem. 63:5682 (abstract); subtilisin-type starting rule"
+[[flavourzyme.components]]
+name = "leucine aminopeptidase"
+merops_id = "M28.022"
+rule = { exo = "aminopeptidase" }
+source = "Merz et al. 2015 (abstract)"
+[[flavourzyme.components]]
+name = "dipeptidyl peptidase IV"
+merops_id = "S09.008"
+rule = { exo = "dipeptidyl", p1 = "P" }
+source = "Merz et al. 2015 (abstract)"
+
+[papain]
+label = "Papain"
+model_class = "b"
+aliases = ["papain"]
+[[papain.components]]
+name = "papain"
+merops_id = "C01.001"
+merops = [89, 29, 6]
+rule = { p2 = "VLIFYW" }
+source = "Choe et al. 2006 J. Biol. Chem. (hydrophobic P2 is the main determinant)"
+
+[bromelain]
+label = "Bromelain"
+model_class = "b"
+aliases = ["bromelain"]
+[[bromelain.components]]
+name = "stem bromelain"
+merops_id = "C01.005"
+merops = [26, 24, 5]
+rule = { p2 = "VLIFYW" }
+source = "Choe et al. 2006; fitted as papain"
+
+# Preparations that appear in the corpus but are not simulated yet.
+
+[savinase]
+label = "Savinase"
+model_class = "c"
+aliases = ["savinase"]
+note = "Subtilisin-type alkaline protease; constituents and specificity not yet verified."
+
+[esperase]
+label = "Esperase"
+model_class = "c"
+aliases = ["esperase"]
+note = "Subtilisin-type alkaline protease; constituents and specificity not yet verified."
+
+[corolase-n]
+label = "Corolase N"
+model_class = "c"
+aliases = ["corolase n"]
+note = "Constituents not verified."
+
+[corolase-unspecified]
+label = "Corolase (product not stated)"
+model_class = "c"
+aliases = ["corolase"]
+note = "The pea dataset names only Corolase; the paper states which product."
+
+[protease-n01]
+label = "Protease N-01"
+model_class = "c"
+aliases = ["protease n-01"]
+note = "Constituents not verified."
