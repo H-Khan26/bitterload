@@ -68,6 +68,31 @@ PEPTIDOME = Table(
     key=("substrate", "enzyme", "dh_percent", "peptide", "origin"),
 )
 
+# One row per chain per digestion condition: how reachable the DH was by specific cleavage.
+DIGEST_DIAGNOSTICS = Table(
+    "digest_diagnostics",
+    (
+        Column("substrate", "str"),
+        Column("enzyme", "str"),
+        Column("dh_percent", "float"),
+        Column("chain_id", "str"),
+        Column("accession", "str"),
+        Column("protein_class", "str"),
+        # cut: p <= 1 | saturated: p > 1, simulated at 1 | native: free peptide, not digested
+        Column("status", "str", allowed=("cut", "saturated", "native")),
+        Column("umol_per_g_protein", "float"),  # the chain's abundance in the substrate
+        Column("bonds", "int"),
+        Column("sites", "int"),
+        Column("bond_fraction_target", "float"),
+        Column("p_raw", "float"),  # from site_probability; inf when the chain has no site
+        Column("p_used", "float"),
+        Column("bond_fraction_expected", "float"),  # p_used * sites / bonds
+        Column("bond_fraction_simulated", "float"),  # mean cuts per bond over replicates
+        Column("ignored_components", "str", nullable=True),  # exopeptidases left out
+    ),
+    key=("substrate", "enzyme", "dh_percent", "chain_id"),
+)
+
 # The sensory corpus is three tables so that model inputs and measured outcomes stay apart.
 ROLES = ("development", "confirmatory", "secondary", "excluded")
 

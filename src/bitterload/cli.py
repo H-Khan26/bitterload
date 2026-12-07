@@ -4,9 +4,20 @@ from __future__ import annotations
 
 import argparse
 import sys
+from dataclasses import asdict
 from pathlib import Path
 
-from bitterload import checks, enzymes, prereg, registry, substrate
+from bitterload import (
+    checks,
+    digest,
+    enzymes,
+    mixture,
+    prereg,
+    registry,
+    ruledigest,
+    runs,
+    substrate,
+)
 
 
 def _data_status(_: argparse.Namespace) -> int:
@@ -47,6 +58,74 @@ def _enzymes_list(_: argparse.Namespace) -> int:
     for preparation in enzymes.load().values():
         activities = ", ".join(c.name for c in preparation.components) or preparation.note
         print(f"{preparation.model_class}  {preparation.label:32s} {activities}")
+    return 0
+
+
+def _parse_shares(pairs: list[str]) -> dict[str, float] | None:
+    if not pairs:
+        return None
+    shares = {}
+    for pair in pairs:
+        accession, _, value = pair.partition("=")
+        shares[accession.strip()] = float(value)
+    return shares
+
+
+def _digest(args: argparse.Namespace) -> int:
+    preparations = enzymes.load()
+    preparation = preparations.get(args.enzyme) or enzymes.resolve(args.enzyme, preparations)
+    if preparation is None:
+        print(f"no enzyme definition matches '{args.enzyme}'")
+        return 1
+    chains = substrate.build(args.substrate)
+    spec = digest.DigestSpec(
+        substrate=args.substrate,
+        enzyme=preparation.key,
+        dh_percent=args.dh,
+        h_tot_reported=args.h_tot,
+        mechanism=args.mechanism,
+        replicates=args.replicates,
+        seed=args.seed,
+    )
+    try:
+        shares = mixture.normalised(
+            _parse_shares(args.share) or mixture.equal_shares(chains), chains
+        )
+        result = ruledigest.RuleDigester(shares).run(spec, chains, preparation)
+    except ValueError as error:
+        print(f"error: {error}")
+        return 1
+    config = {
+        "engine": "ruledigest",
+        "spec": asdict(spec),
+        "mass_shares": shares,
+        "mass_shares_source": "--share" if args.share else "equal per parent protein",
+        "chains": [chain.chain_id for chain in chains],
+    }
+    run = runs.start_run("digest", config, seed=spec.seed)
+    result.peptidome.to_parquet(run.directory / "peptidome.parquet", index=False)
+    result.diagnostics.to_csv(run.directory / "diagnostics.csv", index=False)
+    run.write_record()
+
+    totals = ruledigest.summary(result, spec.h_tot_reported)
+    print(
+        f"{spec.substrate} + {preparation.label} at DH {spec.dh_percent}% "
+        f"(h_tot {spec.h_tot_reported}): {int(totals['peptides'])} peptides, "
+        f"DH reached {totals['dh_reached_percent']:.2f}%, "
+        f"peptide mass {totals['peptide_g_per_g_protein']:.4f} g/g "
+        f"(1 + water {totals['water_g_per_g_protein']:.4f})"
+    )
+    diagnostics = result.diagnostics
+    for row in diagnostics[diagnostics["status"] == "saturated"].itertuples():
+        print(
+            f"saturated {row.chain_id} ({row.protein_class}): p = {row.p_raw:.3f}, "
+            f"{row.sites} sites of {row.bonds} bonds, bond fraction "
+            f"{row.bond_fraction_simulated:.3f} of {row.bond_fraction_target:.3f}"
+        )
+    ignored = diagnostics["ignored_components"].dropna().unique()
+    if len(ignored):
+        print(f"ignored exopeptidase components: {ignored[0]}")
+    print(f"-> {run.directory}")
     return 0
 
 
@@ -96,6 +175,23 @@ def main(argv: list[str] | None = None) -> int:
     enz.add_parser("list", help="model class and activities of each preparation").set_defaults(
         run=_enzymes_list
     )
+
+    dig = groups.add_parser("digest", help="simulate a peptidome with the rule-level engine")
+    dig.add_argument("--substrate", required=True, help="substrate config name, such as soy")
+    dig.add_argument("--enzyme", required=True, help="preparation key or name, such as alcalase")
+    dig.add_argument("--dh", type=float, required=True, help="degree of hydrolysis in percent")
+    dig.add_argument("--h-tot", type=float, required=True, help="mmol/g behind the reported DH")
+    dig.add_argument("--mechanism", default="one-by-one", choices=digest.MECHANISMS)
+    dig.add_argument("--replicates", type=int, default=200, help="digests per chain")
+    dig.add_argument("--seed", type=int, default=0)
+    dig.add_argument(
+        "--share",
+        action="append",
+        default=[],
+        metavar="ACCESSION=VALUE",
+        help="mass share of a parent protein; give one per protein (default: equal shares)",
+    )
+    dig.set_defaults(run=_digest)
 
     pre = groups.add_parser("prereg", help="prediction lock").add_subparsers(
         dest="command", required=True
