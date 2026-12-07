@@ -13,8 +13,8 @@ setup:            ## install the locked Python env and pre-commit hooks
 fetch:            ## download every open dataset in configs/datasets.toml and verify checksums
 	uv run bitterload data fetch
 
-substrates:       ## build pea and soy mature chains from UniProt into data/processed/substrates/
-	uv run bitterload substrate build pea soy
+substrates:       ## build pea, soy and lupin mature chains from UniProt into data/processed/substrates/
+	uv run bitterload substrate build pea soy lupin
 
 check:            ## validate configs, curated tables and the prediction lock (offline)
 	uv run bitterload check

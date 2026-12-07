@@ -3,8 +3,8 @@
 A storage protein is not its precursor sequence: signal peptides and propeptides are removed and
 the proprotein is cut into chains during seed maturation. Digesting the precursor invents peptides
 across junctions that do not exist and misses the real termini. Each substrate config lists
-accessions pinned by sequence checksum; the mature chains are the entry's CHAIN features, or the
-positions the config gives.
+accessions pinned by sequence checksum; the mature chains are the entry's CHAIN features that
+contain no other CHAIN feature, or the positions the config gives.
 """
 
 from __future__ import annotations
@@ -29,7 +29,7 @@ class Chain:
     chain_id: str  # "<accession>:<start>-<end>", 1-based inclusive positions in the precursor
     accession: str
     name: str
-    protein_class: str  # legumin, vicilin, convicilin, albumin, glycinin, conglycinin, inhibitor
+    protein_class: str  # e.g. legumin, vicilin, glycinin, conglycinin, conglutin_beta, albumin
     start: int
     end: int
     sequence: str
@@ -55,7 +55,7 @@ def fetch_entry(accession: str, *, refresh: bool = False) -> dict:
 
 
 def mature_chains(entry: dict, protein: dict) -> list[Chain]:
-    """Slice an entry's CHAIN features, checking the sequence against the pinned checksum."""
+    """Slice an entry's mature CHAIN features, checking the sequence against the pinned checksum."""
     accession = protein["accession"]
     sequence = entry["sequence"]["value"]
     if entry["sequence"]["md5"] != protein["sequence_md5"]:
@@ -63,12 +63,19 @@ def mature_chains(entry: dict, protein: dict) -> list[Chain]:
     if any(f["type"] == "Non-terminal residue" for f in entry.get("features", [])):
         raise ValueError(f"{accession} is a sequence fragment: its termini are not real")
     native = set(protein.get("native_peptides", ()))
-    # Explicit positions in the config take precedence, for entries whose features lack them.
-    spans = [(c["name"], c["start"], c["end"]) for c in protein.get("chains", ())] or [
+    features = [
         (f["description"], f["location"]["start"]["value"], f["location"]["end"]["value"])
         for f in entry.get("features", [])
         if f["type"] == "Chain"
     ]
+    # A chain that spans other chains is the uncleaved proprotein, not a mature chain.
+    leaves = [
+        (name, start, end)
+        for name, start, end in features
+        if not any(start <= s and e <= end and (s, e) != (start, end) for _, s, e in features)
+    ]
+    # Explicit positions in the config take precedence, for entries whose features lack them.
+    spans = [(c["name"], c["start"], c["end"]) for c in protein.get("chains", ())] or leaves
     chains = []
     for name, start, end in spans:
         chains.append(

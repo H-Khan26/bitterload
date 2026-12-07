@@ -1,0 +1,114 @@
+# Lupin (Lupinus angustifolius) protein isolate as a set of mature chains.
+# The confirmatory study (Schlegel et al. 2019, Food Sci. Nutr. 7:2747, doi 10.1002/fsn3.1139,
+# section 2.1) used cv. Boregine. No UniProt entry comes from that cultivar; the reviewed entries
+# are from cv. Tanjil, Zeus, Unicrop, Merrit and Coromup, so cultivar variants are not modelled.
+# Isolation (section 2.2): de-oiled flakes are pre-extracted at pH 4.5 and that extract, stated to
+# carry gamma-conglutin, is discarded; alpha- and beta-conglutin are then extracted at pH 8.0 and
+# precipitated at pH 4.5. The isolate is mainly alpha and beta. Delta-conglutin, a 2S albumin that
+# stays soluble at pH 4.5, is expected to leave with the pre-extract or the whey; the paper does not
+# measure gamma or delta in the isolate. They are listed so the ranking phase can weight them.
+# The study reports DH against h_tot 7.8 mmol/g, the soy value (section 2.5.1).
+# Every class has reviewed complete entries, so unreviewed ones are left out: A0A394DMF4 repeats
+# F5B8V9, B8Q5G0 and B0YJF8 are conglutin beta variants and B0YJF7 a fragment, and the TanjilG
+# genome models are near-identical to reviewed entries. Q96474 (albumin-1, leginsulin-like) is a
+# fragment inferred from homology.
+# Entries carry the proprotein as a CHAIN spanning its subunits; the build uses the subunits.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+# Mixture weights (11S:7S ratio, gamma and delta share) are sampled in the ranking phase, not fixed here.
+name = "lupin"
+organism = "Lupinus angustifolius"
+taxon = 3871
+
+# Alpha-conglutin (11S, legumin-like). Residues after the B subunit of alpha 2 (631-643) and
+# alpha 3 (573-585) lie in no annotated subunit and are left out.
+[[proteins]]
+accession = "F5B8V6"  # Conglutin alpha 1: signal 1-19, A 20-321, B 322-506
+class = "conglutin_alpha"
+sequence_md5 = "ECCCC383D89E8F13A75E28CAC57E7AE7"
+
+[[proteins]]
+accession = "F5B8V7"  # Conglutin alpha 2: signal 1-22, A 23-457, B 458-630
+class = "conglutin_alpha"
+sequence_md5 = "A4EAE2A11895471C3400AF998A634488"
+
+[[proteins]]
+accession = "F5B8V8"  # Conglutin alpha 3: signal 1-23, A 24-399, B 400-572
+class = "conglutin_alpha"
+sequence_md5 = "C2E0057C37BF28E036B11B0A73991DD2"
+
+# Beta-conglutin (7S, vicilin-like; Lup an 1). One chain each after the signal 1-30; the further
+# in-seed cleavages behind the 10-71 kDa bands the study reports (section 3) are not annotated.
+[[proteins]]
+accession = "F5B8V9"  # Conglutin beta 1
+class = "conglutin_beta"
+sequence_md5 = "E795E1E80A6182CE434888DA02D45A75"
+
+[[proteins]]
+accession = "F5B8W0"  # Conglutin beta 2
+class = "conglutin_beta"
+sequence_md5 = "91D97B42F5BB0D584E8D7647F66C21E9"
+
+[[proteins]]
+accession = "F5B8W1"  # Conglutin beta 3
+class = "conglutin_beta"
+sequence_md5 = "6C55AD22057305B6A436D7D5883CB236"
+
+[[proteins]]
+accession = "F5B8W2"  # Conglutin beta 4
+class = "conglutin_beta"
+sequence_md5 = "F843B62C8CF022685F51DF901B26C9CF"
+
+[[proteins]]
+accession = "F5B8W3"  # Conglutin beta 5
+class = "conglutin_beta"
+sequence_md5 = "537D54BD30DA97DFF0244674D34C18B7"
+
+[[proteins]]
+accession = "F5B8W4"  # Conglutin beta 6
+class = "conglutin_beta"
+sequence_md5 = "D169A19D8FA966E56343900182E975C2"
+
+[[proteins]]
+accession = "F5B8W5"  # Conglutin beta 7
+class = "conglutin_beta"
+sequence_md5 = "389FC8C8BD9CD3056B643162F7B7902E"
+
+# Gamma-conglutin (basic 7S). Cleavage into alpha and beta subunits is partial, so part of the
+# protein stays uncut in the seed; the build uses the two subunits.
+[[proteins]]
+accession = "Q42369"  # Gamma conglutin 1: signal 1-33, alpha 34-295, beta 296-449
+class = "conglutin_gamma"
+sequence_md5 = "30552A6EDA30453E992398CDAC4E335D"
+
+[[proteins]]
+accession = "F5B8W7"  # Gamma conglutin 2: signal 1-33, alpha 34-293, beta 294-445
+class = "conglutin_gamma"
+sequence_md5 = "861A832A37ACAB754EED14BF86275FB3"
+
+# Delta-conglutin (2S albumin): small and large chains joined by disulfides; 60-72 is in neither.
+# Delta 3 and delta 4 have evidence at transcript level only. The delta 1 and delta 3 small
+# chains have the same sequence.
+# UniProt names the delta 1 chains "delta-2"; the positions below are its CHAIN features.
+[[proteins]]
+accession = "F5B8W8"
+class = "conglutin_delta"
+sequence_md5 = "B5797B1CD6C09CD23364A37D765FCEFE"
+chains = [
+    { name = "Conglutin delta-1 small chain", start = 23, end = 59 },
+    { name = "Conglutin delta-1 large chain", start = 73, end = 152 },
+]
+
+[[proteins]]
+accession = "Q99235"  # Conglutin delta 2: small 23-59, large 73-153
+class = "conglutin_delta"
+sequence_md5 = "97DFF58E97FA9686AE6E4419D0408A56"
+
+[[proteins]]
+accession = "F5B8X0"  # Conglutin delta 3: small 23-59, large 73-149
+class = "conglutin_delta"
+sequence_md5 = "9A5D7812335884BF5F759B8720822C7F"
+
+[[proteins]]
+accession = "F5B8X1"  # Conglutin delta 4: a single chain 23-96
+class = "conglutin_delta"
+sequence_md5 = "AA027767E72B574AB8C3E2B455AF04BE"
