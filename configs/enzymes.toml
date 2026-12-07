@@ -160,25 +160,45 @@ merops = [26, 24, 5]
 rule = { p2 = "VLIFYW" }
 source = "Choe et al. 2006; fitted as papain"
 
-# Preparations that appear in the corpus but are not simulated yet.
+# Savinase and Esperase share MEROPS S08.003, whose 15 non-synthetic cleavages are subtilisin
+# YaB on oxidized insulin (Mei et al. 2003) plus one synthetic Savinase substrate (Grøn et al.
+# 1992). Their rules therefore come from each enzyme's own P1 kinetics (Georgieva et al. 2006
+# Z. Naturforsch. C 61:445, Table III: kcat/Km on Suc-Ala-Ala-Pro-X-pNA, X = F L Nle A E K V,
+# reproducing Georgieva et al. 2001a for Savinase and 2001b for Esperase). p1 keeps residues
+# within 5-fold of Phe; E, K and V sit 80- to 3000-fold lower. Y, W, M and S were not tested
+# and are left out; Nle, the Met isostere, falls with Ala.
 
 [savinase]
 label = "Savinase"
-model_class = "c"
+model_class = "b"
 aliases = ["savinase"]
-note = "Subtilisin-type alkaline protease; constituents and specificity not yet verified."
+note = "One Bacillus lentus subtilisin. Rule from Savinase's own kinetics, not a proxy. Grøn et al. 1992 Biochemistry 31:6011 (quenched peptides) read as abstract only."
+[[savinase.components]]
+name = "subtilisin Savinase"
+merops_id = "S08.003"
+merops = [16, 15, 1]
+rule = { p1 = "FLA" }
+source = "UniProt P29600 (Lederbergia lenta; sold as Savinase by Novozymes); MEROPS S08.003 synonym; Georgieva et al. 2006 Table III (P1 kcat/Km: F 134, L 115, A 32, Nle 27, E 0.22, V 0.11, K 0.10)"
 
 [esperase]
 label = "Esperase"
-model_class = "c"
+model_class = "b"
 aliases = ["esperase"]
-note = "Subtilisin-type alkaline protease; constituents and specificity not yet verified."
+note = "One Bacillus lentus subtilisin, distinct in sequence from Savinase; no UniProt entry found. Rule from Esperase's own kinetics, not a proxy. Georgieva et al. 2001 Curr. Microbiol. 42:368 (insulin B-chain cuts) read as abstract only."
+[[esperase.components]]
+name = "subtilisin Esperase"
+merops_id = "S08.003"
+merops = [16, 15, 1]
+rule = { p1 = "FLA" }
+source = "MEROPS S08.003 synonym; Georgieva et al. 2006 (B. lentus, from Novo Nordisk) Table III (P1 kcat/Km: F 184, L 112, Nle 89, A 67, E 2.2, K 1.2, V 0.06); Georgieva et al. 2001 Arch. Biochem. Biophys. 387:197 (abstract)"
+
+# Preparations that appear in the corpus but are not simulated yet.
 
 [corolase-n]
 label = "Corolase N"
 model_class = "c"
 aliases = ["corolase n"]
-note = "Constituents not verified."
+note = "Bacillus subtilis 'metallo and serine endopeptidase' (Schlegel et al. 2019 Food Sci. Nutr. 7:2747, Table 1, uncited) and 'endopeptidase derived from B. subtilis' (EP2247745A1); no source names the proteases, so no MEROPS id or profile can be assigned."
 
 [corolase-unspecified]
 label = "Corolase (product not stated)"
@@ -190,4 +210,4 @@ note = "The pea dataset names only Corolase; the paper states which product."
 label = "Protease N-01"
 model_class = "c"
 aliases = ["protease n-01"]
-note = "Constituents not verified."
+note = "'Endoprotease from Bacillus subtilis' (Meinlschmidt et al. 2016 Food Sci. Nutr. 4:11) and 'serine endopeptidase' (Schlegel et al. 2019, Table 1, uncited); no manufacturer document found and no source names the protease, so no MEROPS id or profile can be assigned."
