@@ -1,6 +1,7 @@
 # Source: Rohrl et al. J Agric Food Chem 2026;74:1357-1366. doi:10.1021/acs.jafc.5c10819. PMC12814519 (CC-BY 4.0). Table 3 "Bitter Threshold Concentrations [umol/L] of the Newly Identified Peptides".
-# Thresholds: triangle tests, 1 mmol/L start, 1:2 dilutions in water pH 5.5; panel average of individual geometric means. Hydrolysate KH4 (commercial, Solabia; producing enzyme stated as unknown). No pea peptides in this paper.
+# Thresholds: triangle tests, 1 mmol/L start, 1:2 dilutions in water pH 5.5; panel average of individual geometric means. Hydrolysate KH4 (commercial; the paper names Solabia, Sigma and Gerbu as hydrolysate sources without saying which is KH4; producing enzyme stated as unknown). No pea peptides in this paper.
 # Transcribed from the paper; check a row against its source before relying on it.
+# second reading 2026-12-07: PMC12814519 full text Table 3; 22 sequences and 22 thresholds match; KH4 supplier attribution removed (not stated in paper or SI); abstract says 21 peptides but Table 3 and text list 22.
 sequence,bitter_threshold_umol_per_L
 VDDDKDFLPF,108.0
 DDKDFLPF,707.0

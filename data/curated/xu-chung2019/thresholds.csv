@@ -1,6 +1,7 @@
 # Source: Xu & Chung, Molecules 2019, 24(15):2846, doi 10.3390/molecules24152846 (CC BY 4.0), supplementary tables S1-S3.
 # Bitter thresholds of di-, tri- and tetrapeptides compiled by the authors from earlier literature; log_inv_T_M = log10(1/T), T in mol/L.
 # Transcribed from the supplementary PDF; check a row against its source before relying on it.
+# second reading 2026-12-07: PMC6696392 supplement molecules-24-02846-s001.pdf Tables S1-S3; 123 sequences and values match in order; Eq. 1 confirms log(1/T) with T in M; threshold_mM agrees with 1000*10^-log_inv_T_M; 0 corrected.
 seq,table,log_inv_T_M,threshold_mM
 GV,S1,1.13,74.131024
 FG,S1,1.77,16.982437
