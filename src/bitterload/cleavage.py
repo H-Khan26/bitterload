@@ -9,9 +9,7 @@ from __future__ import annotations
 
 from itertools import pairwise
 
-from bitterload.enzymes import Component, Preparation
-
-SITE_KEYS = ("p1", "p2", "p1_prime")  # keys that make a site; block keys only veto one
+from bitterload.enzymes import SITE_KEYS, Component, Preparation
 
 
 def endopeptidases(preparation: Preparation) -> tuple[Component, ...]:

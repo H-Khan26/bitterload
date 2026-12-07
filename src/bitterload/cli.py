@@ -62,20 +62,50 @@ def _enzymes_list(_: argparse.Namespace) -> int:
 
 
 def _parse_shares(pairs: list[str]) -> dict[str, float] | None:
+    """ACCESSION=VALUE pairs from --share; raises ValueError naming the bad entry."""
     if not pairs:
         return None
-    shares = {}
+    shares: dict[str, float] = {}
     for pair in pairs:
-        accession, _, value = pair.partition("=")
-        shares[accession.strip()] = float(value)
+        accession, sign, value = (part.strip() for part in pair.partition("="))
+        if not sign or not accession or not value:
+            raise ValueError(f"--share '{pair}' is not ACCESSION=VALUE")
+        if accession in shares:
+            raise ValueError(f"--share names {accession} more than once")
+        try:
+            shares[accession] = float(value)
+        except ValueError:
+            raise ValueError(f"--share '{pair}': '{value}' is not a number") from None
     return shares
 
 
+def _digest_inputs(args: argparse.Namespace) -> list[str]:
+    """Every problem with the digest arguments that can be found before any work starts."""
+    found = []
+    if args.substrate not in substrate.names():
+        found.append(f"unknown substrate '{args.substrate}'; configs: {substrate.names()}")
+    if not 0.0 < args.dh <= 100.0:
+        found.append(f"--dh {args.dh} is outside (0, 100]")
+    if not args.h_tot > 0.0:
+        found.append(f"--h-tot {args.h_tot} must be positive")
+    if args.replicates < 1:
+        found.append("--replicates must be at least 1")
+    try:
+        _parse_shares(args.share)
+    except ValueError as error:
+        found.append(str(error))
+    return found
+
+
 def _digest(args: argparse.Namespace) -> int:
+    problems = _digest_inputs(args)
     preparations = enzymes.load()
     preparation = preparations.get(args.enzyme) or enzymes.resolve(args.enzyme, preparations)
     if preparation is None:
-        print(f"no enzyme definition matches '{args.enzyme}'")
+        problems.append(f"no enzyme definition matches '{args.enzyme}'")
+    if problems or preparation is None:
+        for problem in problems:
+            print(f"error: {problem}")
         return 1
     chains = substrate.build(args.substrate)
     spec = digest.DigestSpec(
@@ -91,18 +121,22 @@ def _digest(args: argparse.Namespace) -> int:
         shares = mixture.normalised(
             _parse_shares(args.share) or mixture.equal_shares(chains), chains
         )
-        result = ruledigest.RuleDigester(shares).run(spec, chains, preparation)
+        digester = ruledigest.RuleDigester(shares, method=args.method)
+        result = digester.run(spec, chains, preparation)
     except ValueError as error:
         print(f"error: {error}")
         return 1
     config = {
         "engine": "ruledigest",
+        "method": digester.method,
         "spec": asdict(spec),
         "mass_shares": shares,
         "mass_shares_source": "--share" if args.share else "equal per parent protein",
         "chains": [chain.chain_id for chain in chains],
     }
     run = runs.start_run("digest", config, seed=spec.seed)
+    for path in substrate.source_files(args.substrate):
+        run.use_file(path)
     result.peptidome.to_parquet(run.directory / "peptidome.parquet", index=False)
     result.diagnostics.to_csv(run.directory / "diagnostics.csv", index=False)
     run.write_record()
@@ -110,17 +144,17 @@ def _digest(args: argparse.Namespace) -> int:
     totals = ruledigest.summary(result, spec.h_tot_reported)
     print(
         f"{spec.substrate} + {preparation.label} at DH {spec.dh_percent}% "
-        f"(h_tot {spec.h_tot_reported}): {int(totals['peptides'])} peptides, "
-        f"DH reached {totals['dh_reached_percent']:.2f}%, "
-        f"peptide mass {totals['peptide_g_per_g_protein']:.4f} g/g "
-        f"(1 + water {totals['water_g_per_g_protein']:.4f})"
+        f"(h_tot {spec.h_tot_reported}, {digester.method}): {int(totals['peptides'])} peptides, "
+        f"DH reached {totals['dh_reached_percent']:.4f}%, "
+        f"peptide mass {totals['peptide_g_per_g_protein']:.6f} g/g "
+        f"(1 + water {totals['water_g_per_g_protein']:.6f})"
     )
     diagnostics = result.diagnostics
     for row in diagnostics[diagnostics["status"] == "saturated"].itertuples():
         print(
             f"saturated {row.chain_id} ({row.protein_class}): p = {row.p_raw:.3f}, "
             f"{row.sites} sites of {row.bonds} bonds, bond fraction "
-            f"{row.bond_fraction_simulated:.3f} of {row.bond_fraction_target:.3f}"
+            f"{row.bond_fraction_reached:.3f} of {row.bond_fraction_target:.3f}"
         )
     ignored = diagnostics["ignored_components"].dropna().unique()
     if len(ignored):
@@ -182,7 +216,13 @@ def main(argv: list[str] | None = None) -> int:
     dig.add_argument("--dh", type=float, required=True, help="degree of hydrolysis in percent")
     dig.add_argument("--h-tot", type=float, required=True, help="mmol/g behind the reported DH")
     dig.add_argument("--mechanism", default="one-by-one", choices=digest.MECHANISMS)
-    dig.add_argument("--replicates", type=int, default=200, help="digests per chain")
+    dig.add_argument(
+        "--method",
+        default="expected",
+        choices=ruledigest.METHODS,
+        help="exact expected peptidome, or Monte Carlo over replicate molecules",
+    )
+    dig.add_argument("--replicates", type=int, default=200, help="monte-carlo digests per chain")
     dig.add_argument("--seed", type=int, default=0)
     dig.add_argument(
         "--share",

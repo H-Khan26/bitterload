@@ -43,7 +43,7 @@ for row in treatments.itertuples():
     # Largest relative gap between simulated and target bond fraction over chains with p <= 1.
     cut = d[d["status"] == "cut"]
     gap = (
-        (cut["bond_fraction_simulated"] - cut["bond_fraction_target"]).abs()
+        (cut["bond_fraction_reached"] - cut["bond_fraction_target"]).abs()
         / cut["bond_fraction_target"]
     ).max()
     print(
@@ -59,7 +59,7 @@ for r in worst.sort_values(["enzyme", "chain_id"]).itertuples():
     print(
         f"  {r.enzyme:14s} DH {r.dh_percent:5.1f}  {r.chain_id:16s} {r.protein_class:12s} "
         f"p = {r.p_raw:6.3f}  sites {r.sites:3d}/{r.bonds:3d}  "
-        f"reached {r.bond_fraction_simulated:.3f} of {r.bond_fraction_target:.3f}"
+        f"reached {r.bond_fraction_reached:.3f} of {r.bond_fraction_target:.3f}"
     )
 mass = {c.chain_id: chem.peptide_mass(c.sequence, monoisotopic=False) for c in chains}
 native = d[d["status"] == "native"]
@@ -77,15 +77,17 @@ for r in d[d["protein_class"] == "glycinin"].itertuples():
         f"  p = {r.p_raw:.3f}  {r.status}"
     )
 
-print("\nDeterminism: alcalase DH 10.1, seed 0, run twice")
-spec = digest.DigestSpec("soy", "alcalase", 10.1, H_TOT)
-first = ruledigest.RuleDigester().run(spec, chains, preparations["alcalase"])
-second = ruledigest.RuleDigester().run(spec, chains, preparations["alcalase"])
-other = ruledigest.RuleDigester().run(
-    digest.DigestSpec("soy", "alcalase", 10.1, H_TOT, seed=1), chains, preparations["alcalase"]
-)
-print(
-    f"  peptidome identical: {first.peptidome.equals(second.peptidome)}, "
-    f"diagnostics identical: {first.diagnostics.equals(second.diagnostics)}, "
-    f"seed 1 differs: {not first.peptidome.equals(other.peptidome)}"
-)
+for method in ruledigest.METHODS:
+    print(f"\nDeterminism ({method}): alcalase DH 10.1, seed 0, run twice")
+    spec = digest.DigestSpec("soy", "alcalase", 10.1, H_TOT)
+    engine = ruledigest.RuleDigester(method=method)
+    first = engine.run(spec, chains, preparations["alcalase"])
+    second = engine.run(spec, chains, preparations["alcalase"])
+    other = engine.run(
+        digest.DigestSpec("soy", "alcalase", 10.1, H_TOT, seed=1), chains, preparations["alcalase"]
+    )
+    print(
+        f"  peptidome identical: {first.peptidome.equals(second.peptidome)}, "
+        f"diagnostics identical: {first.diagnostics.equals(second.diagnostics)}, "
+        f"seed 1 differs: {not first.peptidome.equals(other.peptidome)}"
+    )

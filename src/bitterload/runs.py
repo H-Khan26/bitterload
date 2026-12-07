@@ -57,6 +57,12 @@ class Run:
         self.datasets[f"{dataset}/{file_name}"] = registry.sha256_of(path)
         return path
 
+    def use_file(self, path: Path) -> Path:
+        """Record the checksum of an input that is not a registered dataset, keyed by its path."""
+        key = str(path.relative_to(paths.ROOT)) if path.is_relative_to(paths.ROOT) else str(path)
+        self.datasets[key] = registry.sha256_of(path)
+        return path
+
     def write_record(self) -> Path:
         record = {
             "experiment": self.experiment,
@@ -77,8 +83,16 @@ class Run:
 
 
 def start_run(experiment: str, config: dict[str, Any], *, seed: int) -> Run:
+    """Create results/<experiment>/<stamp>-<sha>; runs in the same second get -01, -02, ..."""
     stamp = datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ")
     sha = _git("rev-parse", "--short", "HEAD") or "nogit"
-    directory = paths.RESULTS / experiment / f"{stamp}-{sha}"
-    directory.mkdir(parents=True, exist_ok=False)
-    return Run(experiment=experiment, config=config, seed=seed, directory=directory)
+    parent = paths.RESULTS / experiment
+    parent.mkdir(parents=True, exist_ok=True)
+    for attempt in range(100):
+        directory = parent / (f"{stamp}-{sha}" + (f"-{attempt:02d}" if attempt else ""))
+        try:
+            directory.mkdir()
+        except FileExistsError:
+            continue
+        return Run(experiment=experiment, config=config, seed=seed, directory=directory)
+    raise FileExistsError(f"100 runs of {experiment} started in {stamp}")

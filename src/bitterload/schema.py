@@ -87,7 +87,7 @@ DIGEST_DIAGNOSTICS = Table(
         Column("p_raw", "float"),  # from site_probability; inf when the chain has no site
         Column("p_used", "float"),
         Column("bond_fraction_expected", "float"),  # p_used * sites / bonds
-        Column("bond_fraction_simulated", "float"),  # mean cuts per bond over replicates
+        Column("bond_fraction_reached", "float"),  # cuts per bond in the peptidome produced
         Column("ignored_components", "str", nullable=True),  # exopeptidases left out
     ),
     key=("substrate", "enzyme", "dh_percent", "chain_id"),

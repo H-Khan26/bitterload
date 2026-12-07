@@ -13,7 +13,9 @@ from bitterload import chem, paths
 
 CONFIG = paths.CONFIGS / "enzymes.toml"
 MODEL_CLASSES = ("a", "b", "c")
-RESIDUE_KEYS = ("p1", "p2", "p1_prime", "block_p1_prime", "block_p2_prime")
+SITE_KEYS = ("p1", "p2", "p1_prime")  # residues that make a site
+BLOCK_KEYS = ("block_p1_prime", "block_p2_prime")  # residues that veto one
+RESIDUE_KEYS = SITE_KEYS + BLOCK_KEYS
 EXO_ACTIONS = ("aminopeptidase", "dipeptidyl")
 
 
@@ -95,7 +97,7 @@ def problems(preparations: dict[str, Preparation]) -> list[str]:
                 found.append(f"{where}.{component.name}: unknown rule keys {sorted(unknown)}")
             if "exo" in rule and rule["exo"] not in EXO_ACTIONS:
                 found.append(f"{where}.{component.name}: exo must be one of {EXO_ACTIONS}")
-            if "exo" not in rule and not {"p1", "p2", "p1_prime"} & set(rule):
+            if "exo" not in rule and not set(SITE_KEYS) & set(rule):
                 found.append(f"{where}.{component.name}: endopeptidase rule makes no site")
             for key in RESIDUE_KEYS:
                 if key in rule and not chem.is_canonical(rule[key]):

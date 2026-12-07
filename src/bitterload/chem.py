@@ -6,6 +6,9 @@ threshold, so everything downstream of digestion counts molecules, not grams.
 
 from __future__ import annotations
 
+import numpy as np
+import pandas as pd
+
 # Residue masses in Da (amino acid minus water): (monoisotopic, average).
 RESIDUE_MASS: dict[str, tuple[float, float]] = {
     "G": (57.02146, 57.0513),
@@ -56,6 +59,14 @@ def peptide_mass(sequence: str, *, monoisotopic: bool = True) -> float:
     """Mass in Da: the residue masses plus one water for the free termini."""
     index = 0 if monoisotopic else 1
     return sum(RESIDUE_MASS[residue][index] for residue in sequence) + WATER_MASS[index]
+
+
+def peptide_masses(sequences: pd.Series) -> np.ndarray:
+    """Average masses in Da of many sequences at once, by residue counts."""
+    total = np.full(len(sequences), WATER_MASS[1])
+    for residue, (_, average) in RESIDUE_MASS.items():
+        total += sequences.str.count(residue).to_numpy(dtype=float) * average
+    return total
 
 
 def bonds_per_gram(sequence: str) -> float:

@@ -49,9 +49,9 @@ print(f"{failures} mismatch(es) over {len(REGEX) * len(chains)} enzyme-chain pai
 # peptidome divided by the chain's abundance must be the pyteomics fragment counts.
 for key in ("trypsin", "chymotrypsin"):
     regex = REGEX[key]
-    for chain in chains[:2]:
+    for chain, method in [(c, m) for c in chains[:2] for m in ruledigest.METHODS]:
         spec = digest.DigestSpec("soy", key, 100.0, 7.8, replicates=5, seed=1)
-        result = ruledigest.RuleDigester().run(spec, [chain], preparations[key])
+        result = ruledigest.RuleDigester(method=method).run(spec, [chain], preparations[key])
         umol = result.diagnostics["umol_per_g_protein"].iloc[0]
         peptidome = result.peptidome.set_index("peptide")["umol_per_g_protein"]
         ours = {p: round(u / umol, 9) for p, u in peptidome.items()}
@@ -59,4 +59,4 @@ for key in ("trypsin", "chymotrypsin"):
         same = ours == {p: float(n) for p, n in theirs.items()}
         status = result.diagnostics["status"].iloc[0]
         verdict = "OK" if same else "MISMATCH"
-        print(f"engine run {key:12s} {chain.chain_id:16s} status {status} {verdict}")
+        print(f"engine {method:11s} {key:12s} {chain.chain_id:16s} {status} {verdict}")

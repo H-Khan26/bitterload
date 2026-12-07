@@ -95,6 +95,15 @@ def mature_chains(entry: dict, protein: dict) -> list[Chain]:
     return chains
 
 
+def names() -> list[str]:
+    return sorted(path.stem for path in CONFIG_DIR.glob("*.toml"))
+
+
+def source_files(name: str) -> list[Path]:
+    """The cached UniProt entries a substrate is built from, for run records."""
+    return [CACHE / f"{protein['accession']}.json" for protein in load_config(name)["proteins"]]
+
+
 def build(name: str, *, refresh: bool = False) -> list[Chain]:
     """All mature chains of a substrate, in config order."""
     chains: list[Chain] = []

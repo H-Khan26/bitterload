@@ -3,19 +3,23 @@
 A site is any bond matched by the rule of at least one endopeptidase component of the
 preparation. Exopeptidase components are not simulated here; that pass belongs to Phase 3, and
 the diagnostics name every component left out. Each chain gets one probability p from the
-reported DH (digest.cleaved_bond_fraction, digest.site_probability), and every site of every
-simulated molecule is cut independently with probability p ("one-by-one"). Every chain loses
-the same mmol of bonds per gram (DH x h_tot_reported), so its bond fraction uses its own h_tot.
+reported DH (digest.cleaved_bond_fraction, digest.site_probability), and every site is cut
+independently with probability p ("one-by-one"). Every chain loses the same mmol of bonds per
+gram (DH x h_tot_reported), so its bond fraction uses its own h_tot.
 
-When p > 1 specific cleavage cannot reach the DH on that chain. The chain is simulated at p = 1
+Two methods give the same table. "expected" is exact: a fragment between two sites with k sites
+inside has yield p^2 (1-p)^k per chain copy, a terminal fragment one p factor, the intact chain
+(1-p)^S; fragments of yield exactly zero (p = 0 or 1) are left out. "monte-carlo" cuts
+`replicates` single molecules per chain with a generator seeded from spec.seed and the chain id;
+Phase 3 needs it for mechanisms without a closed form.
+
+When p > 1 specific cleavage cannot reach the DH on that chain. The chain is digested at p = 1
 and its diagnostics row carries the raw p and the bond fraction actually reached. Native
 peptides are not digested; they enter the peptidome with origin "native", and their bonds stay
 intact, so the mixture's DH reached falls short of the target by their mass share.
 
 Abundances are µmol per gram of substrate protein, from the mixture's mass shares per parent
-protein (mixture.py). Each chain is digested `replicates` times as single molecules with a
-generator seeded from spec.seed and the chain id, so one chain's draws do not depend on which
-other chains are present.
+protein (mixture.py).
 """
 
 from __future__ import annotations
@@ -34,6 +38,7 @@ from bitterload.enzymes import Preparation
 from bitterload.substrate import Chain
 
 MECHANISM = "one-by-one"
+METHODS = ("expected", "monte-carlo")
 
 
 @dataclass(frozen=True)
@@ -72,14 +77,36 @@ def digest_chain(
     )
 
 
+def expected_chain(length: int, sites: list[int], p: float) -> ChainDigest:
+    """Exact expected copies of every fragment span per chain molecule."""
+    if not 0.0 <= p <= 1.0:
+        raise ValueError(f"site probability {p} outside [0, 1]")
+    bounds = np.asarray([-1, *sites, length - 1])  # the bond before each fragment's first residue
+    last = len(bounds) - 1
+    spans: dict[tuple[int, int], float] = {}
+    for i in range(last):
+        j = np.arange(i + 1, last + 1)
+        cut_ends = int(i > 0) + (j < last).astype(int)
+        yields = p**cut_ends * (1.0 - p) ** (j - i - 1)
+        start = int(bounds[i]) + 1
+        for end, value in zip((bounds[j] + 1).tolist(), yields.tolist(), strict=True):
+            if value > 0.0:
+                spans[(start, end)] = value
+    return ChainDigest(spans=spans, mean_cuts=p * len(sites))
+
+
 @dataclass(frozen=True)
 class RuleDigester:
     """Digester for schema.PEPTIDOME; shares are mass shares per parent protein accession.
 
     Without shares every parent protein gets an equal mass share (mixture.equal_shares).
+    method is "expected" (exact, ignores replicates and seed) or "monte-carlo". complete cuts
+    every site of every non-native chain whatever the DH (the zero-miscleavage limit).
     """
 
     shares: Mapping[str, float] | None = None
+    method: str = "expected"
+    complete: bool = False
 
     def digest(
         self, spec: DigestSpec, chains: list[Chain], preparation: Preparation
@@ -92,7 +119,9 @@ class RuleDigester:
                 f"mechanism '{spec.mechanism}' is not implemented; the rule-level engine "
                 f"supports only '{MECHANISM}'"
             )
-        if spec.replicates < 1:
+        if self.method not in METHODS:
+            raise ValueError(f"method '{self.method}' is not one of {METHODS}")
+        if self.method == "monte-carlo" and spec.replicates < 1:
             raise ValueError("replicates must be at least 1")
         if not preparation.simulable:
             raise ValueError(
@@ -113,24 +142,30 @@ class RuleDigester:
             umol = abundance[chain.chain_id]
             bonds = chain.length - 1
             chain_sites = cleavage.sites(chain.sequence, endo)
-            target = cleaved_bond_fraction(
-                spec.dh_percent, spec.h_tot_reported, chem.bonds_per_gram(chain.sequence)
-            )
-            p_raw = site_probability(target, bonds, len(chain_sites))
+            if bonds == 0:  # a single residue has nothing to cut
+                target, p_raw = 0.0, 0.0
+            else:
+                target = cleaved_bond_fraction(
+                    spec.dh_percent, spec.h_tot_reported, chem.bonds_per_gram(chain.sequence)
+                )
+                p_raw = site_probability(target, bonds, len(chain_sites))
             if chain.native_peptide:
                 status, p_used, cuts = "native", 0.0, 0.0
                 if umol > 0:
                     native[chain.sequence] = native.get(chain.sequence, 0.0) + umol
             else:
                 status = "cut" if p_raw <= 1.0 else "saturated"
-                p_used = min(p_raw, 1.0)
-                result = digest_chain(
-                    chain.length,
-                    chain_sites,
-                    p_used,
-                    spec.replicates,
-                    chain_rng(spec.seed, chain.chain_id),
-                )
+                p_used = 1.0 if self.complete else min(p_raw, 1.0)
+                if self.method == "expected":
+                    result = expected_chain(chain.length, chain_sites, p_used)
+                else:
+                    result = digest_chain(
+                        chain.length,
+                        chain_sites,
+                        p_used,
+                        spec.replicates,
+                        chain_rng(spec.seed, chain.chain_id),
+                    )
                 cuts = result.mean_cuts
                 for (start, end), copies in result.spans.items():
                     peptide = chain.sequence[start:end]
@@ -148,8 +183,8 @@ class RuleDigester:
                     "bond_fraction_target": target,
                     "p_raw": p_raw,
                     "p_used": p_used,
-                    "bond_fraction_expected": p_used * len(chain_sites) / bonds,
-                    "bond_fraction_simulated": cuts / bonds,
+                    "bond_fraction_expected": p_used * len(chain_sites) / bonds if bonds else 0.0,
+                    "bond_fraction_reached": cuts / bonds if bonds else 0.0,
                     "ignored_components": ignored,
                 }
             )
@@ -181,11 +216,11 @@ def summary(digest: Digest, h_tot_reported: float) -> dict[str, float]:
     Peptide mass equals 1 g plus the water of hydrolysis when the bookkeeping is right.
     """
     peptidome, diagnostics = digest.peptidome, digest.diagnostics
-    masses = peptidome["peptide"].map(lambda s: chem.peptide_mass(s, monoisotopic=False))
+    masses = chem.peptide_masses(peptidome["peptide"])
     bonds_cut_umol = float(
         (
             diagnostics["umol_per_g_protein"]
-            * diagnostics["bond_fraction_simulated"]
+            * diagnostics["bond_fraction_reached"]
             * diagnostics["bonds"]
         ).sum()
     )
