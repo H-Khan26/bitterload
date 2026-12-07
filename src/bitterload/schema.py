@@ -89,6 +89,8 @@ STUDIES = Table(
         Column("dh_method_detail", "str", nullable=True),
         Column("role", "str", allowed=ROLES),
         Column("role_reason", "str"),
+        # When and against which source the group's rows were checked a second time.
+        Column("second_reading", "str", nullable=True),
     ),
     key=("study_id",),
 )
