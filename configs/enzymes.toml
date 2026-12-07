@@ -204,7 +204,7 @@ note = "Bacillus subtilis 'metallo and serine endopeptidase' (Schlegel et al. 20
 label = "Corolase (product not stated)"
 model_class = "c"
 aliases = ["corolase"]
-note = "The pea dataset names only Corolase; the paper states which product."
+note = "Fallback for a source that names only Corolase. The pea study used Corolase 7089 (Garcia Arteaga et al. 2020, Table 1)."
 
 [protease-n01]
 label = "Protease N-01"
