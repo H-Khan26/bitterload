@@ -16,6 +16,7 @@ from bitterload import (
     registry,
     ruledigest,
     runs,
+    skeleton,
     substrate,
 )
 
@@ -163,6 +164,11 @@ def _digest(args: argparse.Namespace) -> int:
     return 0
 
 
+def _skeleton(_: argparse.Namespace) -> int:
+    skeleton.run()
+    return 0
+
+
 def _prereg_status(_: argparse.Namespace) -> int:
     print(prereg.state())
     return 0
@@ -232,6 +238,10 @@ def main(argv: list[str] | None = None) -> int:
         help="mass share of a parent protein; give one per protein (default: equal shares)",
     )
     dig.set_defaults(run=_digest)
+
+    groups.add_parser(
+        "skeleton", help="exploratory Phase 1 run: every treatment to baselines, scored"
+    ).set_defaults(run=_skeleton)
 
     pre = groups.add_parser("prereg", help="prediction lock").add_subparsers(
         dest="command", required=True

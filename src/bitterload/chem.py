@@ -79,6 +79,14 @@ def q_value(sequence: str) -> float:
     return sum(NEY_DELTA_F[residue] for residue in sequence) / len(sequence)
 
 
+def q_values(sequences: pd.Series) -> np.ndarray:
+    """Ney's Q of many sequences at once, by residue counts."""
+    total = np.zeros(len(sequences))
+    for residue, delta_f in NEY_DELTA_F.items():
+        total += sequences.str.count(residue).to_numpy(dtype=float) * delta_f
+    return total / sequences.str.len().to_numpy(dtype=float)
+
+
 def micromolar(mass_mg_per_l: float, sequence: str) -> float:
     """Convert a mass concentration in mg/L to µmol/L."""
     return mass_mg_per_l / peptide_mass(sequence, monoisotopic=False) * 1000.0

@@ -1,4 +1,4 @@
-.PHONY: help setup fetch substrates check lint format typecheck clean
+.PHONY: help setup fetch substrates skeleton check lint format typecheck clean
 
 # Optional stacks to install with `make setup`, e.g. EXTRAS="--extra plm --extra chem"
 EXTRAS ?=
@@ -15,6 +15,9 @@ fetch:            ## download every open dataset in configs/datasets.toml and ve
 
 substrates:       ## build pea, soy and lupin mature chains from UniProt into data/processed/substrates/
 	uv run bitterload substrate build pea soy lupin
+
+skeleton:         ## exploratory Phase 1 run: corpus treatments to baselines, scored on the development study
+	uv run bitterload skeleton
 
 check:            ## validate configs, curated tables and the prediction lock (offline)
 	uv run bitterload check

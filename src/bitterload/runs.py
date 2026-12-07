@@ -68,7 +68,8 @@ class Run:
             "experiment": self.experiment,
             "started_utc": self.directory.name.split("-")[0],
             "git_sha": _git("rev-parse", "HEAD"),
-            "git_dirty": bool(_git("status", "--porcelain")),
+            # Run outputs under results/ do not count as uncommitted changes to the code.
+            "git_dirty": bool(_git("status", "--porcelain", "--", ".", ":!results")),
             "config": self.config,
             "config_sha256": config_hash(self.config),
             "seed": self.seed,

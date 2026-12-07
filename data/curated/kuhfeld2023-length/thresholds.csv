@@ -1,0 +1,12 @@
+# Source: Kuhfeld, Eshpari, Atamer & Dallas, Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792 (CC BY 4.0).
+# Transcribed from the thesis version of the same chapter: R. Kuhfeld, Identification of Bitter Peptides in Aged Cheddar Cheese,
+# M.S. thesis, Oregon State University, 2023, https://ir.library.oregonstate.edu/downloads/ht24ws693 (PDF sha256 a5da2a78d6fe350ff3196c480be0726dd3b0ce0b3bc02407b430e5d3271ba96c).
+# The source states group means of human bitter thresholds (umol/L) by peptide length only as below; it gives no per-length table.
+# page is the printed thesis page. Group II lengths range from 3 to 25 residues (page 15), so the >= 4 group stops at 25.
+# scheme: primary rows are used by the skeleton; lowest_band is the subgroup mean the source singles out, kept for reference.
+# Transcribed 2026-12-07; check a row against its source before relying on it.
+min_length,max_length,threshold_umol_per_l,scheme,page,group,quote
+2,2,14000,primary,22,"group IV dipeptides with exact thresholds (Table 2.5)","The average bitterness threshold value for dipeptides with exact bitterness threshold values found in group IV (Table 2.5) is approximately 14,000 umol/L"
+3,3,6300,primary,22,"tripeptides from groups II and V (Tables 2.3 and 2.6)","Tripeptides from groups II and V and (Tables 3 and 6) have an average bitterness threshold value of approximately 6,300 umol/L"
+4,25,330,primary,22,"group II peptides with 4 or more residues","The mean bitterness threshold value of peptides that have >= 4 amino acids (group II; Table 2.4) are 330 umol/L"
+9,11,195,lowest_band,15,"group II peptides of 9, 10 and 11 residues","peptides with 9, 10 and 11 amino acid lengths showed the lowest average bitterness thresholds with a mean of 195 umol/L"

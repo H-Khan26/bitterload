@@ -85,9 +85,29 @@ def _analysis_plan() -> list[str]:
     return found
 
 
+def _skeleton() -> list[str]:
+    config = tomllib.loads((paths.CONFIGS / "skeleton.toml").read_text())
+    studies = pd.read_csv(corpus.DIRECTORY / "studies.csv", comment="#").set_index("study_id")
+    found = [
+        f"skeleton.substrates: '{name}' has no substrate config"
+        for name in config["substrates"].values()
+        if not (substrate.CONFIG_DIR / f"{name}.toml").exists()
+    ]
+    for table in ("h_tot", "protein_g_per_l"):
+        found += [
+            f"skeleton.{table}: unknown study '{study}'"
+            for study in config[table]
+            if study not in studies.index
+        ]
+    scored = config["scored_study"]
+    if scored not in studies.index or studies.loc[scored, "role"] != "development":
+        found.append(f"skeleton.scored_study: '{scored}' is not a development study")
+    return found
+
+
 def run_all() -> list[str]:
     found = []
-    for check in (_datasets, _substrates, _corpus, _analysis_plan):
+    for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton):
         found.extend(check())
     found.extend(enzymes.problems(enzymes.load()))
     for directory in (paths.CONFIGS, paths.CURATED, paths.PREREG):

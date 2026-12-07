@@ -1,0 +1,25 @@
+# Phase 1 walking skeleton: corpus treatments through the rule-level engine to baseline numbers,
+# scored against the development study only. Every output is labelled exploratory.
+
+scored_study = "meinlschmidt2016"
+threshold_scheme = "primary"  # rows of data/curated/kuhfeld2023-length/thresholds.csv
+seed = 0
+
+# Study substrate text (studies.csv, verbatim) -> substrate config. Unlisted texts are skipped.
+[substrates]
+"soy protein isolate" = "soy"
+"pea protein isolate" = "pea"
+"lupin protein isolate" = "lupin"
+
+# h_tot (mmol/g) behind each study's reported DH, as studies.csv dh_method_detail states it.
+# Studies without a stated value are skipped.
+[h_tot]
+meinlschmidt2016 = 7.8  # "OPA (serine standard, htot 7.8)"
+schlegel2019 = 7.8  # "OPA (serine standard, htot 7.8 soy factor)"
+garcia-arteaga2022 = 8.0  # "OPA (serine, htot 8.0, alpha 1.0, beta 4.0)"
+
+# Grams of protein per litre as tasted. Solutions in % w/w are read as g per 100 g at a density
+# of 1 kg/L, with the hydrolysate taken as all protein.
+[protein_g_per_l]
+meinlschmidt2016 = 25.0  # "2.5% w/w solutions pH 7.0"
+schlegel2019 = 10.0  # "1% w/w"

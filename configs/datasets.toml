@@ -54,6 +54,14 @@ licence = "Article CC BY 4.0; the supplement needs a manual browser download"
 source = "Kuhfeld et al., Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792"
 used_in = ["phase-2"]
 
+[datasets.kuhfeld2023-length]
+title = "Mean human bitter thresholds by peptide length (2, 3 and 4-25 residues) from the cheese bitter-peptide compilation"
+access = "curated"
+licence = "CC BY 4.0 (article); four group means transcribed from the thesis version"
+source = "Kuhfeld et al., Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792; thesis https://ir.library.oregonstate.edu/downloads/ht24ws693, pages 15 and 22"
+used_in = ["phase-1"]
+files = [{ name = "thresholds.csv" }]
+
 [datasets.igf-pea]
 title = "Pea and potato hydrolysate peptides with human thresholds (38 peptides; 22 potato rows are public)"
 access = "restricted"
