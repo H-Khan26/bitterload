@@ -34,8 +34,11 @@ native_compounds = "PA1b held constant across enzymes with a wide prior; reporte
 [test]
 # Tested in this order; the second is estimation, not a second chance at significance.
 primary = "partial Spearman of bitter load against bitterness given DH, pooled as T = sum_j sqrt(n_j - 1) * rho_j"
-null_distribution = "permutation of enzyme labels, applied consistently across studies that share an enzyme"
+null_distribution = "Freedman-Lane permutation of enzyme labels (residuals of bitterness on DH are permuted, then refit), applied consistently across studies that share an enzyme"
 alpha_one_sided = 0.025
+# At 9 to 11 treatments a single-study Freedman-Lane test rejects about 7% at nominal 5% when
+# predictions correlate 0.95 with DH (analysis/design/partial_spearman_size.py).
+size_calibration = "set in phase 4: the rejection threshold is lowered until the simulated size of the pooled test, at the confirmatory study sizes and with predictions correlated 0.95 with DH, is at most alpha_one_sided"
 estimate = "Fisher-z random effects with Hartung-Knapp-Sidik-Jonkman interval"
 underpowered_rule = "below min_studies the pooled statistic is reported as an estimate with its interval and no pass or fail is claimed"
 
