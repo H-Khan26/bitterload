@@ -23,8 +23,8 @@ from bitterload import paths
 MANIFEST = paths.CONFIGS / "datasets.toml"
 TIER_DIRS = {"open": paths.RAW, "curated": paths.CURATED, "restricted": paths.RESTRICTED}
 USER_AGENT = "bitterload-fetch/0.1"
-ATTEMPTS = 3  # tries per file before it is reported as failed
-PAUSE_S = 10.0  # seconds between tries
+ATTEMPTS = 5  # tries in a row that add no bytes before a file is reported as failed
+PAUSE_S = 10.0  # seconds between tries, doubled after each try that adds no bytes
 MAX_TRIES = 60  # connections per file, however much each one adds
 
 
@@ -145,7 +145,7 @@ def download(
         failures = 0 if after > before else failures + 1
         if failures >= attempts:
             break
-        time.sleep(pause)
+        time.sleep(pause * 2**failures)
     partial.unlink(missing_ok=True)
     raise last_error
 
