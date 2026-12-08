@@ -11,13 +11,12 @@ from __future__ import annotations
 
 import json
 import tomllib
-import urllib.request
 from dataclasses import asdict, dataclass
 from pathlib import Path
 
 import pandas as pd
 
-from bitterload import chem, paths
+from bitterload import chem, paths, registry
 
 UNIPROT_ENTRY = "https://rest.uniprot.org/uniprotkb/{accession}.json"
 CACHE = paths.RAW / "uniprot"
@@ -49,8 +48,7 @@ def fetch_entry(accession: str, *, refresh: bool = False) -> dict:
     cached = CACHE / f"{accession}.json"
     if refresh or not cached.exists():
         CACHE.mkdir(parents=True, exist_ok=True)
-        with urllib.request.urlopen(UNIPROT_ENTRY.format(accession=accession), timeout=60) as r:
-            cached.write_bytes(r.read())
+        registry.download(UNIPROT_ENTRY.format(accession=accession), cached)
     return json.loads(cached.read_text())
 
 
