@@ -1,0 +1,139 @@
+{
+  "experiment": "skeleton",
+  "started_utc": "20261208T034711Z",
+  "git_sha": "6e8b1effdeb99a58c4fe10c34b2145646e429f2c",
+  "git_dirty": false,
+  "config": {
+    "label": "exploratory",
+    "skeleton": {
+      "scored_study": "meinlschmidt2016",
+      "threshold_scheme": "primary",
+      "seed": 0,
+      "substrates": {
+        "soy protein isolate": "soy",
+        "pea protein isolate": "pea",
+        "lupin protein isolate": "lupin"
+      },
+      "h_tot": {
+        "meinlschmidt2016": 7.8,
+        "schlegel2019": 7.8,
+        "garcia-arteaga2020": 8.0,
+        "garcia-arteaga2022": 8.0
+      },
+      "tasting": {
+        "meinlschmidt2016": {
+          "percent_w_w": 2.5,
+          "protein_fraction": 1.0,
+          "source": "studies.csv sensory_method: 2.5% w/w solutions pH 7.0; no protein content stated"
+        },
+        "schlegel2019": {
+          "percent_w_w": 1.0,
+          "protein_fraction": 1.0,
+          "source": "studies.csv sensory_method: 1% w/w; no protein content stated"
+        },
+        "garcia-arteaga2020": {
+          "percent_w_w": 2.0,
+          "protein_fraction": 0.839,
+          "source": "studies.csv sensory_method: 2% w/w in tap water pH 7.0; protein 83.9 +/- 0.6% of PPI in Table A-1 of data/raw/garcia-arteaga2020/Datasets_14022020.pdf (basis not printed; hydrolysates 83.3-84.5%)"
+        }
+      }
+    },
+    "engine": {
+      "shares": null,
+      "method": "expected",
+      "complete": false,
+      "mechanism": "one-by-one"
+    },
+    "mass_shares": "equal per parent protein",
+    "thresholds": [
+      {
+        "min_length": 2,
+        "max_length": 2,
+        "threshold_umol_per_l": 14000,
+        "scheme": "primary",
+        "page": 22,
+        "group": "group IV dipeptides with exact thresholds (Table 2.5)"
+      },
+      {
+        "min_length": 3,
+        "max_length": 3,
+        "threshold_umol_per_l": 6300,
+        "scheme": "primary",
+        "page": 22,
+        "group": "tripeptides from groups II and V (Tables 2.3 and 2.6)"
+      },
+      {
+        "min_length": 4,
+        "max_length": 25,
+        "threshold_umol_per_l": 330,
+        "scheme": "primary",
+        "page": 22,
+        "group": "group II peptides with 4 or more residues"
+      }
+    ],
+    "baselines": [
+      "dh_percent",
+      "sum_dot",
+      "sum_dot_suprathreshold",
+      "max_dot",
+      "sum_log1p_dot",
+      "sum_sqrt_dot",
+      "q_weighted",
+      "p1_bitter_fraction",
+      "complete_sum_dot"
+    ],
+    "rank_ties_significant_digits": 12,
+    "partial_p": "freedman-lane"
+  },
+  "config_sha256": "f14b3af86a350a48f6487f1f2b454f4235d960125d2993d68ec5d966b94c0a7f",
+  "seed": 0,
+  "datasets": {
+    "corpus/studies.csv": "591b1e0af17e5bb706b6d03b2be5db009b270ce96186ae3acb5682dfd658b847",
+    "corpus/treatments.csv": "f8cd13d27beb244ddbbd7d717290804a8b97e2434799c98a1c451a4ec51d6433",
+    "kuhfeld2023-length/thresholds.csv": "7a8b6bef573750deb5edb632e445571d9d31b8741ef2487c1a894ff3a26742a9",
+    "data/raw/uniprot/F5B8V6.json": "07df9adc537b6d1c016690136d1f4dc308d248130f6fb39c77d26e8846a58d63",
+    "data/raw/uniprot/F5B8V7.json": "773ec7256d7bbe8785ea9d475480a97a97c09f63056aa4191bdcd49f17b5708c",
+    "data/raw/uniprot/F5B8V8.json": "3089261afabac9c8ccc85cb85589a5178944b7751ecd83c6fae1bc3848e1662d",
+    "data/raw/uniprot/F5B8V9.json": "82a5e8b1f6adb1912039fca66be46f9109d7a09be0f55b29424403ef14c8ff48",
+    "data/raw/uniprot/F5B8W0.json": "a61661e56a43ed81577a992642954e11818a54fdd6410269ec0df2927b2bac34",
+    "data/raw/uniprot/F5B8W1.json": "4b7b48f19a3c92ea8f18a622bf7d7eb389271e0067aec2e5c443a1baca502029",
+    "data/raw/uniprot/F5B8W2.json": "83e0d1be4130dc1fff70549f209a6124709d7363dbe33ab3b778500942c8844b",
+    "data/raw/uniprot/F5B8W3.json": "abad9b971af68e0c54d9c2006feade67a336e952e4aee450fcc4d0bccae666d8",
+    "data/raw/uniprot/F5B8W4.json": "4e965fb44f00b0128a759bb66e9aa62d6d64d887526e9b8efe0e70500734dffe",
+    "data/raw/uniprot/F5B8W5.json": "8a6fac890b074666bede12d2de021ca44ff27cc90ad77a0b803a09a0c6eedf43",
+    "data/raw/uniprot/Q42369.json": "58a593ce4b8fa0c97951a98f0002c36ff3206bc33bc698cffb9f70cf95de17df",
+    "data/raw/uniprot/F5B8W7.json": "96bf3e05685832406294813e127c1962f01c57994db64ccab17afeb03a28c8d6",
+    "data/raw/uniprot/F5B8W8.json": "ca3aabb8d2c4d59d68632f48a5b219ca69f8353dc55943369a422e37ae22fe89",
+    "data/raw/uniprot/Q99235.json": "91b18654730748ea9e504961957f9dff525f028fd2637d8b3271963b07390c0b",
+    "data/raw/uniprot/F5B8X0.json": "b6ce0cc2095f282e94be4d154b765f1dfdd3dc0f9a5397d9de256259f530b1fa",
+    "data/raw/uniprot/F5B8X1.json": "1ccc8e8b155c93f52871bf281adcd6f4a7551d0aa1603d8cfeffb4cc502e50ba",
+    "data/raw/uniprot/P02857.json": "98985ec74aa5b671f6792762486eb12f6b1e41658a6432d4f95d3b0ba98be936",
+    "data/raw/uniprot/P15838.json": "317750b190f3dae9b64042310c5b9d2ee025d02a28b6a28702179b8fff70d7b8",
+    "data/raw/uniprot/P05692.json": "be02513acf8263a2285cb99b4e1cfcb27146050fc7491b01db22ca928232cd16",
+    "data/raw/uniprot/P13918.json": "4df19fd3c16ed355f918997e496afd7854cc6bbfbaf28b85be955968cf65c441",
+    "data/raw/uniprot/P13915.json": "e7aa241c559182732aa6100b9470fd7df732c86ec597d59b1577f52ba33c5e36",
+    "data/raw/uniprot/P08688.json": "8e0758d0efea954ebe3f9600eff43da2776c97e8417033880f82cc6790291979",
+    "data/raw/uniprot/A0A9D5GVC2.json": "0ce071cf5ee86a1d16980ff3dbb2283131c31ac793c64947320730798c1d5a04",
+    "data/raw/uniprot/P04776.json": "77e22e71bc10ab03afecf6ab4f18c37ef7ec3b9f16fcb8b823a4aff93d323ed6",
+    "data/raw/uniprot/P04405.json": "976108e66631f7c01a9612855fd59ecc311fb9bdd0833f1caf1daed56abdc94d",
+    "data/raw/uniprot/P11828.json": "4c256d1109cfe573201fca2ade67c33998c42053f96f9603a620794ded9d8acb",
+    "data/raw/uniprot/P02858.json": "1e96577013d6aef9dec29d1fb89f333166bb9c4b6ac7a7bb9d44c301ca259c1d",
+    "data/raw/uniprot/P04347.json": "0369aaaeeff5ec1af5625157ea5fccf2e656cbb4ae3e829973f2950668c7708b",
+    "data/raw/uniprot/P0DO16.json": "86238ec5a411627c7b70bfad3157d5852391b6b1909cf5ca19d13f5b11f3c1a2",
+    "data/raw/uniprot/P11827.json": "9d7b76b718f25fa47b955b0f00961d75b279130e379efffe2d95bb968cfbe862",
+    "data/raw/uniprot/P25974.json": "5a39a150d61871002ffbca223c01cc867206822ebcd96e7f68a6b527a7cced86",
+    "data/raw/uniprot/F7J077.json": "9fb0f381533091a4d681a0eecd33ca71850156126565da6a2a93e1e1ca7ba68f",
+    "data/raw/uniprot/Q39837.json": "03fb18d07c2309d6cb4076ae6a5112e25ef683dc60511dd8adf31061d863e8ee",
+    "data/raw/uniprot/P19594.json": "4c0dd238bdf649a59837d862a381a69fd540cad72e60edb300dbf8c47e46e470",
+    "data/raw/uniprot/P01070.json": "fcb039ad8fb6e928983e90d0cc8f8021ee69649c47634555b894e2934f53145f",
+    "corpus.outcomes() development rows of meinlschmidt2016": "8ff5615e1a9af0a94bd6e666b4cd5e4409e279b1a96130ce64f213d0b2155920"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}
