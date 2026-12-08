@@ -155,6 +155,8 @@ class RuleDigester:
                     native[chain.sequence] = native.get(chain.sequence, 0.0) + umol
             else:
                 status = "cut" if p_raw <= 1.0 else "saturated"
+                if self.complete:
+                    status = "complete"
                 p_used = 1.0 if self.complete else min(p_raw, 1.0)
                 if self.method == "expected":
                     result = expected_chain(chain.length, chain_sites, p_used)

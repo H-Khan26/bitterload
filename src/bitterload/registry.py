@@ -10,6 +10,9 @@ Each file is pinned by SHA-256 so a run can state exactly which bytes it used.
 from __future__ import annotations
 
 import hashlib
+import http.client
+import shutil
+import time
 import tomllib
 import urllib.request
 from dataclasses import dataclass, field
@@ -20,6 +23,8 @@ from bitterload import paths
 MANIFEST = paths.CONFIGS / "datasets.toml"
 TIER_DIRS = {"open": paths.RAW, "curated": paths.CURATED, "restricted": paths.RESTRICTED}
 USER_AGENT = "bitterload-fetch/0.1"
+ATTEMPTS = 3  # tries per file before it is reported as failed
+PAUSE_S = 10.0  # seconds between tries
 
 
 @dataclass(frozen=True)
@@ -84,8 +89,31 @@ def file_state(dataset: Dataset, data_file: DataFile) -> str:
     return "ok" if sha256_of(path) == data_file.sha256 else "mismatch"
 
 
-def fetch(dataset: Dataset, *, force: bool = False) -> list[tuple[DataFile, str]]:
-    """Download an open dataset's files and return each file's state after the download."""
+def download(url: str, target: Path, *, attempts: int = ATTEMPTS, pause: float = PAUSE_S) -> None:
+    """Stream a URL to target through a temporary file, retrying after a pause on failure."""
+    partial = target.with_name(target.name + ".part")
+    for attempt in range(1, attempts + 1):
+        try:
+            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+            with (
+                urllib.request.urlopen(request, timeout=120) as response,
+                partial.open("wb") as out,
+            ):
+                shutil.copyfileobj(response, out)
+            partial.replace(target)
+            return
+        except (OSError, http.client.HTTPException):
+            partial.unlink(missing_ok=True)
+            if attempt == attempts:
+                raise
+            time.sleep(pause)
+
+
+def fetch(dataset: Dataset, *, force: bool = False) -> list[tuple[DataFile, str, str]]:
+    """Download an open dataset's files; (file, state, error) for each, state "failed" on error.
+
+    A failed file does not stop the others, so one flaky server cannot hide the rest.
+    """
     if dataset.access != "open":
         raise ValueError(f"{dataset.name} is {dataset.access}: it is not downloaded automatically")
     dataset.directory.mkdir(parents=True, exist_ok=True)
@@ -93,10 +121,12 @@ def fetch(dataset: Dataset, *, force: bool = False) -> list[tuple[DataFile, str]
     for data_file in dataset.files:
         target = dataset.path(data_file.name)
         if force or not target.exists():
-            request = urllib.request.Request(data_file.url, headers={"User-Agent": USER_AGENT})
-            with urllib.request.urlopen(request, timeout=120) as response:
-                target.write_bytes(response.read())
-        states.append((data_file, file_state(dataset, data_file)))
+            try:
+                download(data_file.url, target)
+            except (OSError, http.client.HTTPException) as error:
+                states.append((data_file, "failed", f"{type(error).__name__}: {error}"))
+                continue
+        states.append((data_file, file_state(dataset, data_file), ""))
     return states
 
 

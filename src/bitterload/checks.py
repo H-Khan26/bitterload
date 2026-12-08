@@ -93,7 +93,7 @@ def _skeleton() -> list[str]:
         for name in config["substrates"].values()
         if not (substrate.CONFIG_DIR / f"{name}.toml").exists()
     ]
-    for table in ("h_tot", "protein_g_per_l"):
+    for table in ("h_tot", "tasting"):
         found += [
             f"skeleton.{table}: unknown study '{study}'"
             for study in config[table]

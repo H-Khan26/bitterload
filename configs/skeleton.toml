@@ -16,10 +16,22 @@ seed = 0
 [h_tot]
 meinlschmidt2016 = 7.8  # "OPA (serine standard, htot 7.8)"
 schlegel2019 = 7.8  # "OPA (serine standard, htot 7.8 soy factor)"
+garcia-arteaga2020 = 8.0  # "htot 8.0, alpha 1.0, beta 4.0, general values for unexamined raw material"
 garcia-arteaga2022 = 8.0  # "OPA (serine, htot 8.0, alpha 1.0, beta 4.0)"
 
-# Grams of protein per litre as tasted. Solutions in % w/w are read as g per 100 g at a density
-# of 1 kg/L, with the hydrolysate taken as all protein.
-[protein_g_per_l]
-meinlschmidt2016 = 25.0  # "2.5% w/w solutions pH 7.0"
-schlegel2019 = 10.0  # "1% w/w"
+# Protein as tasted: percent_w_w x 10 g/L (density 1 kg/L) x protein_fraction, the share of
+# protein in the tasted powder. protein_fraction is 1.0 where the study states none.
+[tasting.meinlschmidt2016]
+percent_w_w = 2.5
+protein_fraction = 1.0
+source = "studies.csv sensory_method: 2.5% w/w solutions pH 7.0; no protein content stated"
+
+[tasting.schlegel2019]
+percent_w_w = 1.0
+protein_fraction = 1.0
+source = "studies.csv sensory_method: 1% w/w; no protein content stated"
+
+[tasting.garcia-arteaga2020]
+percent_w_w = 2.0
+protein_fraction = 0.839
+source = "studies.csv sensory_method: 2% w/w in tap water pH 7.0; protein 83.9 +/- 0.6% of PPI in Table A-1 of data/raw/garcia-arteaga2020/Datasets_14022020.pdf (basis not printed; hydrolysates 83.3-84.5%)"

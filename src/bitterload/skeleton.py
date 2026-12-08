@@ -16,7 +16,6 @@ from typing import Any
 
 import numpy as np
 import pandas as pd
-from scipy import stats
 
 from bitterload import (
     baselines,
@@ -51,8 +50,19 @@ def load_config() -> dict[str, Any]:
     return tomllib.loads(CONFIG.read_text())
 
 
-def _percent(text: Any) -> float:
-    return float(str(text).strip().rstrip("%")) if isinstance(text, str) else float("nan")
+def protein_g_per_l(tasting: dict[str, Any]) -> float:
+    """Protein per litre as tasted: % w/w at 1 kg/L times the isolate's protein fraction."""
+    return float(tasting["percent_w_w"]) * 10.0 * float(tasting["protein_fraction"])
+
+
+def untreated_dh(treatments: pd.DataFrame) -> dict[str, float]:
+    """Each study's DH of its untreated isolate, where one is reported."""
+    rows = treatments[
+        (treatments["enzyme_preparation"] == "none") & treatments["dh_percent"].notna()
+    ]
+    return {
+        str(study): float(group["dh_percent"].iloc[0]) for study, group in rows.groupby("study_id")
+    }
 
 
 def select(
@@ -60,8 +70,10 @@ def select(
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Treatments to predict, and every other treatment with the first reason it is skipped."""
     studies = corpus.studies().set_index("study_id")
+    treatments = corpus.treatments()
+    untreated = untreated_dh(treatments)
     keep, skipped = [], []
-    for row in corpus.treatments().to_dict(orient="records"):
+    for row in treatments.to_dict(orient="records"):
         study = studies.loc[row["study_id"]]
         preparation = enzymes.resolve(row["enzyme_preparation"], preparations)
         reasons = [
@@ -74,7 +86,7 @@ def select(
                 f"no substrate config for '{study['substrate']}'",
             ),
             (row["study_id"] not in config["h_tot"], "no h_tot stated for the study's DH"),
-            (row["study_id"] not in config["protein_g_per_l"], "no tasting concentration"),
+            (row["study_id"] not in config["tasting"], "no tasting concentration"),
             (preparation is None, "no enzyme definition matches the preparation"),
             (
                 preparation is not None and not preparation.simulable,
@@ -87,13 +99,16 @@ def select(
         if reason is not None or preparation is None:
             skipped.append({**record, "reason": reason})
             continue
+        baseline_dh = untreated.get(str(row["study_id"]), float("nan"))
         keep.append(
             {
                 **record,
                 "substrate_config": config["substrates"][study["substrate"]],
                 "preparation": preparation.key,
                 "h_tot_reported": float(config["h_tot"][row["study_id"]]),
-                "protein_g_per_l": float(config["protein_g_per_l"][row["study_id"]]),
+                "protein_g_per_l": protein_g_per_l(config["tasting"][row["study_id"]]),
+                "untreated_dh_percent": baseline_dh,
+                "dh_at_or_below_untreated": bool(row["dh_percent"] <= baseline_dh),
             }
         )
     return pd.DataFrame(keep), pd.DataFrame(skipped)
@@ -134,6 +149,8 @@ def predict(
                 "e_s": row["e_s"],
                 "time_min": row["time_min"],
                 "dh_percent": row["dh_percent"],
+                "untreated_dh_percent": row["untreated_dh_percent"],
+                "dh_at_or_below_untreated": row["dh_at_or_below_untreated"],
                 "h_tot_reported": row["h_tot_reported"],
                 "protein_g_per_l": row["protein_g_per_l"],
                 **load,
@@ -151,15 +168,56 @@ def predict(
     return pd.DataFrame(rows), pd.concat(diagnostics, ignore_index=True)
 
 
+def _dose_percent(text: Any) -> float | None:
+    """E/S in percent from text such as "0.5%"; None when missing or in other units."""
+    if not isinstance(text, str) or not text.strip().endswith("%"):
+        return None
+    try:
+        return float(text.strip().rstrip("%"))
+    except ValueError:
+        return None
+
+
+def _doses(rows: pd.DataFrame) -> dict[Any, float]:
+    """Order key of each row's dose within one preparation; raises if doses cannot be ordered.
+
+    A preparation with one dose text (missing included) is one dose group whatever the text.
+    """
+    raw = rows["e_s"].map(lambda v: v.strip() if isinstance(v, str) else None)
+    if raw.nunique(dropna=False) == 1:
+        return dict.fromkeys(rows.index, 0.0)
+    parsed = raw.map(_dose_percent)
+    bad = parsed.isna()
+    if bad.any():
+        raise ValueError(
+            f"{rows['preparation'].iloc[0]} has several doses that cannot be ordered: "
+            f"treatments {rows.loc[bad, 'treatment_id'].tolist()} "
+            f"(e_s {sorted(set(raw[bad].fillna('missing')))})"
+        )
+    return {index: float(value) for index, value in parsed.items()}
+
+
 def scoring_units(predictions: pd.DataFrame, study: str) -> dict[str, pd.DataFrame]:
     """One row per preparation at its longest time; a preparation tasted at several doses
-    takes its highest dose in "primary" and its lowest in "lower_dose"."""
+    takes its highest dose in "primary" and its lowest in "lower_dose". Missing times,
+    unorderable doses and duplicate (preparation, dose, time) rows are errors."""
     rows = predictions[predictions["study_id"] == study].copy()
-    rows["_time"] = rows["time_min"].astype(float)
-    rows["_dose"] = rows["e_s"].map(_percent)
-    longest = rows[
-        rows["_time"] == rows.groupby(["preparation", "_dose"])["_time"].transform("max")
-    ]
+    times = pd.to_numeric(rows["time_min"], errors="coerce")
+    if times.isna().any():
+        raise ValueError(f"no usable time_min: {rows.loc[times.isna(), 'treatment_id'].tolist()}")
+    doses: dict[Any, float] = {}
+    for _, group in rows.groupby("preparation"):
+        doses.update(_doses(group))
+    rows["_time"] = times
+    rows["_dose"] = pd.Series(doses)
+    duplicated = rows.duplicated(["preparation", "_dose", "_time"], keep=False)
+    if duplicated.any():
+        raise ValueError(
+            "duplicate (preparation, dose, time) rows: "
+            f"{rows.loc[duplicated, 'treatment_id'].tolist()}"
+        )
+    longest_time = rows.groupby(["preparation", "_dose"])["_time"].transform("max")
+    longest = rows[rows["_time"] == longest_time]
     units = {}
     for name, pick in (("primary", "idxmax"), ("lower_dose", "idxmin")):
         chosen = getattr(longest.groupby("preparation")["_dose"], pick)()
@@ -167,42 +225,61 @@ def scoring_units(predictions: pd.DataFrame, study: str) -> dict[str, pd.DataFra
     return units
 
 
-def score(units: dict[str, pd.DataFrame], seed: int) -> tuple[pd.DataFrame, pd.DataFrame]:
+def _stats_columns(prefix: str, result: rankstats.Association | None) -> dict[str, Any]:
+    if result is None:
+        nan = float("nan")
+        result = rankstats.Association(
+            n=0, rho=nan, low=nan, high=nan, p_value=nan, p_method="", bootstrap_valid=0
+        )
+    return {
+        prefix: result.rho,
+        f"{prefix}_low": result.low,
+        f"{prefix}_high": result.high,
+        f"{prefix}_p": result.p_value,
+        f"{prefix}_p_method": result.p_method,
+        f"{prefix}_bootstrap_valid": result.bootstrap_valid,
+        f"{prefix}_missing": result.missing,
+        f"{prefix}_note": result.note,
+    }
+
+
+def score(
+    units: dict[str, pd.DataFrame], outcomes: pd.DataFrame, seed: int
+) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Spearman and partial Spearman given DH of each baseline against measured bitterness."""
-    outcomes = corpus.outcomes()[["treatment_id", "bitterness"]]
     scored, table = [], []
     for unit, rows in units.items():
-        joined = rows.merge(outcomes, on="treatment_id", how="inner").sort_values("preparation")
+        joined = rows.merge(outcomes, on="treatment_id", how="left").sort_values("preparation")
+        unmatched = joined.loc[joined["bitterness"].isna(), "treatment_id"].tolist()
+        if unmatched:
+            raise ValueError(f"no bitterness for scored treatments {unmatched}")
         scored.append(joined.assign(unit=unit))
+        y = joined["bitterness"].to_numpy(dtype=float)
+        dh = joined["dh_percent"].to_numpy(dtype=float)
         for baseline in BASELINES:
             x = joined[baseline].to_numpy(dtype=float)
-            y = joined["bitterness"].to_numpy(dtype=float)
-            dh = joined["dh_percent"].to_numpy(dtype=float)
             plain = rankstats.associate(x, y, seed=seed)
             partial = rankstats.associate(x, y, dh, seed=seed) if baseline != "dh_percent" else None
+            same = bool(np.isfinite(x).all()) and bool(
+                np.array_equal(rankstats.ranks(x), rankstats.ranks(dh))
+            )
             table.append(
                 {
                     "label": LABEL,
                     "unit": unit,
                     "baseline": baseline,
                     "n": plain.n,
-                    "spearman": plain.rho,
-                    "spearman_low": plain.low,
-                    "spearman_high": plain.high,
-                    "spearman_p": plain.p_value,
-                    "partial_given_dh": partial.rho if partial else np.nan,
-                    "partial_low": partial.low if partial else np.nan,
-                    "partial_high": partial.high if partial else np.nan,
-                    "partial_p": partial.p_value if partial else np.nan,
-                    "same_order_as_dh": bool(np.array_equal(stats.rankdata(x), stats.rankdata(dh))),
-                    "p_method": plain.p_method,
-                    "bootstrap_valid": plain.bootstrap_valid,
+                    **_stats_columns("spearman", plain),
+                    **_stats_columns("partial_given_dh", partial),
+                    "same_order_as_dh": same,
                 }
             )
     return pd.concat(scored, ignore_index=True), pd.DataFrame(table)
 
 
 def _verdict(row: pd.Series) -> str:
+    if row["spearman_missing"]:
+        return f"not computable: {row['spearman_missing']} missing"
     if row["baseline"] == "dh_percent":
         return "reference"
     if not np.isfinite(row["spearman"]):
@@ -210,9 +287,18 @@ def _verdict(row: pd.Series) -> str:
     if row["same_order_as_dh"]:
         return "same ranking as DH"
     if not np.isfinite(row["partial_given_dh"]):
-        return "undefined"
-    beyond = row["partial_p"] < 0.05 and (row["partial_low"] > 0 or row["partial_high"] < 0)
+        return "partial undefined"
+    beyond = row["partial_given_dh_p"] < 0.05 and (
+        row["partial_given_dh_low"] > 0 or row["partial_given_dh_high"] < 0
+    )
     return "adds beyond DH" if beyond else "nothing shown beyond DH"
+
+
+def scored_outcomes(study: str) -> pd.DataFrame:
+    """Bitterness of one development study, read only through the corpus seal."""
+    outcomes = corpus.outcomes()
+    rows = outcomes.loc[outcomes["study_id"] == study, ["treatment_id", "bitterness"]]
+    return rows.reset_index(drop=True)
 
 
 def run() -> Path:
@@ -229,10 +315,12 @@ def run() -> Path:
             "mass_shares": "equal per parent protein",
             "thresholds": bands.drop(columns=["quote"]).to_dict(orient="records"),
             "baselines": list(BASELINES),
+            "rank_ties_significant_digits": rankstats.SIGNIFICANT_DIGITS,
+            "partial_p": "freedman-lane",
         },
         seed=int(config["seed"]),
     )
-    for file_name in ("studies.csv", "treatments.csv", "outcomes.csv"):
+    for file_name in ("studies.csv", "treatments.csv"):
         record.use("corpus", file_name)
     record.use(*baselines.THRESHOLDS)
     for name in sorted(set(todo["substrate_config"])):
@@ -241,7 +329,11 @@ def run() -> Path:
 
     predictions, diagnostics = predict(todo, preparations, bands)
     units = scoring_units(predictions, config["scored_study"])
-    scored, table = score(units, int(config["seed"]))
+    outcomes = record.use_frame(
+        f"corpus.outcomes() development rows of {config['scored_study']}",
+        scored_outcomes(config["scored_study"]),
+    )
+    scored, table = score(units, outcomes, int(config["seed"]))
     table["verdict"] = table.apply(_verdict, axis=1)
 
     out = record.directory
@@ -258,6 +350,17 @@ def run() -> Path:
     return out
 
 
+def _interval(row: dict[Any, Any], prefix: str) -> str:
+    if row[prefix + "_note"] and not np.isfinite(row[prefix]):
+        return f"{row[prefix + '_note']:44s}"
+    if not np.isfinite(row[prefix]):
+        return f"{'-':44s}"
+    return (
+        f"{row[prefix]:+.2f} [{row[prefix + '_low']:+.2f}, {row[prefix + '_high']:+.2f}] "
+        f"p={row[prefix + '_p']:.3f} {{{row[prefix + '_bootstrap_valid']}}}"
+    ).ljust(44)
+
+
 def _report(
     predictions: pd.DataFrame,
     skipped: pd.DataFrame,
@@ -265,44 +368,39 @@ def _report(
     table: pd.DataFrame,
     config: dict[str, Any],
 ) -> None:
-    print(
-        f"EXPLORATORY skeleton run: {len(predictions)} treatments predicted, {len(skipped)} skipped"
+    print(f"EXPLORATORY skeleton run: {len(predictions)} predicted, {len(skipped)} skipped")
+    counts = pd.concat(
+        [
+            predictions.groupby("study_id").size().rename("predicted"),
+            skipped.groupby("study_id").size().rename("skipped"),
+        ],
+        axis=1,
     )
+    print(counts.fillna(0).astype(int).to_string())
     for (study, reason), group in skipped.groupby(["study_id", "reason"], sort=True):
         print(f"  skipped {study}: {len(group)} x {reason}")
-    pd.set_option("display.width", 200)
+    for row in predictions[predictions["dh_at_or_below_untreated"]].to_dict(orient="records"):
+        print(
+            f"  DH at or below untreated: {row['treatment_id']} {row['preparation']} "
+            f"{row['time_min']} min, DH {row['dh_percent']} <= {row['untreated_dh_percent']}"
+        )
+    columns = [
+        "preparation", "e_s", "time_min", "dh_percent", "sum_dot", "q_weighted",
+        "p1_bitter_fraction", "complete_sum_dot", "molar_fraction_unscored", "bitterness",
+    ]  # fmt: skip
     for unit, rows in scored.groupby("unit", sort=False):
         print(f"\n{config['scored_study']} scoring rows ({unit}):")
-        print(
-            rows[
-                [
-                    "preparation",
-                    "e_s",
-                    "time_min",
-                    "dh_percent",
-                    "sum_dot",
-                    "q_weighted",
-                    "p1_bitter_fraction",
-                    "complete_sum_dot",
-                    "molar_fraction_unscored",
-                    "bitterness",
-                ]
-            ].to_string(index=False, float_format=lambda v: f"{v:.4g}")
-        )
+        print(rows[columns].to_string(index=False, float_format=lambda v: f"{v:.4g}"))
     for unit, rows in table.groupby("unit", sort=False):
+        methods = rows["partial_given_dh_p_method"].replace("", np.nan).dropna()
         print(
-            f"\nBaselines against bitterness ({unit}; n = {rows['n'].iloc[0]}, "
-            f"{rows['p_method'].iloc[0]} permutation p, 95% bootstrap percentile interval):"
+            f"\nBaselines against bitterness ({unit}; n = {rows['n'].iloc[0]})\n"
+            f"  Spearman p: {rows['spearman_p_method'].iloc[0]}; partial p: "
+            f"{methods.iloc[0] if len(methods) else '-'}\n"
+            "  95% bootstrap percentile intervals; valid resamples in braces"
         )
         for row in rows.to_dict(orient="records"):
-            partial = (
-                f"partial|DH {row['partial_given_dh']:+.2f} [{row['partial_low']:+.2f}, "
-                f"{row['partial_high']:+.2f}] p={row['partial_p']:.3f}"
-                if np.isfinite(row["partial_given_dh"])
-                else "partial|DH -"
-            )
             print(
-                f"  {row['baseline']:24s} rho {row['spearman']:+.2f} [{row['spearman_low']:+.2f}, "
-                f"{row['spearman_high']:+.2f}] p={row['spearman_p']:.3f}   {partial}   "
-                f"{row['verdict']}"
+                f"  {row['baseline']:24s} {_interval(row, 'spearman')} "
+                f"partial|DH {_interval(row, 'partial_given_dh')} {row['verdict']}"
             )

@@ -16,6 +16,8 @@ from importlib import metadata
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
+
 from bitterload import paths, registry
 
 TRACKED_PACKAGES = ("numpy", "pandas", "scipy", "scikit-learn", "torch", "transformers")
@@ -62,6 +64,13 @@ class Run:
         key = str(path.relative_to(paths.ROOT)) if path.is_relative_to(paths.ROOT) else str(path)
         self.datasets[key] = registry.sha256_of(path)
         return path
+
+    def use_frame(self, label: str, frame: pd.DataFrame) -> pd.DataFrame:
+        """Record a content hash of an in-memory table, such as one read through a seal."""
+        hashed = pd.util.hash_pandas_object(frame, index=False).to_numpy().tobytes()
+        columns = ",".join(map(str, frame.columns)).encode()
+        self.datasets[label] = hashlib.sha256(columns + hashed).hexdigest()
+        return frame
 
     def write_record(self) -> Path:
         record = {

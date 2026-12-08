@@ -89,5 +89,9 @@ for method in ruledigest.METHODS:
     print(
         f"  peptidome identical: {first.peptidome.equals(second.peptidome)}, "
         f"diagnostics identical: {first.diagnostics.equals(second.diagnostics)}, "
-        f"seed 1 differs: {not first.peptidome.equals(other.peptidome)}"
+        + (
+            f"seed 1 differs as it should: {not first.peptidome.equals(other.peptidome)}"
+            if method == "monte-carlo"
+            else f"seed has no effect, as it should: {first.peptidome.equals(other.peptidome)}"
+        )
     )

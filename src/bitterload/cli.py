@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 from dataclasses import asdict
 from pathlib import Path
@@ -34,16 +35,20 @@ def _data_status(_: argparse.Namespace) -> int:
 def _data_fetch(args: argparse.Namespace) -> int:
     manifest = registry.load_manifest()
     names = args.names or [n for n, d in manifest.items() if d.access == "open"]
-    failed = False
+    failures = []
     for name in names:
-        for data_file, state in registry.fetch(manifest[name], force=args.force):
+        for data_file, state, error in registry.fetch(manifest[name], force=args.force):
             path = manifest[name].path(data_file.name)
             if state == "unpinned":
                 print(f"unpinned  {name}/{data_file.name} sha256={registry.sha256_of(path)}")
             else:
-                print(f"{state:9s} {name}/{data_file.name}")
-            failed |= state == "mismatch"
-    return int(failed)
+                print(f"{state:9s} {name}/{data_file.name}" + (f"  {error}" if error else ""))
+            if state in {"failed", "mismatch"}:
+                failures.append(f"{state} {name}/{data_file.name} {error}".rstrip())
+    for failure in failures:
+        print(f"FAIL {failure}")
+    print(f"{len(failures)} file(s) failed")
+    return int(bool(failures))
 
 
 def _substrate_build(args: argparse.Namespace) -> int:
@@ -87,9 +92,15 @@ def _digest_inputs(args: argparse.Namespace) -> list[str]:
         found.append(f"unknown substrate '{args.substrate}'; configs: {substrate.names()}")
     if not 0.0 < args.dh <= 100.0:
         found.append(f"--dh {args.dh} is outside (0, 100]")
-    if not args.h_tot > 0.0:
-        found.append(f"--h-tot {args.h_tot} must be positive")
-    if args.replicates < 1:
+    if not (math.isfinite(args.h_tot) and args.h_tot > 0.0):
+        found.append(f"--h-tot {args.h_tot} must be a positive finite number")
+    if args.mechanism != ruledigest.MECHANISM:
+        found.append(
+            f"mechanism '{args.mechanism}' is not implemented; the rule-level engine "
+            f"supports only '{ruledigest.MECHANISM}'"
+        )
+    # --replicates and --seed only matter to Monte Carlo; the expected method ignores them.
+    if args.method == "monte-carlo" and args.replicates < 1:
         found.append("--replicates must be at least 1")
     try:
         _parse_shares(args.share)

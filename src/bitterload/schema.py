@@ -79,7 +79,8 @@ DIGEST_DIAGNOSTICS = Table(
         Column("accession", "str"),
         Column("protein_class", "str"),
         # cut: p <= 1 | saturated: p > 1, simulated at 1 | native: free peptide, not digested
-        Column("status", "str", allowed=("cut", "saturated", "native")),
+        # complete: every site cut whatever the DH (RuleDigester(complete=True))
+        Column("status", "str", allowed=("cut", "saturated", "native", "complete")),
         Column("umol_per_g_protein", "float"),  # the chain's abundance in the substrate
         Column("bonds", "int"),
         Column("sites", "int"),
