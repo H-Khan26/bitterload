@@ -89,8 +89,19 @@ def file_state(dataset: Dataset, data_file: DataFile) -> str:
     return "ok" if sha256_of(path) == data_file.sha256 else "mismatch"
 
 
-def download(url: str, target: Path, *, attempts: int = ATTEMPTS, pause: float = PAUSE_S) -> None:
-    """Stream a URL to target through a temporary file, retrying after a pause on failure."""
+def download(
+    url: str,
+    target: Path,
+    *,
+    sha256: str = "",
+    attempts: int = ATTEMPTS,
+    pause: float = PAUSE_S,
+) -> None:
+    """Stream a URL to target through a temporary file, retrying after a pause on failure.
+
+    A body shorter than the announced length, or one that misses the pinned checksum, counts as
+    a failed attempt: a dropped connection otherwise leaves a truncated file behind.
+    """
     partial = target.with_name(target.name + ".part")
     for attempt in range(1, attempts + 1):
         try:
@@ -100,6 +111,12 @@ def download(url: str, target: Path, *, attempts: int = ATTEMPTS, pause: float =
                 partial.open("wb") as out,
             ):
                 shutil.copyfileobj(response, out)
+                announced = response.headers.get("Content-Length")
+            received = partial.stat().st_size
+            if announced is not None and received != int(announced):
+                raise OSError(f"truncated download: {received} of {announced} bytes")
+            if sha256 and attempt < attempts and sha256_of(partial) != sha256:
+                raise OSError("downloaded file does not match its pinned checksum")
             partial.replace(target)
             return
         except (OSError, http.client.HTTPException):
@@ -122,7 +139,7 @@ def fetch(dataset: Dataset, *, force: bool = False) -> list[tuple[DataFile, str,
         target = dataset.path(data_file.name)
         if force or not target.exists():
             try:
-                download(data_file.url, target)
+                download(data_file.url, target, sha256=data_file.sha256)
             except (OSError, http.client.HTTPException) as error:
                 states.append((data_file, "failed", f"{type(error).__name__}: {error}"))
                 continue
