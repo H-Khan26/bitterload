@@ -25,6 +25,7 @@ TIER_DIRS = {"open": paths.RAW, "curated": paths.CURATED, "restricted": paths.RE
 USER_AGENT = "bitterload-fetch/0.1"
 ATTEMPTS = 3  # tries per file before it is reported as failed
 PAUSE_S = 10.0  # seconds between tries
+MAX_TRIES = 60  # connections per file, however much each one adds
 
 
 @dataclass(frozen=True)
@@ -89,6 +90,28 @@ def file_state(dataset: Dataset, data_file: DataFile) -> str:
     return "ok" if sha256_of(path) == data_file.sha256 else "mismatch"
 
 
+def _stream(url: str, partial: Path) -> tuple[int, int | None]:
+    """Append the rest of a URL's body to partial; (bytes on disk, total announced or None).
+
+    A non-empty partial file is continued with a Range request; a server that answers with the
+    whole body instead starts the file over.
+    """
+    have = partial.stat().st_size if partial.exists() else 0
+    headers = {"User-Agent": USER_AGENT}
+    if have:
+        headers["Range"] = f"bytes={have}-"
+    request = urllib.request.Request(url, headers=headers)
+    with urllib.request.urlopen(request, timeout=120) as response:
+        resumed = response.status == 206
+        if resumed:
+            total = response.headers.get("Content-Range", "").rpartition("/")[2]
+        else:
+            total = response.headers.get("Content-Length", "")
+        with partial.open("ab" if resumed else "wb") as out:
+            shutil.copyfileobj(response, out)
+    return partial.stat().st_size, int(total) if total.isdigit() else None
+
+
 def download(
     url: str,
     target: Path,
@@ -97,33 +120,34 @@ def download(
     attempts: int = ATTEMPTS,
     pause: float = PAUSE_S,
 ) -> None:
-    """Stream a URL to target through a temporary file, retrying after a pause on failure.
+    """Stream a URL to target through a temporary file, resuming after a dropped connection.
 
-    A body shorter than the announced length, or one that misses the pinned checksum, counts as
-    a failed attempt: a dropped connection otherwise leaves a truncated file behind.
+    A try that adds no bytes, or a complete body that misses the pinned checksum, is a failure;
+    `attempts` failures in a row raise the last error. Tries that add bytes are capped at MAX_TRIES.
     """
     partial = target.with_name(target.name + ".part")
-    for attempt in range(1, attempts + 1):
+    partial.unlink(missing_ok=True)
+    failures = 0
+    for _ in range(MAX_TRIES):
+        before = partial.stat().st_size if partial.exists() else 0
         try:
-            request = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
-            with (
-                urllib.request.urlopen(request, timeout=120) as response,
-                partial.open("wb") as out,
-            ):
-                shutil.copyfileobj(response, out)
-                announced = response.headers.get("Content-Length")
-            received = partial.stat().st_size
-            if announced is not None and received != int(announced):
-                raise OSError(f"truncated download: {received} of {announced} bytes")
-            if sha256 and attempt < attempts and sha256_of(partial) != sha256:
+            received, total = _stream(url, partial)
+            if total is not None and received < total:
+                raise OSError(f"truncated download: {received} of {total} bytes")
+            if sha256 and failures + 1 < attempts and sha256_of(partial) != sha256:
+                partial.unlink()
                 raise OSError("downloaded file does not match its pinned checksum")
             partial.replace(target)
             return
-        except (OSError, http.client.HTTPException):
-            partial.unlink(missing_ok=True)
-            if attempt == attempts:
-                raise
-            time.sleep(pause)
+        except (OSError, http.client.HTTPException) as error:
+            last_error = error
+        after = partial.stat().st_size if partial.exists() else 0
+        failures = 0 if after > before else failures + 1
+        if failures >= attempts:
+            break
+        time.sleep(pause)
+    partial.unlink(missing_ok=True)
+    raise last_error
 
 
 def fetch(dataset: Dataset, *, force: bool = False) -> list[tuple[DataFile, str, str]]:
