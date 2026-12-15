@@ -1,0 +1,105 @@
+# Digestion engine presets (bitterload.parameters, bitterload.engine). Every block states the
+# status of its numbers:
+#   cited    taken from a named source
+#   derived  computed from a cited dataset by code in this repository (MEROPS matrices)
+#   assumed  a starting value with no source, to be replaced by a fit
+#   fitted   estimated on measured peptidomes (none yet)
+# Matrices named by a model live in configs/merops_matrices.toml (status derived).
+
+# Phase 1 engine exactly: 0/1 rule weights, union of a preparation's endo sites, each chain
+# reaching the DH alone, phi = 0, exopeptidases left out.
+[presets.phase1]
+allocation = "per-chain"
+intact_fraction = 0.0
+min_copies = 0.0
+
+# Starting point for the Phase 3 fit.
+[presets.phase3]
+allocation = "shared"  # assumed: one exposure for the mixture
+intact_fraction = 0.0  # assumed: one-by-one until phi is fitted
+min_copies = 0.0
+
+# Class a: MEROPS matrix as weights within the rule.
+[presets.phase3.models."trypsin/trypsin"]
+mode = "mask"
+matrix = "S01.151"
+# P2 and P2' come from Deng et al. below, not from the matrix, so they are not counted twice.
+matrix_positions = ["P4", "P3", "P1", "P1'", "P3'", "P4'"]
+status = "derived"
+source = "MEROPS S01.151 matrix"
+
+[[presets.phase3.models."trypsin/trypsin".context]]
+positions = ["P2", "P2'"]
+residues = "KRDE"
+factors = [1.0, 0.24, 0.03]
+absent = 0.03
+status = "cited"
+source = "Deng et al. 2018 Process Biochem. 65:81, as Deng 2018 PhD thesis (WUR, edepot.wur.nl/429305) ch. 3: charged = K R D E at pH 8 (His neutral); mean k of sites with one charged residue at P2 or P2' is ~24% and with both ~3% of sites with neither (p. 59, eq. 16; conclusion p. 60); a missing P2 or P2' (chain terminus) is in the low/zero class (Table 3.5). Bovine trypsin; porcine trypsin is hindered mainly by D/E at P2 (ch. 4)."
+
+[presets.phase3.models."chymotrypsin/chymotrypsin"]
+mode = "mask"
+matrix = "S01.001"
+status = "derived"
+source = "MEROPS S01.001 matrix"
+
+[presets.phase3.models."pepsin/pepsin A"]
+mode = "mask"
+matrix = "A01.001"
+status = "derived"
+source = "MEROPS A01.001 matrix"
+
+# Bacillolysin-type neutral proteases: thermolysin (M04.001) as the stated proxy.
+[presets.phase3.models."M04.014"]
+mode = "mask"
+matrix = "M04.001"
+status = "derived"
+source = "MEROPS M04.001 (thermolysin) matrix as proxy"
+
+[presets.phase3.models."M04.018"]
+mode = "mask"
+matrix = "M04.001"
+status = "derived"
+source = "MEROPS M04.001 (thermolysin) matrix as proxy"
+
+# Flavourzyme exopeptidases.
+[presets.phase3.models."flavourzyme/leucine aminopeptidase"]
+rate = 1.0
+blocked_p1 = "P"
+blocked_p1_prime = "P"
+status = "assumed"
+source = "no step across an Xaa-Pro bond and no removal of an N-terminal Pro: the general rule for leucine aminopeptidases, not measured on Flavourzyme"
+
+[presets.phase3.models."flavourzyme/dipeptidyl peptidase IV"]
+rate = 0.5
+blocked_p1_prime = "P"
+status = "assumed"
+source = "releases Xaa-Pro (rule p1 = P in enzymes.toml) but not before a Pro at P1'; rate relative to the aminopeptidase assumed"
+
+# Component activity shares of the multi-endopeptidase preparations.
+[[presets.phase3.plans.alcalase]]
+kind = "endo"
+dh_share = 1.0
+shares = { "subtilisin Carlsberg" = 0.9, "glutamyl endopeptidase BL" = 0.1 }
+status = "assumed"
+source = "subtilisin as the main activity; the glutamyl endopeptidase share is a fit parameter"
+
+[[presets.phase3.plans.protamex]]
+kind = "endo"
+dh_share = 1.0
+shares = { "Bacillus licheniformis subtilisin" = 0.5, "Bacillus amyloliquefaciens neutral protease" = 0.5 }
+status = "assumed"
+source = "composition proprietary (enzymes.toml note); equal shares until fitted"
+
+# Flavourzyme: endo pass, then concurrent aminopeptidase and dipeptidyl peptidase on its products.
+[[presets.phase3.plans.flavourzyme]]
+kind = "endo"
+dh_share = 0.6
+status = "assumed"
+source = "share of the DH from endo cuts; fit parameter"
+
+[[presets.phase3.plans.flavourzyme]]
+kind = "exo"
+dh_share = 0.4
+split_dipeptides = false
+status = "assumed"
+source = "share of the DH from exo cuts; fit parameter. Dipeptides are left whole (no dipeptidase in the listed components)."

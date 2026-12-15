@@ -63,14 +63,31 @@ def q_weighted(peptidome: pd.DataFrame) -> float:
 
 
 def p1_bitter_fraction(chains: list[Chain], preparation: Preparation, digest: Digest) -> float:
-    """Share of the cuts made (µmol per gram) that leave F, L, Y, W, I or V at P1."""
+    """Share of the endo cuts made (µmol per gram) that leave F, L, Y, W, I or V at P1.
+
+    Cuts per bond come from digest.site_cuts when the engine supplies them; a chain whose cuts
+    are equal at every cut bond, or one without site_cuts, counts p_used per site.
+    """
     endo = cleavage.endopeptidases(preparation)
     rows = {row["chain_id"]: row for row in digest.diagnostics.to_dict(orient="records")}
+    per_bond = digest.site_cuts or {}
     bitter = total = 0.0
     for chain in chains:
         row = rows[chain.chain_id]
-        per_site = float(row["umol_per_g_protein"]) * float(row["p_used"])
-        sites = cleavage.sites(chain.sequence, endo)
+        umol = float(row["umol_per_g_protein"])
+        cuts = per_bond.get(chain.chain_id)
+        if cuts is None:
+            per_site = umol * float(row["p_used"])
+            sites = cleavage.sites(chain.sequence, endo)
+        else:
+            sites = np.flatnonzero(cuts > 0).tolist()
+            values = cuts[sites]
+            if len(values) and not np.all(values == values[0]):
+                bitter_bonds = np.array([chain.sequence[s] in BITTER_P1 for s in sites])
+                total += umol * float(values.sum())
+                bitter += umol * float(values[bitter_bonds].sum())
+                continue
+            per_site = umol * (float(values[0]) if len(values) else 0.0)
         total += per_site * len(sites)
         bitter += per_site * sum(chain.sequence[site] in BITTER_P1 for site in sites)
     return bitter / total if total > 0 else float("nan")

@@ -53,7 +53,8 @@ LABELS = Table(
     ),
 )
 
-# One row per peptide per digestion condition, averaged over replicate digests.
+# One row per peptide per digestion condition, averaged over replicate digests. A peptide of one
+# residue is a free amino acid (released by an exopeptidase or between two adjacent endo sites).
 PEPTIDOME = Table(
     "peptidome",
     (
@@ -78,20 +79,51 @@ DIGEST_DIAGNOSTICS = Table(
         Column("chain_id", "str"),
         Column("accession", "str"),
         Column("protein_class", "str"),
-        # cut: p <= 1 | saturated: p > 1, simulated at 1 | native: free peptide, not digested
-        # complete: every site cut whatever the DH (RuleDigester(complete=True))
+        # cut: p <= 1 | saturated: p > 1, simulated at 1 (engine.py: some stage past its
+        # capacity) | native: free peptide, not digested | complete: every site cut whatever
+        # the DH (complete=True)
         Column("status", "str", allowed=("cut", "saturated", "native", "complete")),
         Column("umol_per_g_protein", "float"),  # the chain's abundance in the substrate
         Column("bonds", "int"),
         Column("sites", "int"),
         Column("bond_fraction_target", "float"),
-        Column("p_raw", "float"),  # from site_probability; inf when the chain has no site
-        Column("p_used", "float"),
-        Column("bond_fraction_expected", "float"),  # p_used * sites / bonds
+        # Endo cuts needed per endo site: site_probability of the endo share of the target, over
+        # the molecules some endo stage attacks; inf when the chain has no site.
+        Column("p_raw", "float"),
+        Column("p_used", "float"),  # mean expected endo cuts per endo site
+        Column("bond_fraction_expected", "float"),  # expected endo + exo cuts per bond
         Column("bond_fraction_reached", "float"),  # cuts per bond in the peptidome produced
-        Column("ignored_components", "str", nullable=True),  # exopeptidases left out
+        Column("ignored_components", "str", nullable=True),  # components no stage uses
     ),
     key=("substrate", "enzyme", "dh_percent", "chain_id"),
+)
+
+# One row per digestion stage per chain (engine.py): exposure solved and how reachable the
+# stage's share of the DH was. Native chains have no rows.
+STAGE_DIAGNOSTICS = Table(
+    "stage_diagnostics",
+    (
+        Column("substrate", "str"),
+        Column("enzyme", "str"),
+        Column("dh_percent", "float"),
+        Column("stage", "int"),  # position in the plan
+        Column("kind", "str", allowed=("endo", "exo")),
+        Column("preparation", "str"),
+        Column("components", "str"),
+        Column("allocation", "str", allowed=("per-chain", "shared")),
+        Column("chain_id", "str"),
+        Column("status", "str", allowed=("cut", "saturated", "complete")),
+        Column("dh_share", "float"),
+        Column("intact_fraction", "float", nullable=True),  # phi; empty for exo stages
+        Column("exposure", "float"),  # t (endo) or tau (exo); inf when saturated or complete
+        Column("sites", "int"),  # bonds (endo) or N-terminal positions (exo) with a nonzero rate
+        Column("sites_effective", "float", nullable=True),  # Kish (sum w)^2 / sum w^2, endo
+        Column("bond_fraction_target", "float"),  # the stage's share of the target
+        Column("p_raw", "float"),  # target / capacity at infinite exposure; > 1 unreachable
+        Column("p_raw_effective", "float", nullable=True),  # target / (capacity S_eff / S)
+        Column("bond_fraction_reached", "float"),  # new cuts in this stage per bond
+    ),
+    key=("substrate", "enzyme", "dh_percent", "stage", "chain_id"),
 )
 
 # The sensory corpus is three tables so that model inputs and measured outcomes stay apart.

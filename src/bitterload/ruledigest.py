@@ -51,6 +51,10 @@ class ChainDigest:
 class Digest:
     peptidome: pd.DataFrame  # schema.PEPTIDOME
     diagnostics: pd.DataFrame  # schema.DIGEST_DIAGNOSTICS
+    stages: pd.DataFrame | None = None  # schema.STAGE_DIAGNOSTICS (engine.py)
+    # Expected endo cuts per molecule at every bond, per chain id (engine.py); without it the
+    # cuts are p_used at every rule site.
+    site_cuts: dict[str, np.ndarray] | None = None
 
 
 def chain_rng(seed: int, chain_id: str) -> np.random.Generator:
