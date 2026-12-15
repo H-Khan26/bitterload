@@ -1,7 +1,7 @@
 # Mature beta-lactoglobulin from UniProt P02754 (canonical = genetic variant B); variant A by G64D and A118V (mature numbering, precursor + 16).
 # Bipro WPI holds variants A and B at 60:40 of total beta-lactoglobulin (ch4, PDF p. 68).
 # Thesis, copyright retained: transcribed for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: mature numbering and G64D, A118V checked against UniProt P02754 and the Annex 1-2 masses; 0 values corrected
 protein,accession,variant,default_variant,uniprot_sequence_version,precursor_start,precursor_end,substitutions,sequence
 beta-lactoglobulin,P02754,B,True,3,17,178,,LIVTQTMKGLDIQKVAGTWYSLAMAASDISLLDAQSAPLRVYVEELKPTPEGDLEILLQKWENGECAQKKIIAEKTKIPAVFKIDALNENKVLVLDTDYKKYLLFCMENSAEPEQSLACQCLVRTPEVDDEALEKFDKALKALPMHIRLSFNPTQLEEQCHI
 beta-lactoglobulin,P02754,A,False,3,17,178,G64D;A118V,LIVTQTMKGLDIQKVAGTWYSLAMAASDISLLDAQSAPLRVYVEELKPTPEGDLEILLQKWENDECAQKKIIAEKTKIPAVFKIDALNENKVLVLDTDYKKYLLFCMENSAEPEQSLVCQCLVRTPEVDDEALEKFDKALKALPMHIRLSFNPTQLEEQCHI

@@ -40,6 +40,22 @@ SIGNAL = 16  # mature residue n is precursor residue n + 16
 VARIANT_A = {64: ("G", "D"), 118: ("A", "V")}  # canonical P02754 is variant B
 C0_NOMINAL_UM = 37.0  # dotted line of ch4 Fig. 6A and ch5 Fig. 3A/B, read from the figures
 
+# Printed cells that other parts of the thesis contradict; the printed value is kept.
+SOURCE_CONFLICTS = {
+    ("wpi1_ph7_dh4.5", "[1-162]"): (
+        "thesis conflict: ch6 Table 1 gives intact beta-lg 275 mg/L (15.0 uM) and its uM total "
+        "fits 15.2 uM; Annex 4 prints 18.7"
+    ),
+    ("wpi1_ph8_dh4.5", "[1-45]"): (
+        "thesis conflict: ch4 Fig. 7A plots about 7 uM and the ch6 Table 1 uM and mg/L totals "
+        "imply 7.0 uM; Annex 4 prints 12.8"
+    ),
+    ("wpi1_ph8_dh6", "[1-45]"): (
+        "thesis conflict: ch4 Fig. 7A plots about 3.3 uM and the ch6 Table 1 uM and mg/L totals "
+        "imply 2.7-3.4 uM; Annex 4 prints 7.32"
+    ),
+}
+
 NUMBER = re.compile(r"^\d+(\.\d+)?$")
 LABEL = re.compile(r"^\[(\d+)-(\d+)\]([AB]?)(\*?)$")
 SEQUENCE = re.compile(r"^(\(([A-Z])\)-)?([A-Z]+)(\*?)$")
@@ -452,7 +468,8 @@ def main() -> None:
         for label in labels4:
             value, status, note = cell_status(cells4.get((label, sample)), label)
             record = dict(records[label])
-            record["flags"] = "; ".join(f for f in (record["flags"], note) if f) or None
+            conflict = SOURCE_CONFLICTS.get((sample, label))
+            record["flags"] = "; ".join(f for f in (record["flags"], note, conflict) if f) or None
             source = f"Annex 4 {page_ref(page4[label])}"
             if series == "wpi1_ph8" and label in annex3["labels"]:
                 source += f"; same value in Annex 3 1 % WPI {page_ref(184)}"
@@ -789,7 +806,9 @@ HEADERS = {
             "Annex 3 in this PDF prints the same body (peptides [90-127]A to [159-162]) on both "
             "pages: the first part of the table ([1-11] to [86-96]) is missing from the PDF. For "
             "0.1, 0.5, 5 and 10 % WPI only these 39 peptides are available; the 1 % series is "
-            "complete in Annex 4 (pH 8)."
+            "complete in Annex 4 (pH 8). No openly readable source of the missing rows was found "
+            "(2026-12-15): the ch5 paper, J. Agric. Food Chem. 2014, doi 10.1021/jf503151f, and its"
+            " supporting information are closed to automated access."
         ),
         (
             "status: quantified (value printed, 0 kept as printed) | not_reported (blank cell; "
@@ -808,6 +827,11 @@ HEADERS = {
             "(PDF pp. 181-182), Annex 2 (p. 183) or ch4 Table 1 (p. 72), or with the parent "
             "sequence split in ch5 Table 1 (p. 94). flags printed as 0: the cell shows 0."
         ),
+        (
+            "flags thesis conflict: 3 Annex 4 cells disagree with ch6 Table 1 (PDF p. 110) and ch4"
+            " Fig. 7A (p. 78); the 11 other Annex 4 samples match the Table 1 uM and mg/L totals "
+            "within rounding. Treat the flagged cells as uncertain."
+        ),
     ],
     "sites.csv": [
         (
@@ -818,13 +842,15 @@ HEADERS = {
         (
             "ch6 Table 2 (PDF p. 114, printed 106): 'relative selectivity (%)' at pH 7, 8, 9 "
             "(table 'ch6 Table 2'). Each column sums to 100 %, so the values "
-            "are selectivities, not the ratio to the highest pH that ch6 p. 99 defines. The pH 8 "
+            "are selectivities, not the ratio to the highest pH that ch6 PDF p. 107 (printed 99) "
+            "defines. The pH 8 "
             "column differs from the ch5 1 % column although Annex 4 pH 8 equals Annex 3 1 %."
         ),
         (
             "p1_position: mature residue after which BLP cuts (Glu or Asp). Variant A only for "
             "D64. n.d.: no peptide found up to DH 7 %; selectivity < 0.001 % (ch5) or < 0.003 % "
-            "(ch4, ch6). Selectivity SE: typical 15 % (ch5 p. 83); no per-site SE printed."
+            "(ch4, ch6). Selectivity SE: typical 15 % (ch5 PDF p. 91, printed 83); no per-site SE"
+            " printed. ch6 Table 2 omits the sites without cleavage (112, 53, A-64, 98, 130)."
         ),
         (
             "Rate constants per site are shown only as figures (ch4 Fig. 9, ch5 Fig. 6, ch6 Fig. "
@@ -848,6 +874,31 @@ HEADERS = {
         ),
         ("Bipro WPI holds variants A and B at 60:40 of total beta-lactoglobulin (ch4, PDF p. 68)."),
     ],
+}
+
+
+SECOND_READING = {
+    "conditions.csv": (
+        "every field compared with the methods of ch4 (PDF pp. 66-69), ch5 (pp. 87-88) and ch6 "
+        "(pp. 103-107) and with ch4 Fig. 6A (C0 line); 0 values corrected"
+    ),
+    "peptides.csv": (
+        "every label and cell of Annex 3 (PDF pp. 184-185) and Annex 4 (pp. 186-187) compared "
+        "with the rendered pages, labels with the Annex 1-2 masses, sums with ch6 Table 1; 0 values"
+        " corrected, 3 cells flagged as thesis conflicts"
+    ),
+    "proteins.csv": (
+        "mature numbering and G64D, A118V checked against UniProt P02754 and the Annex 1-2 masses;"
+        " 0 values corrected"
+    ),
+    "sites.csv": (
+        "ch5 Table 2 (PDF p. 98) and ch6 Table 2 (p. 114) compared cell by cell with the rendered "
+        "pages; 0 values corrected, 2 page references in this header corrected"
+    ),
+    "quality.csv": (
+        "ch6 Table 1 (PDF p. 110) and the stated averages (pp. 69-109) compared with the rendered "
+        "pages; 0 values corrected"
+    ),
 }
 
 
@@ -878,7 +929,7 @@ def write(out: Path, conditions, peptides, sites, quality, protein_frame) -> Non
     }
     for name, frame in frames.items():
         lines = [f"# {h}" for h in HEADERS[name]]
-        lines += [f"# {LICENCE}", "# second reading: not yet"]
+        lines += [f"# {LICENCE}", f"# second reading 2026-12-15: {SECOND_READING[name]}"]
         (out / name).write_text("\n".join(lines) + "\n" + frame.to_csv(index=False))
 
 

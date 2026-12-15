@@ -1,9 +1,9 @@
 # Source: Butre 2014 PhD thesis, Wageningen University, https://edepot.wur.nl/311399. ch5 Table 2 (PDF p. 98, printed 90): selectivity_beta-lg (%) per cleavage site at 0.1-10 % WPI, sums to 100 % per column; the 1 % column equals ch4 Table 2 (PDF p. 81).
-# ch6 Table 2 (PDF p. 114, printed 106): 'relative selectivity (%)' at pH 7, 8, 9 (table 'ch6 Table 2'). Each column sums to 100 %, so the values are selectivities, not the ratio to the highest pH that ch6 p. 99 defines. The pH 8 column differs from the ch5 1 % column although Annex 4 pH 8 equals Annex 3 1 %.
-# p1_position: mature residue after which BLP cuts (Glu or Asp). Variant A only for D64. n.d.: no peptide found up to DH 7 %; selectivity < 0.001 % (ch5) or < 0.003 % (ch4, ch6). Selectivity SE: typical 15 % (ch5 p. 83); no per-site SE printed.
+# ch6 Table 2 (PDF p. 114, printed 106): 'relative selectivity (%)' at pH 7, 8, 9 (table 'ch6 Table 2'). Each column sums to 100 %, so the values are selectivities, not the ratio to the highest pH that ch6 PDF p. 107 (printed 99) defines. The pH 8 column differs from the ch5 1 % column although Annex 4 pH 8 equals Annex 3 1 %.
+# p1_position: mature residue after which BLP cuts (Glu or Asp). Variant A only for D64. n.d.: no peptide found up to DH 7 %; selectivity < 0.001 % (ch5) or < 0.003 % (ch4, ch6). Selectivity SE: typical 15 % (ch5 PDF p. 91, printed 83); no per-site SE printed. ch6 Table 2 omits the sites without cleavage (112, 53, A-64, 98, 130).
 # Rate constants per site are shown only as figures (ch4 Fig. 9, ch5 Fig. 6, ch6 Fig. 6), not tabulated.
 # Thesis, copyright retained: transcribed for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: ch5 Table 2 (PDF p. 98) and ch6 Table 2 (p. 114) compared cell by cell with the rendered pages; 0 values corrected, 2 page references in this header corrected
 series_id,table,protein,accession,variant,p1_position,p1_residue,selectivity_percent,selectivity_se,rate_constant,rate_constant_se,rate_unit,category,source
 wpi0.1_ph8,ch5 Table 2,beta-lactoglobulin,P02754,,45,E,15.0,,,,,Glu with high selectivity,ch5 Table 2 PDF p. 98 (printed 90)
 wpi0.1_ph8,ch5 Table 2,beta-lactoglobulin,P02754,,55,E,18.0,,,,,Glu with high selectivity,ch5 Table 2 PDF p. 98 (printed 90)

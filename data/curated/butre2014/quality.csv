@@ -1,7 +1,7 @@
 # Source: Butre 2014 PhD thesis, Wageningen University, https://edepot.wur.nl/311399. ch6 Table 1 (PDF p. 110, printed 102) per pH and DH; averages stated in the text of ch4-ch6 (pages in source).
 # scope: a sample_id, a series_id (quantities ending _dh0 are the DH 0 sample of that series), ch5_all (all ch5 hydrolysates) or ch6_all.
 # Thesis, copyright retained: transcribed for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: ch6 Table 1 (PDF p. 110) and the stated averages (pp. 69-109) compared with the rendered pages; 0 values corrected
 scope,quantity,value,se,unit,source
 wpi1_ph7,intact_beta_lg_mg_per_l_dh0,647.0,,mg/L,ch6 Table 1 PDF p. 110 (printed 102)
 wpi1_ph7_dh1.5,intact_beta_lg_mg_per_l,540.0,,mg/L,ch6 Table 1 PDF p. 110 (printed 102)
