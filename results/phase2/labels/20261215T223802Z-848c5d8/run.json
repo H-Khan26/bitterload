@@ -1,0 +1,47 @@
+{
+  "experiment": "phase2/labels",
+  "started_utc": "20261215T223802Z",
+  "git_sha": "848c5d8ab44d8764bc861c4cc9673fd60c82322f",
+  "git_dirty": false,
+  "config": {
+    "sources": {
+      "bps-dump": "B",
+      "xu-chung2019": "A",
+      "rohrl2026": "A",
+      "kuhfeld2023": "A"
+    },
+    "pooling_rule": "one row per peptide; one value per original reference (copies of a reference averaged), then the mean over independent references; a peptide with no attributed original measurement keeps the mean of what the compilations state",
+    "censoring_rule": "a non-bitter record is right-censored only where the source states a concentration tasted ('>x' or 'no or >x'); a plain number on a non-bitter row is that paper's threshold for another taste quality and is not used as a censoring concentration",
+    "compilations_not_counted_as_measurements": [
+      "10.1051/lait:1992426",
+      "10.3390/molecules24152846",
+      "10.1080/10408398.2023.2220792",
+      "10.1021/jm00393a031"
+    ],
+    "designs": [
+      "leave_study_out",
+      "plant_holdout",
+      "kmer",
+      "identity_cluster"
+    ],
+    "kmer": 4,
+    "identity_threshold": 0.8,
+    "gate2_minimum_held_out_peptides": 30
+  },
+  "config_sha256": "c85dc3a9b0ececcf68360a38cbe6bd318d6680edf43a38e3162808dbcaf89c88",
+  "seed": 0,
+  "datasets": {
+    "bps-dump/BPS_20AUG_all.csv": "b02047ea5b045ae3c27c5ec108bb3e2f0a118df984a4769e2515bb909c85aa0f",
+    "xu-chung2019/thresholds.csv": "bcd5c8599ee6245b9675c96ff35b20ec51971d8d82970bcbd0f88b62409fd1f1",
+    "rohrl2026/thresholds.csv": "221c532c8cbec61a29c88aa57dea97e54e8b6b8350353f3f6d2e90db8bfa03bc",
+    "kuhfeld2023/thresholds.csv": "e9f0a68489e3a895b3b1f3ce7843965463e22fd409e96c30e4f77884b9187701"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}
