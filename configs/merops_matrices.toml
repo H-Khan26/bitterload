@@ -1,7 +1,7 @@
-# Position-specific cleavage matrices derived from MEROPS (bitterload.merops; regenerate
-# with `bitterload engine matrices`). Every factor here is status 'derived': computed from
-# the cited MEROPS collection, not fitted. Factor = weighted frequency at the position
-# over background; residues absent from a position have factor 1.
+# Position-specific cleavage matrices derived from MEROPS (bitterload.merops;
+# regenerate with `bitterload engine matrices`). Every factor here is status 'derived':
+# computed from the cited MEROPS collection, not fitted. Factor = weighted frequency at
+# the position over background; residues absent from a position have factor 1.
 # Source: MEROPS release 12.5, https://ftp.ebi.ac.uk/pub/databases/merops/current_release/database_files/
 # Substrate_search.txt sha256 a42b67a58666b5a61c94bfeb92dd66dc89116ea4d7926b3131280771ac640ec2
 # Excluded cleavage types: synthetic, theoretical; duplicates (substrate, residue)
