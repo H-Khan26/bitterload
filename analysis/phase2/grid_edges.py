@@ -17,7 +17,7 @@ import sys
 import numpy as np
 import pandas as pd
 
-from bitterload import features, ladder, paths
+from bitterload import features, paths, rungs
 
 SEED = 20261215
 WIDE_RIDGE = tuple(
@@ -48,7 +48,7 @@ def labels() -> pd.DataFrame:
     )
 
 
-def edge(rung: ladder.Rung, chosen: dict[str, float]) -> str:
+def edge(rung: rungs.Rung, chosen: dict[str, float]) -> str:
     """Which of the rung's grid axes the chosen point sits on the edge of."""
     on = []
     for key, value in chosen.items():
@@ -71,13 +71,13 @@ print(
     f"\n{'rung':22s} {'dim':>5s} {'shipped pick':>26s} {'score':>10s} "
     f"{'wide pick':>26s} {'score':>10s}  edge"
 )
-for name in sys.argv[1:] or [rung.name for rung in ladder.DEFAULT_LADDER]:
-    rung = ladder.by_name(name)
+for name in sys.argv[1:] or [rung.name for rung in rungs.DEFAULT_LADDER]:
+    rung = rungs.by_name(name)
     width = sum(features.get(f).dimension for f in rung.features)
     wide = WIDE_KERNEL if rung.head == "kernel" else WIDE_RIDGE
-    shipped = ladder.inner_select(rung, peptides, value, censored, splits=5, seed=SEED)
-    reference = ladder.inner_select(
-        ladder.Rung(
+    shipped = rungs.inner_select(rung, peptides, value, censored, splits=5, seed=SEED)
+    reference = rungs.inner_select(
+        rungs.Rung(
             name=f"{name}-wide",
             features=rung.features,
             head=rung.head,

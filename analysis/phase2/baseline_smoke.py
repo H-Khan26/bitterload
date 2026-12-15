@@ -19,7 +19,7 @@ import pandas as pd
 from scipy.stats import spearmanr
 from sklearn.model_selection import train_test_split
 
-from bitterload import heads, ladder, paths, predict
+from bitterload import heads, paths, predict, rungs
 
 SEED = 20261215
 CHEAP_RUNGS = ("baseline", "qvalue", "composition", "physchem", "physchem-kernel")
@@ -70,8 +70,8 @@ print(f"{'rung':22s} {'chosen':>28s} {'inner logL':>11s} {'test RMSE':>10s} {'te
 
 spread = float(np.std(value[test_index]))
 for name in CHEAP_RUNGS:
-    rung = ladder.by_name(name)
-    model, selection = ladder.fit_selected(
+    rung = rungs.by_name(name)
+    model, selection = rungs.fit_selected(
         rung,
         [peptides[i] for i in train_index],
         value[train_index],
@@ -111,8 +111,8 @@ print(f"\nIMPOSED ceiling at {ceiling:.3f} log10 mol/L: {imposed.mean():.0%} of 
 print("(this censoring is invented by the script to exercise the code path, not measured)")
 print(f"{'rung':22s} {'tobit logL':>11s} {'observed-only logL':>19s} {'sigma tobit':>12s}")
 for name in ("baseline", "physchem"):
-    rung = ladder.by_name(name)
-    dropped = ladder.Rung(
+    rung = rungs.by_name(name)
+    dropped = rungs.Rung(
         name=f"{name}-no-censoring",
         features=rung.features,
         head=rung.head,
@@ -121,7 +121,7 @@ for name in ("baseline", "physchem"):
     )
     scores = {}
     for label, candidate in (("tobit", rung), ("observed-only", dropped)):
-        model, selection = ladder.fit_selected(
+        model, selection = rungs.fit_selected(
             candidate,
             [peptides[i] for i in train_index],
             imposed_value[train_index],

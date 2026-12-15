@@ -13,11 +13,11 @@ from bitterload import (
     digest,
     enzymes,
     features,
-    ladder,
     mixture,
     prereg,
     registry,
     ruledigest,
+    rungs,
     runs,
     skeleton,
     substrate,
@@ -65,7 +65,7 @@ def _features_list(_: argparse.Namespace) -> int:
 
 
 def _ladder_list(_: argparse.Namespace) -> int:
-    for rung in ladder.DEFAULT_LADDER:
+    for rung in rungs.DEFAULT_LADDER:
         width = sum(features.get(name).dimension for name in rung.features)
         extras = ",".join(rung.extras) or "-"
         censoring = "tobit" if rung.use_censored else "observed-only"
