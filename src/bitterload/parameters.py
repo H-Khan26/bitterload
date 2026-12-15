@@ -25,7 +25,7 @@ from __future__ import annotations
 
 import tomllib
 from collections.abc import Mapping
-from dataclasses import asdict, dataclass, field, replace
+from dataclasses import asdict, dataclass, field, fields, replace
 from typing import Any
 
 from bitterload import enzymes, paths, specificity
@@ -79,6 +79,7 @@ class EngineParams:
 
     @classmethod
     def from_dict(cls, data: Mapping[str, Any]) -> EngineParams:
+        _known(data, cls, "engine parameters")
         return cls(
             allocation=data.get("allocation", "per-chain"),
             intact_fraction=float(data.get("intact_fraction", 0.0)),
@@ -90,6 +91,13 @@ class EngineParams:
         )
 
 
+def _known(data: Mapping[str, Any], cls: type, where: str, extra: tuple[str, ...] = ()) -> None:
+    """Raise on a key that names no field of cls, so a typo does not fall back to a default."""
+    unknown = sorted(set(data) - {f.name for f in fields(cls)} - set(extra))
+    if unknown:
+        raise ValueError(f"{where}: unknown keys {unknown}")
+
+
 def _table(data: Mapping[str, Any]) -> dict[str, dict[str, float]]:
     data = data.get("factors", data)
     return {p: {r: float(v) for r, v in column.items()} for p, column in data.items()}
@@ -98,6 +106,7 @@ def _table(data: Mapping[str, Any]) -> dict[str, dict[str, float]]:
 def _model(data: Mapping[str, Any]) -> SiteModel | LadderModel:
     common = {"status": data.get("status", "assumed"), "source": data.get("source", "")}
     if data.get("kind") == "ladder" or "rate" in data:
+        _known(data, LadderModel, "ladder model", ("kind",))
         return LadderModel(
             rate=float(data.get("rate", 1.0)),
             residue_factors={r: float(v) for r, v in data.get("residue_factors", {}).items()},
@@ -105,6 +114,9 @@ def _model(data: Mapping[str, Any]) -> SiteModel | LadderModel:
             blocked_p1_prime=data.get("blocked_p1_prime", "P"),
             **common,
         )
+    _known(data, SiteModel, "site model")
+    for c in data.get("context", ()):
+        _known(c, CountFactor, "context factor")
     return SiteModel(
         mode=data.get("mode", "rule"),
         matrix=data.get("matrix"),
@@ -126,6 +138,7 @@ def _model(data: Mapping[str, Any]) -> SiteModel | LadderModel:
 
 
 def _stage(data: Mapping[str, Any]) -> Stage:
+    _known(data, Stage, "stage")
     shares = data.get("shares")
     return Stage(
         kind=data.get("kind", "endo"),
