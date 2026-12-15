@@ -203,7 +203,11 @@ def _digest(args: argparse.Namespace) -> int:
         "mass_shares_source": (
             "--share"
             if args.share
-            else ("substrate config" if substrate.mass_shares(args.substrate) else "equal")
+            else (
+                "substrate config"
+                if substrate.mass_shares(args.substrate)
+                else "equal per parent protein"
+            )
         ),
         "chains": [chain.chain_id for chain in chains],
     }
