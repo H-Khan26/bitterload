@@ -189,3 +189,91 @@ nongonierma2017:21,21.4,false,4.5,SEM,Table 1
 nongonierma2017:22,24.2,false,3.8,SEM,Table 1
 nongonierma2017:23,39.5,false,6.0,SEM,Table 1
 nongonierma2017:24,54.5,false,6.7,SEM,Table 1
+yolandani2024:01,5.45,true,2.42,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:02,7.45,true,1.44,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:03,4.41,true,0.86,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:04,3.59,true,1.06,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:05,4.45,true,1.69,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:06,8.27,true,2.37,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:07,9.36,true,2.77,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:08,8.00,true,3.04,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:09,5.31,true,1.55,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:10,5.23,true,1.69,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:11,4.91,true,2.12,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:12,8.09,true,2.85,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:13,7.27,true,2.10,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:14,8.27,true,1.91,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:15,7.00,true,3.82,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:16,5.18,true,2.79,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:17,7.45,true,3.08,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:18,6.64,true,1.12,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:19,8.27,true,4.39,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:20,9.82,true,3.74,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:21,3.95,true,1.55,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:22,9.27,true,2.91,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:23,9.91,true,2.95,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:24,10.46,true,3.11,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+yolandani2024:25,10.36,true,2.42,SD,"Fig. 2 bar height from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.01; error is the one-sided upper bar, SD per Section 2.9 (triplicate; caption does not say)"
+spellman2009:01,76.8,true,4.7,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:02,81.0,true,5.3,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:03,74.3,true,4.3,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:04,75.0,false,4.3,,"Section 3.2 text (Fig. 1b vector read 75.01); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:05,50.0,true,4.3,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:06,52.8,true,4.0,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:07,57.6,true,5.5,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:08,54.6,false,5.0,,"Section 3.2 text (Fig. 1b vector read 54.63); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:09,38.8,true,3.1,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:10,42.8,true,3.4,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:11,45.5,true,3.6,,"Fig. 1b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:12,49.5,false,3.3,,"Section 3.2 text (Fig. 1b vector read 49.49); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:13,63.0,true,3.7,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:14,65.8,true,3.4,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:15,58.0,true,3.7,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:16,62.0,false,4.5,,"Section 3.2 text (Fig. 2b vector read 62.02); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:17,59.7,true,,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error bar not attributable: Corolase 7089 and subtilisin markers coincide at 1 h, their SEDs are 4.55 and 5.58"
+spellman2009:18,61.5,true,4.3,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:19,59.7,true,3.8,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:20,59.0,false,3.9,,"Section 3.2 text (Fig. 2b vector read 58.99); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:21,59.7,true,,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error bar not attributable: Corolase 7089 and subtilisin markers coincide at 1 h, their SEDs are 4.55 and 5.58"
+spellman2009:22,60.0,true,5.8,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:23,55.3,true,4.4,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:24,60.3,false,4.2,,"Section 3.3 text (Fig. 2b vector read 60.24); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:25,56.5,true,4.7,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:26,69.3,true,4.4,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:27,77.5,true,3.7,,"Fig. 2b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:28,72.3,false,4.5,,"Section 3.3 text (Fig. 2b vector read 72.29); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:29,48.5,true,5.0,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:30,56.5,false,3.5,,"Section 3.5 text (Fig. 3b vector read 56.53); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:31,57.0,true,5.0,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:32,58.5,false,4.8,,"Section 3.6 text (Fig. 3b vector read 58.51); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:33,40.0,true,5.5,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:34,41.8,false,5.7,,"Section 3.5 text (Fig. 3b vector read 41.72); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:35,44.3,true,5.8,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:36,49.0,false,5.8,,"Section 3.6 text (Fig. 3b vector read 48.98); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:37,25.7,true,2.9,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:38,43.8,true,2.9,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:39,46.2,true,3.8,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:40,45.8,false,4.0,,"Section 3.6 text (Fig. 3b vector read 45.75); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:41,40.8,true,4.2,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:42,57.0,false,5.2,,"Section 3.5 text (Fig. 3b vector read 56.97); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:43,57.8,true,5.6,,"Fig. 3b marker centre from the PDF vector drawing (analysis/phase1/figure_reads.py), reading error about +/-0.1; error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+spellman2009:44,60.3,false,5.5,,"Section 3.6 text (Fig. 3b vector read 60.27); error is the caption's SED of 20 determinations, error_kind left empty because the schema allows only SD or SEM"
+newman2014-caseinate:01,3.27,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:02,8.77,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:03,12.88,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:04,11.08,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:05,12.06,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:06,11.13,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:07,7.46,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:08,11.5,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:09,12.25,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:10,10.33,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:11,8.04,false,,,Table 1 (means only; no error reported)
+newman2014-caseinate:12,6.88,false,,,Table 1 (means only; no error reported)
+newman2014-whey:01,1.56,false,,,Table 1 (means only; no error reported)
+newman2014-whey:02,7.33,false,,,Table 1 (means only; no error reported)
+newman2014-whey:03,4.09,false,,,Table 1 (means only; no error reported)
+newman2014-whey:04,5.04,false,,,Table 1 (means only; no error reported)
+newman2014-whey:05,6.02,false,,,Table 1 (means only; no error reported)
+newman2014-whey:06,6.03,false,,,Table 1 (means only; no error reported)
+newman2014-whey:07,10.3,false,,,Table 1 (means only; no error reported)
