@@ -123,6 +123,7 @@ DOI_BY_CITATION = {
     "tamura 1990": "10.1271/bbb1961.54.1401",
     "toelstede 2008a": "10.1021/jf7036533",
     "toelstede and hofmann 2008a": "10.1021/jf7036533",
+    "toelstede & hofmann 2008a": "10.1021/jf7036533",
     "toelstede 2008b": "10.1021/jf800552n",
     "toelstede and hofmann 2008b": "10.1021/jf800552n",
     "toelstede 2009a": "10.1021/jf803376d",
@@ -265,9 +266,11 @@ def resolve(citation: str) -> tuple[str, str]:
 def _doi_id(url: str) -> str:
     """The DOI (or a stable stand-in) inside a BPS doi column."""
     text = url.strip().strip("\u00a0").strip()  # some BPS cells open with a no-break space
-    match = re.search(r"10\.\d{4,9}/[^\s]+", text)
+    match = re.search(r"10\.\d{4,9}/[^\s\u00a0\u00c2]+", text)
     if match:
         return match.group(0).rstrip(".,;")
+    if "ABABB_0003-388X_1974_14_2_ART0011" in text:
+        return "rnd.edpsciences.org/ABABB_0003-388X_1974_14_2_ART0011"  # Pelissier 1974
     if "mediatum" in text:
         return "mediatum.ub.tum.de/" + re.sub(r"\D", "", text.rpartition("/")[2] or text)
     if text.startswith("in-house data (Deusche"):
