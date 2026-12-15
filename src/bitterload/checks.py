@@ -221,6 +221,15 @@ def _splits() -> list[str]:
             and splits._identity(peptide, representative) < splits.IDENTITY
         ):
             found.append(f"splits: {peptide} sits in {representative} below the identity threshold")
+
+    # The k-mer design is exactly the grouping the leakage flag tests, so it must flag nothing.
+    frame = pd.DataFrame({"peptide": peptides, "kmer": [components[p] for p in peptides]})
+    if bool(splits.leakage(frame, "kmer").any()):
+        found.append("splits: the k-mer design leaks a 4-mer across its own components")
+    shared = pd.DataFrame({"peptide": peptides, "one": ["one"] * len(peptides)})
+    relatives = splits.leakage(shared, "one")
+    if bool(relatives.any()):
+        found.append("splits: a single fold cannot leak, yet leakage() flagged a peptide")
     return found
 
 

@@ -196,6 +196,34 @@ def main() -> None:
     ].nunique()
     print(f"  compositions split over two components: {int((by_composition > 1).sum())}")
 
+    print("\n== fold sizes by stratum, labelled peptides")
+    for design in labels.DESIGNS:
+        sizes = splits.fold_sizes(folds, design)
+        gate = splits.summary(folds, design, holdout=splits.HOLDOUT_FOLD.get(design))["gate2"]
+        print(
+            f"  {design:21s} {len(sizes):3d} folds, largest {int(sizes['total'].max()):3d}, "
+            f"pooled {gate['pooled_out_of_fold_by_stratum']}, "
+            f"folds per stratum {gate['folds_contributing_per_stratum']}"
+        )
+    print("  leave-laboratory-out, folds of five peptides or more:")
+    labs = splits.fold_sizes(folds, "leave_laboratory_out")
+    print(labs[labs["total"] >= 5].to_string().replace("\n", "\n    "))
+
+    print("\n== leakage: a 4-mer or composition shared with a peptide in another fold")
+    print("  " + splits.leakage_shares(folds).to_string().replace("\n", "\n  "))
+
+    print("\n== free amino acids, which stay out of the peptide tables")
+    amino_acids = labels.free_amino_acids()
+    with_threshold = amino_acids[amino_acids["log10_threshold_m"].notna()]
+    print(
+        "  "
+        + with_threshold[["residue", "log10_threshold_m", "raw_value_mmol_l", "reference"]]
+        .to_string(index=False)
+        .replace("\n", "\n  ")
+    )
+    print(f"  no threshold on record: {labels.residues_without_a_threshold(amino_acids)}")
+    assert not set(amino_acids["residue"]) & set(pooled["peptide"]), "a residue reached the pool"
+
     print("\n== files on disk")
     for name, digest in labels.table_digests().items():
         print(f"  {name:40s} {digest}")

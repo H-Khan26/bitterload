@@ -106,6 +106,7 @@ DOI_BY_CITATION = {
     "pelissier 1974": "rnd.edpsciences.org/ABABB_0003-388X_1974_14_2_ART0011",
     "richter 2022": "10.1021/acs.jafc.2c05228",
     "salger 2019": "10.1021/acs.jafc.9b00905",
+    "scharbert 2005": "10.1021/jf050294d",
     "salger 2020": "mediatum.ub.tum.de/1536670",
     "schindler 2011": "10.1021/jf2041593",
     "sebald 2018": "10.1021/acs.jafc.8b04479",
@@ -689,10 +690,22 @@ def pool(records: pd.DataFrame) -> pd.DataFrame:
                 "licence_tier": "A" if (rows["licence_tier"] == "A").any() else "B",
                 "food_source": _food_vote(rows),
                 "plant_source": bool(rows["plant_source"].any()),
+                # True only where every source that names a food names a plant one: the strict
+                # plant holdout keeps peptides a dairy study also reports on the training side.
+                "plant_source_only": bool(
+                    rows["plant_source"].any() and not _named_non_plant_food(rows)
+                ),
             }
         )
     frame = pd.DataFrame(pooled).sort_values("peptide").reset_index(drop=True)
+    frame["primary_laboratory"] = [laboratory(r) for r in frame["primary_reference"]]
     return frame
+
+
+def _named_non_plant_food(rows: pd.DataFrame) -> bool:
+    """Whether any record names a food that is not a plant one."""
+    named = rows["food_source"] != "unspecified"
+    return bool((named & ~rows["plant_source"]).any())
 
 
 def _food_vote(rows: pd.DataFrame) -> str:
@@ -902,16 +915,69 @@ def build() -> Labels:
 
 
 DIRECTORY = paths.PROCESSED / "labels"
-DESIGNS = ("leave_study_out", "plant_holdout", "kmer", "identity_cluster")
+DESIGNS = splits.DESIGNS
+
+
+def free_amino_acids() -> pd.DataFrame:
+    """Thresholds of free amino acids, which the objective's exopeptidase term needs.
+
+    Single residues are not peptides and stay out of the label and modelling tables; the bitter
+    load counts them in a term of their own, so their thresholds are kept here.
+    """
+    rows = _bps_rows()
+    found = []
+    for _, row in rows.iterrows():
+        residue = row["amino acid sequence"].strip()
+        if len(residue) != 1 or not chem.is_canonical(residue):
+            continue
+        threshold = _number(row["BTT [mmol/L]"])
+        dois = [_doi_id(row[f"doi{i}"]) for i in range(1, 9) if row[f"doi{i}"].strip()]
+        citations = re.sub(r"\s+", " ", row["References (red=not found)"]).strip()
+        reference = dois[0] if dois else ""
+        # BPS lists the value's own paper in a bracket where it is not the first citation:
+        # arginine's 25 mmol/L is Otagiri's, not Wieser & Belitz's.
+        for citation, note in _alternatives(citations):
+            stated = _number(note.split(":")[-1])
+            if threshold and stated and abs(stated - threshold) < 1e-9:
+                identifier, _ = resolve(citation)
+                reference = identifier or reference
+                break
+        found.append(
+            {
+                "residue": residue,
+                "bitter": row["taste quality (1)"].strip() == "bitter",
+                "log10_threshold_m": _log10_m(threshold) if threshold else None,
+                "source": "bps-dump",
+                "reference": reference,
+                "reference_citation": citations,
+                "raw_value_mmol_l": row["BTT [mmol/L]"].strip(),
+            }
+        )
+    frame = pd.DataFrame(found).drop_duplicates(subset=["residue", "log10_threshold_m"])
+    return frame.sort_values("residue").reset_index(drop=True)
+
+
+def residues_without_a_threshold(table: pd.DataFrame) -> list[str]:
+    """Proteinogenic amino acids with no threshold on record."""
+    known = set(table.loc[table["log10_threshold_m"].notna(), "residue"])
+    return sorted(set(chem.AMINO_ACIDS) - known)
 
 
 def write_tables(
-    records: pd.DataFrame, pooled: pd.DataFrame, folds: pd.DataFrame
+    records: pd.DataFrame,
+    pooled: pd.DataFrame,
+    folds: pd.DataFrame,
+    amino_acids: pd.DataFrame,
 ) -> dict[str, str]:
     """Write the derived tables and return the SHA-256 of each, so drift is detectable."""
     DIRECTORY.mkdir(parents=True, exist_ok=True)
     digests = {}
-    for name, frame in (("records", records), ("pooled", pooled), ("folds", folds)):
+    for name, frame in (
+        ("records", records),
+        ("pooled", pooled),
+        ("folds", folds),
+        ("free_amino_acids", amino_acids),
+    ):
         path = DIRECTORY / f"{name}.csv"
         frame.to_csv(path, index=False, lineterminator="\n")
         digests[str(path.relative_to(paths.ROOT))] = registry.sha256_of(path)
@@ -941,6 +1007,7 @@ def counts(records: pd.DataFrame, pooled: pd.DataFrame) -> dict[str, Any]:
         "peptides_with_threshold_by_food_source": numeric.groupby("food_source").size().to_dict(),
         "plant_peptides": int(pooled["plant_source"].sum()),
         "plant_peptides_with_threshold": int(numeric["plant_source"].sum()),
+        "plant_only_peptides_with_threshold": int(numeric["plant_source_only"].sum()),
         "not_bitter_peptides": len(not_bitter),
         "not_bitter_with_a_tested_concentration": len(censored),
         "not_bitter_without_a_tested_concentration": int(len(not_bitter) - len(censored)),
@@ -984,19 +1051,58 @@ def run() -> Path:
             "tasted ('>x' or 'no or >x'); a plain number on a non-bitter row is that paper's "
             "threshold for another taste quality and is not used as a censoring concentration"
         ),
+        # Supervisor decisions of 2026-12-15 on the Phase 2 label foundation.
+        "likelihood_rule": (
+            "the regression likelihood takes the peptides with a numeric threshold plus the "
+            "right-censored peptides that state a tested concentration; peptides not bitter "
+            "with no concentration on record stay out of it as an unused class and remain "
+            "available to the bitter / not-bitter classification task; no bound is imputed"
+        ),
+        "gate2_rule": (
+            "out-of-fold predictions are pooled over all folds within a length stratum and the "
+            "bootstrap resamples reference groups, so the minimum of "
+            f"{splits.MIN_HELD_OUT} peptides applies to the pooled count per stratum, not to a "
+            "single fold"
+        ),
+        "primary_design": "leave_study_out",
+        "sensitivity_designs": ["leave_laboratory_out", "kmer", "plant_holdout_strict"],
+        "laboratory_rule": (
+            "leave_laboratory_out sends a peptide to the laboratory behind its primary "
+            "reference, which is the alphabetically first of its original references, so a "
+            "peptide several laboratories measured sits in exactly one fold"
+        ),
+        "plant_holdout_rule": (
+            "plant_holdout holds out every peptide a source attributes to a plant food; "
+            "plant_holdout_strict drops those another food also claims and carries no stratum "
+            "statement, only one pooled number"
+        ),
+        "leakage_flag_rule": (
+            "leak_<design> marks a peptide that shares a 4-residue stretch, or its unordered "
+            "composition below four residues, with a peptide in another fold of that design"
+        ),
+        "free_amino_acids": (
+            "single residues are not peptides: they are written to free_amino_acids.csv for the "
+            "objective's exopeptidase term and kept out of the peptide modelling table"
+        ),
+        "noise_floor_log10": 0.390,
+        "noise_floor_ci95_log10": [0.306, 0.539],
+        "noise_floor_limit": "no independent repeat exists above three residues",
         "compilations_not_counted_as_measurements": list(COMPILATIONS),
         "designs": list(DESIGNS),
         "kmer": splits.KMER,
         "identity_threshold": splits.IDENTITY,
-        "gate2_minimum_held_out_peptides": splits.MIN_HELD_OUT,
+        "gate2_minimum_pooled_peptides": splits.MIN_HELD_OUT,
     }
     record = runs.start_run("phase2/labels", config, seed=0)
     record.use(*BPS)
     for name in CURATED_SOURCES:
         record.use(name, "thresholds.csv")
-    digests = write_tables(records, pooled, folds)
+    amino_acids = free_amino_acids()
+    digests = write_tables(records, pooled, folds, amino_acids)
 
     out = record.directory
+    amino_acids.to_csv(out / "free_amino_acids.csv", index=False)
+    splits.leakage_shares(folds).to_csv(out / "leakage_shares.csv", index=False)
     built.exclusions.to_csv(out / "exclusions.csv", index=False)
     _frame(spread["per_peptide"]).to_csv(out / "noise_per_peptide.csv", index=False)
     _frame(spread["identical_copies"]).to_csv(out / "noise_identical_copies.csv", index=False)
@@ -1034,12 +1140,22 @@ def run() -> Path:
             "over_one_log": int((cross_source["spread_log10"] > 1.0).sum()),
         },
         "splits": {
-            design: splits.summary(
-                folds, design, holdout="plant" if design == "plant_holdout" else None
-            )
+            design: splits.summary(folds, design, holdout=splits.HOLDOUT_FOLD.get(design))
             for design in DESIGNS
         },
+        "leakage": splits.leakage_shares(folds).to_dict(orient="records"),
         "identity_clustering": identity_report(folds),
+        "free_amino_acids": {
+            "residues_with_a_threshold": int(amino_acids["log10_threshold_m"].notna().sum()),
+            "rows": len(amino_acids),
+            "proteinogenic_residues_without_a_threshold": residues_without_a_threshold(amino_acids),
+        },
+        "likelihood_rows": {
+            "numeric_thresholds": int((pooled["status"] == "threshold").sum()),
+            "right_censored": int((pooled["status"] == "censored").sum()),
+            "unused_not_bitter_class": int((pooled["status"] == "untested_concentration").sum()),
+            "bitter_without_a_number": int((pooled["status"] == "bitter").sum()),
+        },
         "tables": digests,
     }
     (out / "summary.json").write_text(json.dumps(summary, indent=2, default=str) + "\n")
@@ -1099,9 +1215,22 @@ def _report(summary: dict[str, Any], out: Path) -> None:
         f"{spread['laboratories_behind_it']} laboratories"
     )
     for design, fields in summary["splits"].items():
+        gate = fields["gate2"]
         print(
-            f"  {design:17s} {fields['folds']:4d} folds, largest {fields['largest_fold']:4d}, "
-            f"by stratum {fields['by_stratum']}, "
-            f"no fold carries {fields['strata_no_fold_can_carry']}"
+            f"  {design:21s} {fields['folds']:4d} folds, largest {fields['largest_fold']:4d}, "
+            f"pooled out of fold {gate['pooled_out_of_fold_by_stratum']}, "
+            f"below {gate['minimum']}: {gate['strata_below_gate_minimum']}"
         )
+        if "held_out_peptides" in fields:
+            print(
+                f"    held out {fields['held_out_peptides']} peptides "
+                f"{fields['held_out_by_stratum']}, pooled only, no stratum statement"
+            )
+    for row in summary["leakage"]:
+        print(f"  leakage {row['design']:21s} {row['flagged']:4d} of {row['peptides']} flagged")
+    amino = summary["free_amino_acids"]
+    print(
+        f"  free amino acids: {amino['residues_with_a_threshold']} with a threshold, "
+        f"no threshold on record for {amino['proteinogenic_residues_without_a_threshold']}"
+    )
     print(f"-> {out}")
