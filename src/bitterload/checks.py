@@ -9,7 +9,18 @@ import tomllib
 
 import pandas as pd
 
-from bitterload import corpus, enzymes, objective, paths, prereg, registry, schema, substrate
+from bitterload import (
+    corpus,
+    enzymes,
+    features,
+    ladder,
+    objective,
+    paths,
+    prereg,
+    registry,
+    schema,
+    substrate,
+)
 
 
 def _datasets() -> list[str]:
@@ -109,6 +120,8 @@ def run_all() -> list[str]:
     found = []
     for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton):
         found.extend(check())
+    found.extend(features.problems())
+    found.extend(ladder.problems())
     found.extend(enzymes.problems(enzymes.load()))
     for directory in (paths.CONFIGS, paths.CURATED, paths.PREREG):
         if not directory.is_dir():

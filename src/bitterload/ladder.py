@@ -1,0 +1,185 @@
+"""The threshold-predictor ladder: named (features, head) pairs and the inner selection loop.
+
+A rung is one featuriser set with one head and the hyperparameter grid that head is allowed to
+search. Selection happens in an inner cross-validation over the training rows the caller hands in,
+scored by held-out Tobit log-likelihood, so a rung tuned inside an outer split never sees the
+held-out studies. The caller owns the outer split; nothing here reads it.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+from dataclasses import dataclass, field
+from typing import Any
+
+import numpy as np
+from sklearn.model_selection import GroupKFold, StratifiedKFold
+
+from bitterload import features, heads
+
+RIDGE_GRID: tuple[dict[str, float], ...] = tuple(
+    {"alpha": alpha} for alpha in (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0)
+)
+KERNEL_GRID: tuple[dict[str, float], ...] = tuple(
+    {"alpha": alpha, "gamma_multiplier": multiplier}
+    for alpha in (1e-3, 1e-2, 1e-1, 1.0)
+    for multiplier in (0.25, 1.0, 4.0)
+)
+
+
+@dataclass(frozen=True)
+class Rung:
+    name: str
+    features: tuple[str, ...]
+    head: str
+    grid: tuple[dict[str, float], ...]
+    use_censored: bool = True
+
+    @property
+    def extras(self) -> tuple[str, ...]:
+        """Optional dependency groups this rung needs installed."""
+        needed = {features.get(name).extra for name in self.features} - {""}
+        return tuple(sorted(needed))
+
+    def build(self, parameters: dict[str, float]) -> Any:
+        return heads.build(self.head, self.features, use_censored=self.use_censored, **parameters)
+
+
+@dataclass(frozen=True)
+class Selection:
+    rung: str
+    parameters: dict[str, float]
+    score: float  # mean held-out Tobit log-likelihood per row
+    table: list[dict[str, Any]] = field(default_factory=list)
+
+
+def folds(
+    censored: np.ndarray, *, splits: int, seed: int, groups: Sequence[str] | None = None
+) -> list[tuple[np.ndarray, np.ndarray]]:
+    """Inner folds: grouped when groups are given, otherwise stratified on censoring status."""
+    index = np.arange(len(censored))
+    if groups is not None:
+        splitter = GroupKFold(n_splits=splits)
+        return list(splitter.split(index, groups=np.asarray(groups)))
+    stratified = StratifiedKFold(n_splits=splits, shuffle=True, random_state=seed)
+    return list(stratified.split(index, np.asarray(censored, dtype=int)))
+
+
+def inner_select(
+    rung: Rung,
+    peptides: Sequence[str],
+    log10_threshold_m: np.ndarray,
+    censored: np.ndarray,
+    *,
+    splits: int = 5,
+    seed: int = 0,
+    groups: Sequence[str] | None = None,
+) -> Selection:
+    """Pick hyperparameters by held-out Tobit log-likelihood inside the training rows only.
+
+    Every candidate is scored on all held-out rows, censored ones included, so a head fitted
+    without the censored rows is still judged on them and the comparison stays fair.
+    """
+    sequences = list(peptides)
+    value = np.asarray(log10_threshold_m, dtype=float)
+    flags = np.asarray(censored, dtype=bool)
+    parts = folds(flags, splits=splits, seed=seed, groups=groups)
+    table: list[dict[str, Any]] = []
+    for parameters in rung.grid:
+        scores = []
+        for train, test in parts:
+            model = rung.build(parameters)
+            try:
+                model.fit([sequences[i] for i in train], value[train], flags[train])
+                centre = model.location([sequences[i] for i in test])
+            except (ValueError, np.linalg.LinAlgError):
+                scores.append(-np.inf)
+                continue
+            scores.append(heads.mean_log_likelihood(centre, value[test], flags[test], model.sigma))
+        mean = float(np.mean(scores)) if np.all(np.isfinite(scores)) else -np.inf
+        table.append({"rung": rung.name, **parameters, "held_out_log_likelihood": mean})
+    best = max(table, key=lambda row: row["held_out_log_likelihood"])
+    chosen = {key: float(best[key]) for key in rung.grid[0]}
+    return Selection(
+        rung=rung.name,
+        parameters=chosen,
+        score=float(best["held_out_log_likelihood"]),
+        table=table,
+    )
+
+
+def fit_selected(
+    rung: Rung,
+    peptides: Sequence[str],
+    log10_threshold_m: np.ndarray,
+    censored: np.ndarray,
+    *,
+    splits: int = 5,
+    seed: int = 0,
+    groups: Sequence[str] | None = None,
+) -> tuple[Any, Selection]:
+    """Run the inner loop, then refit the winner on every training row handed in."""
+    selection = inner_select(
+        rung,
+        peptides,
+        log10_threshold_m,
+        censored,
+        splits=splits,
+        seed=seed,
+        groups=groups,
+    )
+    model = rung.build(selection.parameters)
+    model.fit(peptides, log10_threshold_m, censored)
+    return model, selection
+
+
+def _rung(name: str, used: tuple[str, ...], head: str = "ridge", **kwargs: Any) -> Rung:
+    grid = KERNEL_GRID if head == "kernel" else RIDGE_GRID
+    return Rung(name=name, features=used, head=head, grid=grid, **kwargs)
+
+
+# The ladder the audit climbs. `baseline` is the bar; `baseline-no-censoring` is the same features
+# and head fitted on observed rows only, which is what shows what censoring buys.
+DEFAULT_LADDER: tuple[Rung, ...] = (
+    _rung("baseline", ("baseline",)),
+    _rung("baseline-no-censoring", ("baseline",), use_censored=False),
+    _rung("qvalue", ("qvalue",)),
+    _rung("composition", ("aac", "dpc")),
+    _rung("physchem", ("physchem", "terminal", "position")),
+    _rung("physchem-kernel", ("physchem", "terminal", "position"), head="kernel"),
+    _rung("fingerprint", ("fingerprint",)),
+    _rung("esm2_8m", ("esm2_8m",)),
+    _rung("esm2_35m", ("esm2_35m",)),
+    _rung("esm2_150m", ("esm2_150m",)),
+    _rung("esm2_650m", ("esm2_650m",)),
+    _rung("esm2_650m-kernel", ("esm2_650m",), head="kernel"),
+    _rung("esmc_300m", ("esmc_300m",)),
+    _rung("esmc_600m", ("esmc_600m",)),
+)
+
+
+def by_name(name: str) -> Rung:
+    for rung in DEFAULT_LADDER:
+        if rung.name == name:
+            return rung
+    raise KeyError(f"unknown rung '{name}'; known: {[r.name for r in DEFAULT_LADDER]}")
+
+
+def problems() -> list[str]:
+    """Ladder self-consistency, checked offline by `bitterload check`."""
+    found = []
+    seen: set[str] = set()
+    for rung in DEFAULT_LADDER:
+        if rung.name in seen:
+            found.append(f"ladder.{rung.name}: duplicate rung name")
+        seen.add(rung.name)
+        if rung.head not in heads.HEADS:
+            found.append(f"ladder.{rung.name}: unknown head '{rung.head}'")
+        for name in rung.features:
+            if name not in features.REGISTRY:
+                found.append(f"ladder.{rung.name}: unknown featuriser '{name}'")
+        if not rung.grid:
+            found.append(f"ladder.{rung.name}: empty hyperparameter grid")
+    if "baseline" not in seen:
+        found.append("ladder: the baseline rung is missing")
+    return found
