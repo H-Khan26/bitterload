@@ -132,10 +132,7 @@ DOI_BY_CITATION = {
 }
 
 # A citation in the BPS reference column followed by a bracketed note of its own value.
-ALTERNATIVE_VALUE = re.compile(r"([A-Za-zÃ¤Ã¶Ã¼Ã©,.&' -]+?\(?\d{4}[a-c+ ]*\)?)\s*\[([^\]]+)\]")
-
-# Bracketed notes in the BPS reference column that state a taste, not a concentration.
-TASTE_WORDS = ("not bitter", "no taste", "tasteless", "sweet", "umami", "sour", "kokumi", "flat")
+ALTERNATIVE_VALUE = re.compile(r"([A-Za-zÃ¤Ã¶Ã¼Ã©,.&' -]+?\(?\d{4}[a-c+\d ]*\)?)\s*\[([^\]]+)\]")
 
 # Reviews and compilations: they report other people's measurements without being the source.
 COMPILATIONS = (
@@ -369,6 +366,32 @@ def _food(row: pd.Series) -> tuple[str, bool, str]:
     return food, plant, "; ".join(p for p in (detail, description) if p)
 
 
+def _bitter_value(note: str) -> float | None:
+    """The bitter threshold in mmol/L a bracketed note states; None when it states another taste.
+
+    "bitter: 6.2; kokumi: 1.5" gives 6.2, "18-22" gives the range's mean, and "umami 25",
+    "sour 1.5" or "geschmacksmodulierend 2" give None.
+    """
+    text = note.lower().strip()
+    if ">" in text:
+        return None
+    tagged = re.search(r"(?<!not )bitter:?\s*(\d[\d.,]*(?:\s*-\s*\d[\d.,]*)?)", text)
+    if tagged:
+        return _number(tagged.group(1).rstrip(".,"))
+    if re.fullmatch(r"\d[\d.,]*(\s*-\s*\d[\d.,]*)?", text):
+        return _number(text)
+    return None
+
+
+def _states(note: str, value: float) -> bool:
+    """Whether a bracketed note prints this number, alone or as either end of a range."""
+    text = note.lower()
+    tagged = re.search(r"bitter:?\s*(\d[\d.,]*(?:\s*-\s*\d[\d.,]*)?)", text)
+    printed = tagged.group(1) if tagged else text
+    numbers = [float(n.replace(",", ".").rstrip(".")) for n in re.findall(r"\d[\d.,]*", printed)]
+    return any(abs(n - value) <= 1e-9 * max(1.0, value) for n in numbers)
+
+
 def _alternatives(reference_text: str) -> list[tuple[str, str]]:
     """(citation, bracketed note) pairs from the BPS reference column."""
     found = []
@@ -411,6 +434,22 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
         dois = [_doi_id(row[f"doi{i}"]) for i in range(1, 9) if row[f"doi{i}"].strip()]
         reference = dois[0] if dois else ""
         threshold = _number(row["BTT [mmol/L]"])
+        citations = re.sub(r"\s+", " ", row["References (red=not found)"]).strip()
+        stated: list[tuple[tuple[str, str], str, float]] = []
+        for citation, note in _alternatives(citations):
+            ids, value = resolve(citation), _bitter_value(note)
+            if ids[0] and value:
+                stated.append((ids, note, value))
+        # BPS fills the threshold column from whichever citation it trusts, often not the first:
+        # the value belongs to the citation whose bracketed note prints it. Where none does and
+        # the first DOI's own note states another value, the column's source is unknown.
+        attribution = "first DOI"
+        if threshold and quality == "bitter":
+            owner = [ids[0] for ids, note, _ in stated if _states(note, threshold)]
+            if owner:
+                reference, attribution = owner[0], "the citation whose note prints it"
+            elif any(ids[0] == reference for ids, _, _ in stated):
+                reference, attribution = "", "unknown: the first DOI's note states another value"
         tasted = row["Taste threshold [mmol/L]"].strip()
         censored = _number(tasted) if ">" in tasted else None
         # BPS heads this column mmol/L but copies the cheese studies' umol/L figures into it:
@@ -432,9 +471,9 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
             "food_source": food,
             "licence_tier": "B",
             "record_id": f"bps-dump:{row['index']}",
-            "reference_citation": re.sub(r"\s+", " ", row["References (red=not found)"]).strip(),
+            "reference_citation": citations,
             "reference_kind": "original" if reference else "unattributed",
-            "co_references": " ".join(dois[1:]),
+            "co_references": " ".join(d for d in dois if d != reference),
             "value_kind": _bps_value_kind(threshold, censored, read_as_micromolar),
             "raw_value": row["BTT [mmol/L]"].strip() or tasted,
             "other_taste_threshold_mmol_l": other_taste,
@@ -447,23 +486,15 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
                     "assumed: stated in a mmol/L column, read as umol/L"
                     if read_as_micromolar
                     else "",
+                    f"threshold attributed to {attribution}" if attribution != "first DOI" else "",
                 )
                 if part
             ),
         }
         records.append(base)
         # A bracketed number beside a citation is that paper's own value for the same peptide.
-        for citation, note in _alternatives(base["reference_citation"]):
-            taste_only = any(word in note.lower() for word in TASTE_WORDS)
-            if taste_only and not re.search(r"bitter:\s*[\d.]", note.lower()):
-                continue
-            if ">" in note:
-                continue
-            value = _number(note.split(":")[-1])
-            if value is None:
-                continue
-            identifier, printed = resolve(citation)
-            if not identifier or identifier == reference:
+        for (identifier, printed), note, value in stated:
+            if base["log10_threshold_m"] is not None and identifier == reference:
                 continue
             records.append(
                 {
@@ -948,7 +979,7 @@ def free_amino_acids() -> pd.DataFrame:
         # BPS lists the value's own paper in a bracket where it is not the first citation:
         # arginine's 25 mmol/L is Otagiri's, not Wieser & Belitz's.
         for citation, note in _alternatives(citations):
-            stated = _number(note.split(":")[-1])
+            stated = _bitter_value(note)
             if threshold and stated and abs(stated - threshold) < 1e-9:
                 identifier, _ = resolve(citation)
                 reference = identifier or reference
