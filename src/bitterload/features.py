@@ -384,7 +384,18 @@ def featurise(
     featuriser = get(name)
     check_peptides(peptides)
     wanted = sorted(set(peptides))
-    stored = _read_cache(featuriser.cache_path(cache_dir)) if cache else {}
+    path = featuriser.cache_path(cache_dir)
+    stored = _read_cache(path) if cache else {}
+    # A cache file is keyed by version alone, so a featuriser whose columns changed without its
+    # version being bumped would otherwise hand back rows of the wrong width. Every row in one
+    # file has the same width, so the first says it for all of them.
+    if stored:
+        width = next(iter(stored.values())).shape
+        if width != (featuriser.dimension,):
+            raise ValueError(
+                f"{name}: cached rows are {width}, expected {(featuriser.dimension,)}; "
+                f"delete {path} or bump the featuriser version"
+            )
     missing = [peptide for peptide in wanted if peptide not in stored]
     if missing:
         computed = featuriser.compute(missing)
@@ -395,8 +406,11 @@ def featurise(
             )
         stored.update(zip(missing, computed, strict=True))
         if cache:
-            _write_cache(featuriser.cache_path(cache_dir), stored)
-    values = np.array([stored[peptide] for peptide in peptides])
+            _write_cache(path, stored)
+    # reshape keeps an empty request two-dimensional rather than collapsing it to shape (0,).
+    values = np.array([stored[peptide] for peptide in peptides]).reshape(
+        len(peptides), featuriser.dimension
+    )
     return FeatureMatrix(
         name=name,
         peptides=tuple(peptides),

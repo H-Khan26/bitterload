@@ -88,10 +88,16 @@ def inner_select(
 
     Every candidate is scored on all held-out rows, censored ones included, so a head fitted
     without the censored rows is still judged on them and the comparison stays fair.
+
+    The folds split rows. A pooled label table can hold the same sequence from two studies, and a
+    sequence on both sides of an inner fold leaks, so when the caller names no groups and the
+    peptides repeat, the peptide itself becomes the group.
     """
     sequences = list(peptides)
     value = np.asarray(log10_threshold_m, dtype=float)
     flags = np.asarray(censored, dtype=bool)
+    if groups is None and len(set(sequences)) != len(sequences):
+        groups = sequences
     parts = folds(flags, splits=splits, seed=seed, groups=groups)
     table: list[dict[str, Any]] = []
     for parameters in rung.grid:

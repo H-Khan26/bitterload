@@ -22,13 +22,28 @@ from typing import Any, Self
 import numpy as np
 from scipy.optimize import minimize
 from scipy.spatial.distance import cdist, pdist
-from scipy.special import log_ndtr
+from scipy.special import erfcx, log_ndtr
 
 from bitterload import features
 from bitterload.predict import Prediction, ThresholdPredictor
 
 LOG_SQRT_2PI = 0.5 * float(np.log(2.0 * np.pi))
+SQRT_2 = float(np.sqrt(2.0))
+SQRT_2_OVER_PI = float(np.sqrt(2.0 / np.pi))
 INTERVAL_Z = 1.96  # placeholder Gaussian interval; replaced by conformal bounds later
+# The noise scale is bounded away from zero: the optimiser's line search otherwise walks into
+# sigma -> 0, where the likelihood of a censored row is a ratio of two underflowing numbers.
+SIGMA_BOUNDS = (1e-3, 1e3)
+
+
+def _mills_ratio(z: np.ndarray) -> np.ndarray:
+    """phi(z) / (1 - Phi(z)), the right-censoring hazard, without catastrophic cancellation.
+
+    Writing it as exp(log phi(z) - log Phi(-z)) subtracts two quantities of size z^2/2 to recover
+    one of size log z, which loses every digit by z of about 1e6 and overflows past 1e9. The
+    scaled complementary error function carries the same algebra with no cancellation at all.
+    """
+    return SQRT_2_OVER_PI / erfcx(z / SQRT_2)
 
 
 def tobit_log_likelihood(
@@ -51,9 +66,8 @@ def tobit_log_likelihood(
     d_log_sigma = float(np.sum(z[seen] ** 2 - 1.0))
     if censored.any():
         z_censored = z[censored]
-        survival = log_ndtr(-z_censored)
-        total += float(np.sum(survival))
-        hazard = np.exp(-0.5 * z_censored**2 - LOG_SQRT_2PI - survival)
+        total += float(np.sum(log_ndtr(-z_censored)))
+        hazard = _mills_ratio(z_censored)
         d_mu[censored] = hazard / sigma
         d_log_sigma += float(np.sum(hazard * z_censored))
     return total, d_mu, d_log_sigma
@@ -97,6 +111,12 @@ def _select_rows(
 def _starting_sigma(value: np.ndarray) -> float:
     spread = float(np.std(value))
     return spread if spread > 1e-6 else 1.0
+
+
+def _bounds(free: int) -> list[tuple[float | None, float | None]]:
+    """Unbounded coefficients and intercept, with the noise scale held inside SIGMA_BOUNDS."""
+    low, high = (float(np.log(edge)) for edge in SIGMA_BOUNDS)
+    return [(None, None)] * free + [(low, high)]
 
 
 @dataclass
@@ -148,7 +168,9 @@ class CensoredLinear:
         start = np.zeros(columns + 2)
         start[columns] = float(np.median(value))
         start[columns + 1] = float(np.log(_starting_sigma(value)))
-        result = minimize(objective, start, jac=True, method="L-BFGS-B")
+        result = minimize(
+            objective, start, jac=True, method="L-BFGS-B", bounds=_bounds(columns + 1)
+        )
         self.coefficients = result.x[:columns]
         self.intercept = float(result.x[columns])
         self.sigma = float(np.exp(result.x[columns + 1]))
@@ -244,7 +266,7 @@ class CensoredKernelRidge:
         start = np.zeros(rows + 2)
         start[rows] = float(np.median(value))
         start[rows + 1] = float(np.log(_starting_sigma(value)))
-        result = minimize(objective, start, jac=True, method="L-BFGS-B")
+        result = minimize(objective, start, jac=True, method="L-BFGS-B", bounds=_bounds(rows + 1))
         self.dual = result.x[:rows]
         self.intercept = float(result.x[rows])
         self.sigma = float(np.exp(result.x[rows + 1]))

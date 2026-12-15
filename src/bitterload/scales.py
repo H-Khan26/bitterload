@@ -74,6 +74,11 @@ CATIONIC = frozenset("KRH")  # protonated form carries the charge
 ANIONIC = frozenset("CDEY")  # deprotonated form carries the charge
 
 REFERENCE_PH = 7.0
+# The pI search runs past pH 14 on purpose. A peptide of many arginines or lysines still carries a
+# net positive charge at pH 14, and clipping every such peptide to 14.0 would collapse them onto
+# one value; extrapolating the titration keeps the feature distinct and monotone, at the cost of a
+# number above the physiological range.
+PI_SEARCH_RANGE = (0.0, 20.0)
 
 assert set(KYTE_DOOLITTLE) == AMINO_ACIDS
 assert all(set(scale) == AMINO_ACIDS for scale in SCALES.values())
@@ -103,8 +108,12 @@ def net_charge(sequence: str, ph: float = REFERENCE_PH) -> float:
 
 
 def isoelectric_point(sequence: str, *, tolerance: float = 1e-4) -> float:
-    """pH where net_charge is zero, by bisection on [0, 14]."""
-    low, high = 0.0, 14.0
+    """pH where net_charge is zero, by bisection over PI_SEARCH_RANGE.
+
+    net_charge decreases monotonically in pH, so the root is unique and bisection cannot miss it.
+    A sequence whose charge does not change sign inside the range returns that end of the range.
+    """
+    low, high = PI_SEARCH_RANGE
     while high - low > tolerance:
         middle = 0.5 * (low + high)
         if net_charge(sequence, middle) > 0.0:
