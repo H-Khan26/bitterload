@@ -1,0 +1,184 @@
+label,treatment_id,study_id,enzyme_preparation,dh_percent,reason
+exploratory,garcia-arteaga2020:01,garcia-arteaga2020,none,2.36,untreated reference
+exploratory,meinlschmidt2016:01,meinlschmidt2016,none,2.1,untreated reference
+exploratory,meinlschmidt2016:42,meinlschmidt2016,Protease N-01,4.3,"class c preparation, not simulable"
+exploratory,meinlschmidt2016:43,meinlschmidt2016,Protease N-01,4.4,"class c preparation, not simulable"
+exploratory,meinlschmidt2016:44,meinlschmidt2016,Protease N-01,4.5,"class c preparation, not simulable"
+exploratory,meinlschmidt2016:45,meinlschmidt2016,Protease N-01,4.8,"class c preparation, not simulable"
+exploratory,sun2022:01,sun2022,Alcalase 2.4 L,4.0,"no substrate config for 'wheat gluten (79% protein, commercial)'"
+exploratory,sun2022:02,sun2022,Alcalase 2.4 L,12.0,"no substrate config for 'wheat gluten (79% protein, commercial)'"
+exploratory,sun2022:03,sun2022,Alcalase 2.4 L,20.0,"no substrate config for 'wheat gluten (79% protein, commercial)'"
+exploratory,sun2022:04,sun2022,Trypsin,4.0,"no substrate config for 'wheat gluten (79% protein, commercial)'"
+exploratory,sun2022:05,sun2022,Trypsin,12.0,"no substrate config for 'wheat gluten (79% protein, commercial)'"
+exploratory,sun2022:06,sun2022,Trypsin,20.0,"no substrate config for 'wheat gluten (79% protein, commercial)'"
+exploratory,daher2020:01,daher2020,"H1: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:02,daher2020,"H2: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:03,daher2020,"H3: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:04,daher2020,"H4: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:05,daher2020,"H5: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:06,daher2020,"H6: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:07,daher2020,"H7: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:08,daher2020,"H8: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:09,daher2020,"H9: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:10,daher2020,"H10: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:11,daher2020,"H13: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:12,daher2020,"H14: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:13,daher2020,"H29: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:14,daher2020,"H32: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:15,daher2020,"H35: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,daher2020:16,daher2020,"H36: confidential recipe (single or combined enzymes from Flavourzyme, Protamex, Alcalase, chymotrypsin, Maxipro PSP/FCP, Prolyve 1000/BS, Lypaine, Promod 523MDP, Flavorpro 937MDP)",,study role excluded: enzyme recipes confidential; DH not tabulated
+exploratory,garcia-arteaga2022:01,garcia-arteaga2022,none,1.88,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,garcia-arteaga2022:02,garcia-arteaga2022,Papain then L. plantarum (P_HyF),5.48,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,garcia-arteaga2022:03,garcia-arteaga2022,L. plantarum then Papain (P_FdH),3.92,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,garcia-arteaga2022:04,garcia-arteaga2022,Esperase 8.0 L then L. plantarum (E_HyF),10.76,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,garcia-arteaga2022:05,garcia-arteaga2022,L. plantarum then Esperase 8.0 L (E_FdH),9.98,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,garcia-arteaga2022:06,garcia-arteaga2022,Trypsin (bovine) then L. plantarum (T_HyF),9.22,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,garcia-arteaga2022:07,garcia-arteaga2022,L. plantarum then Trypsin (T_FdH),9.26,study role excluded: every tasted sample combines hydrolysis with fermentation
+exploratory,cui2021:01,cui2021,none,,untreated reference
+exploratory,cui2021:02,cui2021,Alcalase,12.9,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:03,cui2021,Alcalase,13.2,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:04,cui2021,Alcalase,14.7,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:05,cui2021,Alcalase,15.3,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:06,cui2021,Alcalase,15.6,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:07,cui2021,Alcalase,15.7,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:08,cui2021,Protamex,10.1,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:09,cui2021,Protamex,12.6,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:10,cui2021,Protamex,13.3,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:11,cui2021,Protamex,13.3,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:12,cui2021,Protamex,13.4,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:13,cui2021,Protamex,13.6,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:14,cui2021,Flavourzyme,9.9,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:15,cui2021,Flavourzyme,10.1,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:16,cui2021,Flavourzyme,10.4,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:17,cui2021,Flavourzyme,11.5,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:18,cui2021,Flavourzyme,11.6,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,cui2021:19,cui2021,Flavourzyme,11.9,"no substrate config for 'milk protein concentrate MPC-85 (Ingredia), stored 6 months at 25 C'"
+exploratory,rohrl2026:01,rohrl2026,none,,study role excluded: commercial hydrolysates; producing enzyme unknown; no DH
+exploratory,rohrl2026:02,rohrl2026,"KH1: commercial hydrolysate, enzyme unknown",,study role excluded: commercial hydrolysates; producing enzyme unknown; no DH
+exploratory,rohrl2026:03,rohrl2026,"KH2: commercial hydrolysate, enzyme unknown",,study role excluded: commercial hydrolysates; producing enzyme unknown; no DH
+exploratory,rohrl2026:04,rohrl2026,"KH3: commercial hydrolysate, enzyme unknown",,study role excluded: commercial hydrolysates; producing enzyme unknown; no DH
+exploratory,rohrl2026:05,rohrl2026,"KH4: commercial hydrolysate, enzyme unknown",,study role excluded: commercial hydrolysates; producing enzyme unknown; no DH
+exploratory,schlegel2019:01,schlegel2019,none,0.88,untreated reference
+exploratory,schlegel2019:05,schlegel2019,Protease N-01,2.38,"class c preparation, not simulable"
+exploratory,schlegel2019:10,schlegel2019,Corolase N,4.31,"class c preparation, not simulable"
+exploratory,schlegel2020:01,schlegel2020,none,0.9,untreated reference
+exploratory,schlegel2020:02,schlegel2020,OS1: Alcalase 0.5% + Corolase 7089 0.5% (one-step),12.7,no h_tot stated for the study's DH
+exploratory,schlegel2020:03,schlegel2020,OS2: Alcalase 0.5% + Corolase 7089 0.5% + Neutrase 0.5% (one-step),13.6,no h_tot stated for the study's DH
+exploratory,schlegel2020:04,schlegel2020,OS3: Alcalase 0.5% + Corolase 7089 0.5% + Neutrase 1.0% (one-step),13.6,no h_tot stated for the study's DH
+exploratory,schlegel2020:05,schlegel2020,OS4: Alcalase 0.5% + Neutrase 0.5% (one-step),14.0,no h_tot stated for the study's DH
+exploratory,schlegel2020:06,schlegel2020,OS5: Alcalase 0.5% + Papain 0.2% (one-step),13.3,no h_tot stated for the study's DH
+exploratory,schlegel2020:07,schlegel2020,OS6: Papain 0.2% + Corolase 7089 0.5% (one-step),3.1,no h_tot stated for the study's DH
+exploratory,schlegel2020:08,schlegel2020,OS7: Alcalase 0.5% + Papain 0.2% + Corolase 7089 0.5% (one-step),10.4,no h_tot stated for the study's DH
+exploratory,schlegel2020:09,schlegel2020,OS8: Alcalase 0.5% + Papain 0.2% + Neutrase 0.5% (one-step),10.4,no h_tot stated for the study's DH
+exploratory,schlegel2020:10,schlegel2020,TS1: Alcalase 0.5% (1 h) then Corolase 7089 0.5% (two-step),12.3,no h_tot stated for the study's DH
+exploratory,schlegel2020:11,schlegel2020,TS2: Alcalase 0.5% (1 h) then Neutrase 0.5% (two-step),11.9,no h_tot stated for the study's DH
+exploratory,schlegel2020:12,schlegel2020,TS3: Alcalase 0.5% (1 h) then Papain 0.2% (two-step),12.0,no h_tot stated for the study's DH
+exploratory,schlegel2020:13,schlegel2020,TS4: Papain 0.2% (1 h) then Corolase 7089 0.5% (two-step),5.3,no h_tot stated for the study's DH
+exploratory,grossmann2021-soy:01,grossmann2021-soy,none,,untreated reference
+exploratory,grossmann2021-soy:02,grossmann2021-soy,Protease P 'Amano' 6SD (A. melleus),72.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-soy:03,grossmann2021-soy,Flavourzyme 1000L (A. oryzae),38.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-soy:04,grossmann2021-soy,ProteAX-K (A. oryzae),55.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-soy:05,grossmann2021-soy,Peptidase R (R. oryzae),32.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-soy:06,grossmann2021-soy,DeltazymAPS-M-FG (A. niger),8.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-soy:07,grossmann2021-soy,Promod 278 (papaya + B. subtilis),24.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-pea:01,grossmann2021-pea,none,,untreated reference
+exploratory,grossmann2021-pea:02,grossmann2021-pea,Protease P 'Amano' 6SD (A. melleus),70.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-pea:03,grossmann2021-pea,Flavourzyme 1000L (A. oryzae),52.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-pea:04,grossmann2021-pea,ProteAX-K (A. oryzae),24.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-pea:05,grossmann2021-pea,Peptidase R (R. oryzae),29.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-pea:06,grossmann2021-pea,DeltazymAPS-M-FG (A. niger),15.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-pea:07,grossmann2021-pea,Promod 278 (papaya + B. subtilis),22.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-canola:01,grossmann2021-canola,none,,untreated reference
+exploratory,grossmann2021-canola:02,grossmann2021-canola,Protease P 'Amano' 6SD (A. melleus),52.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-canola:03,grossmann2021-canola,Flavourzyme 1000L (A. oryzae),42.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-canola:04,grossmann2021-canola,ProteAX-K (A. oryzae),48.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-canola:05,grossmann2021-canola,Peptidase R (R. oryzae),38.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-canola:06,grossmann2021-canola,DeltazymAPS-M-FG (A. niger),13.0,DH by OPA-TCA is no bond count
+exploratory,grossmann2021-canola:07,grossmann2021-canola,Promod 278 (papaya + B. subtilis),13.0,DH by OPA-TCA is no bond count
+exploratory,nongonierma2017:01,nongonierma2017,none,,untreated reference
+exploratory,nongonierma2017:02,nongonierma2017,Alcalase 2.4L,0.68,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:03,nongonierma2017,Alcalase 2.4L,1.35,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:04,nongonierma2017,Alcalase 2.4L,3.41,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:05,nongonierma2017,Alcalase 2.4L,11.11,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:06,nongonierma2017,Alcalase 2.4L,17.15,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:07,nongonierma2017,Alcalase 2.4L,19.25,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:08,nongonierma2017,none,,untreated reference
+exploratory,nongonierma2017:09,nongonierma2017,Prolyve 1000,0.19,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:10,nongonierma2017,Prolyve 1000,3.68,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:11,nongonierma2017,Prolyve 1000,9.64,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:12,nongonierma2017,Prolyve 1000,14.04,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:13,nongonierma2017,none,,untreated reference
+exploratory,nongonierma2017:14,nongonierma2017,FlavorPro Whey,0.38,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:15,nongonierma2017,FlavorPro Whey,1.37,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:16,nongonierma2017,FlavorPro Whey,2.55,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:17,nongonierma2017,FlavorPro Whey,6.35,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:18,nongonierma2017,FlavorPro Whey,10.62,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:19,nongonierma2017,none,,untreated reference
+exploratory,nongonierma2017:20,nongonierma2017,Pepsin (porcine),0.19,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:21,nongonierma2017,Pepsin (porcine),1.31,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:22,nongonierma2017,Pepsin (porcine),2.58,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:23,nongonierma2017,Pepsin (porcine),4.33,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,nongonierma2017:24,nongonierma2017,Pepsin (porcine),5.22,"no substrate config for 'sodium caseinate (Arrabawn, 85.92% protein)'"
+exploratory,spellman2009:01,spellman2009,Alcalase 2.4L,9.43,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:02,spellman2009,Alcalase 2.4L,10.54,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:03,spellman2009,Alcalase 2.4L,12.37,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:04,spellman2009,Alcalase 2.4L,13.2,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:05,spellman2009,Prolyve 1000,7.17,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:06,spellman2009,Prolyve 1000,9.05,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:07,spellman2009,Prolyve 1000,10.06,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:08,spellman2009,Prolyve 1000,10.9,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:09,spellman2009,Corolase 7089,5.84,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:10,spellman2009,Corolase 7089,7.82,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:11,spellman2009,Corolase 7089,8.85,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:12,spellman2009,Corolase 7089,9.6,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:13,spellman2009,Prolyve 1000,8.54,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:14,spellman2009,Prolyve 1000,9.84,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:15,spellman2009,Prolyve 1000,10.62,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:16,spellman2009,Prolyve 1000,11.6,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:17,spellman2009,Corolase 7089,8.69,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:18,spellman2009,Corolase 7089,10.34,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:19,spellman2009,Corolase 7089,11.39,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:20,spellman2009,Corolase 7089,12.3,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:21,spellman2009,Subtilisin (purified from Alcalase 2.4L),8.66,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:22,spellman2009,Subtilisin (purified from Alcalase 2.4L),10.21,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:23,spellman2009,Subtilisin (purified from Alcalase 2.4L),10.52,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:24,spellman2009,Subtilisin (purified from Alcalase 2.4L),11.0,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:25,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",9.1,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:26,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",11.72,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:27,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",13.36,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:28,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",14.1,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:29,spellman2009,Alcalase 2.4L,6.68,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:30,spellman2009,Alcalase 2.4L,8.9,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:31,spellman2009,Alcalase 2.4L,9.73,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:32,spellman2009,Alcalase 2.4L,10.37,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:33,spellman2009,Prolyve 1000,6.79,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:34,spellman2009,Prolyve 1000,8.7,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:35,spellman2009,Prolyve 1000,9.58,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:36,spellman2009,Prolyve 1000,10.36,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:37,spellman2009,Subtilisin (purified from Alcalase 2.4L),6.73,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:38,spellman2009,Subtilisin (purified from Alcalase 2.4L),9.14,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:39,spellman2009,Subtilisin (purified from Alcalase 2.4L),9.46,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:40,spellman2009,Subtilisin (purified from Alcalase 2.4L),9.86,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:41,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",5.3,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:42,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",7.5,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:43,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",8.72,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,spellman2009:44,spellman2009,"Prolyve 1000 + glutamyl endopeptidase (purified from Alcalase 2.4L, added after 1 h)",9.48,"no substrate config for 'whey protein concentrate WPC 80 (80.17% protein, sweet whey)'"
+exploratory,newman2014-caseinate:01,newman2014-caseinate,"NaCaH 1: commercial or research-partner hydrolysate, enzyme unknown",5.1,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:02,newman2014-caseinate,"NaCaH 2: commercial or research-partner hydrolysate, enzyme unknown",5.2,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:03,newman2014-caseinate,"NaCaH 3: commercial or research-partner hydrolysate, enzyme unknown",5.5,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:04,newman2014-caseinate,"NaCaH 4: commercial or research-partner hydrolysate, enzyme unknown",7.2,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:05,newman2014-caseinate,"NaCaH 5: commercial or research-partner hydrolysate, enzyme unknown",9.0,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:06,newman2014-caseinate,"NaCaH 6: commercial or research-partner hydrolysate, enzyme unknown",9.6,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:07,newman2014-caseinate,"NaCaH 7: commercial or research-partner hydrolysate, enzyme unknown",9.6,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:08,newman2014-caseinate,"NaCaH 8: commercial or research-partner hydrolysate, enzyme unknown",10.3,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:09,newman2014-caseinate,"NaCaH 9: commercial or research-partner hydrolysate, enzyme unknown",15.2,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:10,newman2014-caseinate,"NaCaH 10: commercial or research-partner hydrolysate, enzyme unknown",25.5,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:11,newman2014-caseinate,"NaCaH 11: commercial or research-partner hydrolysate, enzyme unknown",42.4,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-caseinate:12,newman2014-caseinate,"NaCaH 12: commercial or research-partner hydrolysate, enzyme unknown",60.0,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:01,newman2014-whey,"WPH 1: commercial or research-partner hydrolysate, enzyme unknown",7.0,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:02,newman2014-whey,"WPH 2: commercial or research-partner hydrolysate, enzyme unknown",7.8,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:03,newman2014-whey,"WPH 3: commercial or research-partner hydrolysate, enzyme unknown",15.6,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:04,newman2014-whey,"WPH 4: commercial or research-partner hydrolysate, enzyme unknown",18.4,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:05,newman2014-whey,"WPH 5: commercial or research-partner hydrolysate, enzyme unknown",19.5,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:06,newman2014-whey,"WPH 6: commercial or research-partner hydrolysate, enzyme unknown",30.0,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
+exploratory,newman2014-whey:07,newman2014-whey,"WPH 7: commercial or research-partner hydrolysate, enzyme unknown",34.1,study role excluded: commercial and research-partner (Moorepark Technology) hydrolysates; producing enzymes not named; samples not mapped to the three manufacturers or Moorepark Technology
