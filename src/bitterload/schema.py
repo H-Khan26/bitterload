@@ -154,13 +154,14 @@ OUTCOMES = Table(
 )
 
 
-# Peptide release along a hydrolysis, transcribed from theses (data/curated/<dataset>/).
+# Peptide release along a hydrolysis, from theses and paper supplements (data/curated/<dataset>/).
 # One row per hydrolysis sampling point.
 THESIS_CONDITIONS = Table(
     "thesis_conditions",
     (
         Column("sample_id", "str"),
-        Column("series_id", "str"),  # one hydrolysis run sampled at several DH
+        Column("series_id", "str"),  # one hydrolysis condition sampled along DH or time
+        Column("replicate", "int"),  # independent hydrolysis run within the series
         Column("enzyme", "str"),
         Column("enzyme_source", "str"),
         Column("substrate", "str"),
@@ -174,7 +175,9 @@ THESIS_CONDITIONS = Table(
         Column("e_s", "str"),
         Column("ph", "float"),
         Column("temperature_c", "float"),
-        Column("dh_percent", "float"),  # DH at the sampling point, by dh_method
+        # Sampling point: DH by dh_method, time since enzyme addition, or both.
+        Column("dh_percent", "float", nullable=True),
+        Column("time_s", "float", nullable=True),
         Column("dh_method", "str"),
         Column("h_tot_mmol_per_g", "float"),
         Column("dh_detail", "str", nullable=True),

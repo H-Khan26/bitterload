@@ -135,3 +135,82 @@ files = [
     { name = "sites.csv" },
     { name = "quality.csv" },
 ]
+
+# ---- Vreeke et al.: peptide release by pepsin, chymotrypsin and trypsin (Wageningen) -----------
+# Each paper's supplement and full text are fetched as an open dataset; analysis/phase3/
+# build_vreeke.py reads them with code into the curated long-format tables that follow.
+
+[datasets.vreeke2023-pepsin-source]
+title = "Porcine pepsin on apo alpha-lactalbumin at pH 1-5: supplementary uM time courses and full text"
+access = "open"
+licence = "CC BY 4.0"
+source = "Vreeke, Vincken, Wierenga, Process Biochem. 134 (2023) 351-362, doi 10.1016/j.procbio.2023.10.021, supplementary data 1 and full text (WUR edepot 642657)"
+used_in = ["phase-3"]
+files = [
+    { name = "mmc1.xlsx", url = "https://ars.els-cdn.com/content/image/1-s2.0-S1359511323003422-mmc1.xlsx", sha256 = "eb6a04099a465abe41774bd059731497a0cf473525817ba9b29bed863524dd07" },
+    { name = "article.pdf", url = "https://edepot.wur.nl/642657", sha256 = "e2d53a6995b077c74cf366680859eaf9d8df1dbb9fad574ccd189a5869b777c2" },
+]
+
+[datasets.vreeke2023-chymotrypsin-source]
+title = "Bovine chymotrypsin on alpha-lactalbumin, beta-lactoglobulin and beta-casein: supplementary uM time courses and full text"
+access = "open"
+licence = "CC BY-NC-ND 4.0: analysis only, never redistributed"
+source = "Vreeke et al., Food Res. Int. 165 (2023) 112485, doi 10.1016/j.foodres.2023.112485, supplementary data A and B and full text (WUR edepot 588012)"
+used_in = ["phase-3"]
+files = [
+    { name = "mmc1.docx", url = "https://ars.els-cdn.com/content/image/1-s2.0-S0963996923000303-mmc1.docx", sha256 = "b66d36fb648ab14743075e8a8dddba52246d43b5459c1268273397619edd1c6e" },
+    { name = "article.pdf", url = "https://edepot.wur.nl/588012", sha256 = "2fbc653be3fe8eb6c1be1871fd819d9fdb93835bbaf79fbb6fed4ac98568fce0" },
+]
+
+[datasets.vreeke2022-trypsin-source]
+title = "Bovine trypsin endpoint hydrolysates of alpha-lactalbumin, beta-lactoglobulin and beta-casein: supplementary uM tables and full text"
+access = "open"
+licence = "CC BY-NC-ND 4.0: analysis only, never redistributed"
+source = "Vreeke et al., Anal. Chim. Acta 1201 (2022) 339616, doi 10.1016/j.aca.2022.339616, supplementary Tables S1-S3 and full text (WUR edepot 566001)"
+used_in = ["phase-3"]
+files = [
+    { name = "mmc1.docx", url = "https://ars.els-cdn.com/content/image/1-s2.0-S0003267022001878-mmc1.docx", sha256 = "a59a43a7ec79a0b60a79a168d700300f3cca38cbf158d20a4810b7855e2aef11" },
+    { name = "article.pdf", url = "https://edepot.wur.nl/566001", sha256 = "be21eb38e0617a5fc79d9c7052a590a2a69f2a4268fbb46247c29f9b39d8ec6e" },
+]
+
+[datasets.vreeke2023-pepsin]
+title = "Porcine pepsin on apo alpha-lactalbumin at pH 1-5: peptide uM over 30-7200 s in duplicate, and k per cleavage site"
+access = "curated"
+licence = "CC BY 4.0"
+source = "Built from vreeke2023-pepsin-source by analysis/phase3/build_vreeke.py"
+used_in = ["phase-3"]
+files = [
+    { name = "conditions.csv" },
+    { name = "peptides.csv" },
+    { name = "proteins.csv" },
+    { name = "sites.csv" },
+    { name = "quality.csv" },
+]
+
+[datasets.vreeke2023-chymotrypsin]
+title = "Bovine chymotrypsin (E:S 1:25) on alpha-lactalbumin, beta-lactoglobulin and beta-casein: peptide uM over 30-10800 s in duplicate"
+access = "curated"
+licence = "CC BY-NC-ND 4.0 source: analysis only, never redistributed"
+source = "Built from vreeke2023-chymotrypsin-source by analysis/phase3/build_vreeke.py"
+used_in = ["phase-3"]
+files = [
+    { name = "conditions.csv" },
+    { name = "peptides.csv" },
+    { name = "proteins.csv" },
+    { name = "sites.csv" },
+    { name = "quality.csv" },
+]
+
+[datasets.vreeke2022-trypsin]
+title = "Bovine trypsin endpoint (2 h) hydrolysates of alpha-lactalbumin, beta-lactoglobulin and beta-casein: peptide uM"
+access = "curated"
+licence = "CC BY-NC-ND 4.0 source: analysis only, never redistributed"
+source = "Built from vreeke2022-trypsin-source by analysis/phase3/build_vreeke.py"
+used_in = ["phase-3"]
+files = [
+    { name = "conditions.csv" },
+    { name = "peptides.csv" },
+    { name = "proteins.csv" },
+    { name = "sites.csv" },
+    { name = "quality.csv" },
+]

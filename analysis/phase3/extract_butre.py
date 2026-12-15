@@ -510,6 +510,7 @@ def main() -> None:
             {
                 "sample_id": f"{series}_dh{dh:g}",
                 "series_id": series,
+                "replicate": 1,
                 "enzyme": "Bacillus licheniformis glutamyl endopeptidase (BLP), Glu-X and Asp-X",
                 "enzyme_source": (
                     "Novozymes NS-37005, soluble fraction freeze dried: 60 % protein (Nx6.25), "
@@ -529,6 +530,7 @@ def main() -> None:
                 "ph": float(ph),
                 "temperature_c": 40.0,
                 "dh_percent": dh,
+                "time_s": None,
                 "dh_method": "pH-stat",
                 "h_tot_mmol_per_g": 8.5,
                 "dh_detail": detail,

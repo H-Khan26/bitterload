@@ -14,7 +14,7 @@ import pandas as pd
 
 from bitterload import paths, schema
 
-DATASETS = ("butre2014",)
+DATASETS = ("butre2014", "vreeke2023-pepsin", "vreeke2023-chymotrypsin", "vreeke2022-trypsin")
 TABLES = {
     "conditions": schema.THESIS_CONDITIONS,
     "peptides": schema.THESIS_PEPTIDES,
@@ -64,6 +64,9 @@ def problems(dataset: str) -> list[str]:
         found.append(f"{dataset}/peptides: unknown sample_id")
     if not set(frames["sites"]["series_id"]) <= set(conditions["series_id"]):
         found.append(f"{dataset}/sites: unknown series_id")
+
+    if (conditions["dh_percent"].isna() & conditions["time_s"].isna()).any():
+        found.append(f"{dataset}/conditions: a sample with neither DH nor time")
 
     quantified = peptides["status"].eq("quantified")
     has_value = peptides["concentration_um"].notna()

@@ -1,0 +1,10 @@
+# Source: article Table 1 (PDF p. 3) and section 2.2.12 (PDF p. 5).
+# Source CC BY 4.0; values read from the supplement by analysis/phase3/build_vreeke.py.
+# second reading: not yet
+scope,quantity,value,se,unit,source
+pepsin-ph1,dh_stat_max_percent,9.8,1.9,%,"article Table 1, PDF p. 3 (journal p. 353); se column holds the stated +/-"
+pepsin-ph2,dh_stat_max_percent,10.1,0.1,%,"article Table 1, PDF p. 3 (journal p. 353); se column holds the stated +/-"
+pepsin-ph3,dh_stat_max_percent,11.2,0.2,%,"article Table 1, PDF p. 3 (journal p. 353); se column holds the stated +/-"
+pepsin-ph4,dh_stat_max_percent,8.7,5.7,%,"article Table 1, PDF p. 3 (journal p. 353); se column holds the stated +/-"
+pepsin-ph5,dh_stat_max_percent,1.5,2.1,%,"article Table 1, PDF p. 3 (journal p. 353); se column holds the stated +/-"
+pepsin-ph2,c0_during_hydrolysis_um,560.0,,uM,"article section 2.2.12, PDF p. 5 (journal p. 355)"

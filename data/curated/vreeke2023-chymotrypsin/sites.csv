@@ -1,0 +1,496 @@
+# Source: supplementary Table B: per cleavage site k*C0 and selectivity with stdev (se columns), clustered HSS/ISS/LSS/NH as printed.
+# Table B mixes magnitudes (e.g. alpha-LA F9 k*C0 4.0E+03 and L12 6.7E-04 both HSS); values are kept as printed and should not be used as site weights without checking.
+# Source CC BY-NC-ND 4.0: values read from the supplement by analysis/phase3/build_vreeke.py for analysis in this private repository, not for redistribution.
+# second reading: not yet
+series_id,table,protein,accession,variant,p1_position,p1_residue,selectivity_percent,selectivity_se,rate_constant,rate_constant_se,rate_unit,category,source
+chymo-ala,Table B,alpha-lactalbumin,P00711,,9,F,23.0,30.0,4000.0,6000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,12,L,3e-06,1e-06,0.00067,0.0004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,31,F,27.0,20.0,6300.0,6000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,32,H,1.1e-05,6e-06,0.0024,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,36,Y,5.1e-06,6e-06,0.0013,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,50,Y,0.00031,0.0002,0.072,0.06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,53,F,0.00056,0.0003,0.13,0.09,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,60,W,0.001,0.0003,0.22,0.1,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,90,M,0.00049,0.0004,0.11,0.1,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,103,Y,4.1e-06,3e-06,0.00095,0.0008,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,104,W,50.0,10.0,11000.0,5000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,110,L,0.00075,0.0007,0.18,0.2,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,3,L,7.9e-08,1e-07,1.4e-05,2e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,15,L,3.8e-07,4e-07,9e-05,0.0001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,18,Y,4.5e-06,2e-06,0.001,0.0006,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,68,H,1.5e-07,6e-08,3.4e-05,2e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,105,L,2.4e-07,8e-08,5.3e-05,3e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,108,K,3.4e-07,4e-07,6.2e-05,6e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,118,W,8.9e-07,3e-07,0.0002,0.0001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,119,L,4.6e-08,4e-08,8.6e-06,6e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,4,T,1.1e-08,3e-09,2.4e-06,1e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,13,K,1.4e-08,4e-09,3e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,22,S,1.2e-08,5e-09,2.8e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,29,T,3e-08,1e-08,6.7e-06,4e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,33,T,1.2e-08,5e-09,2.8e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,56,N,1.1e-08,4e-09,2.6e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,57,N,1.8e-08,4e-09,4e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,92,V,6.3e-09,9e-09,1.1e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,93,K,4e-08,1e-08,8.9e-06,5e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,94,K,1.1e-08,6e-09,2.6e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,96,L,3e-08,9e-09,6.7e-06,4e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,107,H,6.1e-08,2e-08,1.4e-05,8e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,115,L,3.2e-08,4e-09,6.8e-06,9e-07,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,121,E,5.5e-07,8e-07,9.5e-05,0.0001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,1,E,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,2,Q,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,5,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,6,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,7,E,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,8,V,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,10,R,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,11,E,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,14,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,16,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,17,G,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,19,G,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,20,G,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,21,V,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,23,L,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,24,P,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,25,E,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,26,W,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,27,V,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,28,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,30,T,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,34,S,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,35,G,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,37,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,38,T,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,39,Q,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,40,A,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,41,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,42,V,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,43,Q,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,44,N,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,45,N,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,46,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,47,S,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,48,T,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,49,E,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,51,G,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,52,L,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,54,Q,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,55,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,58,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,59,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,61,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,62,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,63,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,64,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,65,Q,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,66,N,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,67,P,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,69,S,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,70,S,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,71,N,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,72,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,73,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,74,N,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,75,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,76,S,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,77,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,78,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,79,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,80,F,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,81,L,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,82,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,83,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,84,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,85,L,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,86,T,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,87,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,88,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,89,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,91,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,95,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,97,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,98,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,99,V,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,100,G,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,101,I,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,102,N,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,106,A,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,109,A,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,111,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,112,S,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,113,E,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,114,K,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,116,D,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,117,Q,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,120,C,0.0,,,,,NH,supplementary Table B
+chymo-ala,Table B,alpha-lactalbumin,P00711,,122,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,5,Q,0.42,0.6,0.0037,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,7,M,2.4,3.0,0.018,0.0009,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,10,L,0.078,0.1,0.002,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,19,W,0.16,0.2,0.0015,0.0005,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,20,Y,35.0,50.0,0.23,0.03,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,32,L,0.29,0.4,0.0032,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,39,L,0.69,1.0,0.017,0.02,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,42,Y,3.2,5.0,0.02,0.004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,59,Q,0.37,0.5,0.0026,0.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,61,W,1.7,2.0,0.14,0.2,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,82,F,4.6,7.0,0.029,0.006,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,93,L,0.52,0.7,0.0035,0.0003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,98,D,0.082,0.1,0.0016,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,99,Y,0.062,0.09,0.00063,0.0003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,102,Y,2.1,3.0,0.015,0.0003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,105,F,2.4,3.0,0.013,0.006,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,122,L,2.5,4.0,0.016,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,136,F,0.049,0.07,0.00052,0.0002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,139,A,0.35,0.5,0.0015,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,140,L,0.55,0.8,0.0043,0.0005,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,145,M,9.9,10.0,0.064,0.009,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,149,L,1.7,2.0,0.011,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,1,L,0.014,0.02,0.00016,8e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,12,I,0.06,0.09,0.00046,4e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,13,Q,0.0064,0.009,8.3e-05,5e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,21,S,0.06,0.09,0.00046,4e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,22,L,0.045,0.06,0.0002,0.0002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,24,M,0.0047,0.007,7.2e-05,5e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,57,L,0.042,0.06,0.00043,0.0002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,58,L,0.028,0.04,0.00041,0.0003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,71,I,0.0092,0.01,4.5e-05,3e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,76,T,0.006,0.008,5.7e-05,2e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,151,F,0.039,0.06,0.00014,0.0002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,11,D,0.0094,0.01,5.7e-05,1e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,16,A,0.00059,0.0008,2.5e-05,3e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,23,A,0.0005,0.0007,4.3e-06,1e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,31,L,0.00079,0.001,5.5e-06,1e-07,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,38,P,0.0053,0.008,9.8e-05,8e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,68,Q,0.0055,0.008,2.3e-05,2e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,69,K,0.0035,0.005,1.9e-05,7e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,70,K,0.013,0.02,7.1e-05,3e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,74,E,0.0012,0.002,6.9e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,80,A,0.33,0.5,0.0016,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,90,N,0.0022,0.003,2.7e-05,2e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,118,A,0.00086,0.001,7.2e-06,2e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS; printed X118 (A/B variant site): canonical B residue given,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,156,L,0.0092,0.01,5.6e-05,1e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,2,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,3,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,4,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,6,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,8,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,9,G,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,14,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,15,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,17,G,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,18,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,25,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,26,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,27,S,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,28,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,29,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,30,S,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,33,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,34,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,35,Q,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,36,S,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,37,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,40,R,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,41,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,43,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,44,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,45,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,46,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,47,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,48,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,49,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,50,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,51,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,52,G,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,53,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,54,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,55,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,56,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,60,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,62,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,63,N,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,64,G,0.0,,,,,NH; printed X64 (A/B variant site): canonical B residue given,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,65,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,66,C,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,67,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,72,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,73,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,75,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,77,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,78,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,79,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,81,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,83,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,84,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,85,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,86,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,87,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,88,N,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,89,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,91,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,92,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,94,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,95,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,96,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,97,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,100,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,101,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,103,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,104,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,106,C,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,107,M,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,108,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,109,N,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,110,S,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,111,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,112,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,113,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,114,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,115,Q,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,116,S,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,117,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,119,C,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,120,Q,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,121,C,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,123,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,124,R,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,125,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,126,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,127,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,128,V,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,129,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,130,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,131,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,132,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,133,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,134,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,135,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,137,D,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,138,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,141,K,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,142,A,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,143,L,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,144,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,146,H,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,147,I,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,148,R,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,150,S,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,152,N,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,153,P,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,154,T,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,155,Q,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,157,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,158,E,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,159,Q,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,160,C,0.0,,,,,NH,supplementary Table B
+chymo-blg,Table B,beta-lactoglobulin,P02754,,161,H,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,6,L,1.2,2.0,600.0,900.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,28,K,1.6e-06,2e-06,0.001,0.0009,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,52,F,0.00026,0.0004,0.25,0.01,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,56,Q,4.6e-06,6e-06,0.0036,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,58,L,5.3e-06,7e-06,0.0042,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,68,N,2.2e-06,3e-06,0.0016,0.0009,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,70,L,6.4e-06,9e-06,0.0043,0.003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,72,Q,1.5e-06,2e-06,0.00096,0.0008,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,93,M,1.7e-05,2e-05,0.018,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,102,M,1.1e-06,2e-06,0.00075,0.0005,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,105,K,3.2e-06,4e-06,0.0019,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,125,L,0.00099,0.001,0.88,0.1,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,133,L,3.3e-06,5e-06,0.0026,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,139,L,5.3e-06,7e-06,0.005,0.0004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,143,W,20.0,30.0,17000.0,3000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,144,M,6e-07,8e-07,0.00032,0.0004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,163,L,12.0,20.0,7000.0,7000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,165,L,2.7e-05,4e-05,0.022,0.007,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,169,K,1.9e-06,3e-06,0.0011,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,175,Q,4.4e-05,6e-05,0.035,0.01,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,180,Y,3.1e-06,4e-06,0.0018,0.002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,190,F,7.5,10.0,5600.0,3000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,191,L,2.9,4.0,3400.0,700.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,192,L,4.7e-06,6e-06,0.0056,0.001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,193,Y,6.5e-06,9e-06,0.0086,0.003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,27,N,4.4e-07,6e-07,0.00025,0.0003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,60,Y,1.1e-06,2e-06,0.00054,0.0008,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,99,K,1e-06,1e-06,0.00064,0.0006,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,101,A,5.1e-07,7e-07,0.00029,0.0003,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,111,F,1.5e-06,2e-06,0.00087,0.0008,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,119,F,1.7e-06,2e-06,0.0011,0.0009,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,156,M,5.6e-07,8e-07,0.00029,0.0004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,168,S,6.1e-07,9e-07,0.00031,0.0004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,182,Q,1e-05,1e-05,0.0067,0.005,k*C0 as printed in Table B (unit not stated); se columns hold stdev,ISS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,42,E,4.1,6.0,3600.0,600.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,43,D,3.3,4.0,4200.0,1000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,82,V,1.4e-07,2e-07,7.3e-05,9e-05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,96,S,2.1e-08,3e-08,1.7e-05,5e-06,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,100,E,4.8e-07,7e-07,0.00031,0.0002,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,107,K,1.4e-07,2e-07,7.3e-05,0.0001,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,132,N,0.00013,0.0002,0.099,0.05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,138,P,0.00013,0.0002,0.097,0.05,k*C0 as printed in Table B (unit not stated); se columns hold stdev,LSS,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,1,R,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,2,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,3,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,4,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,5,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,7,N,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,8,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,9,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,10,G,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,11,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,12,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,13,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,14,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,15,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,16,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,17,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,18,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,19,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,20,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,21,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,22,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,23,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,24,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,25,R,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,26,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,29,K,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,30,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,31,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,32,K,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,33,F,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,34,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,35,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,36,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,37,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,38,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,39,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,40,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,41,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,44,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,45,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,46,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,47,D,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,48,K,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,49,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,50,H,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,51,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,53,A,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,54,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,55,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,57,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,59,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,61,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,62,F,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,63,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,64,G,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,65,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,66,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,67,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,69,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,71,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,73,N,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,74,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,75,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,76,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,77,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,78,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,79,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,80,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,81,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,83,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,84,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,85,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,86,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,87,F,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,88,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,89,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,90,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,91,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,92,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,94,G,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,95,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,97,K,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,98,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,103,A,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,104,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,106,H,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,108,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,109,M,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,110,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,112,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,113,K,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,114,Y,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,115,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,116,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,117,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,118,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,120,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,121,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,122,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,123,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,124,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,126,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,127,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,128,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,129,D,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,130,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,131,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,134,H,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,135,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,136,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,137,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,140,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,141,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,142,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,145,H,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,146,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,147,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,148,H,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,149,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,150,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,151,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,152,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,153,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,154,T,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,155,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,157,F,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,158,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,159,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,160,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,161,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,162,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,164,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,166,S,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,167,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,170,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,171,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,172,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,173,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,174,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,176,K,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,177,A,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,178,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,179,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,181,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,183,R,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,184,D,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,185,M,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,186,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,187,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,188,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,189,A,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,194,Q,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,195,E,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,196,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,197,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,198,L,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,199,G,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,200,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,201,V,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,202,R,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,203,G,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,204,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,205,F,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,206,P,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,207,I,0.0,,,,,NH,supplementary Table B
+chymo-bcas,Table B,beta-casein,P02666,,208,I,0.0,,,,,NH,supplementary Table B

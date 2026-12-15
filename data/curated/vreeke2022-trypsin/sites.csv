@@ -1,0 +1,4 @@
+# The article has no per-site rate constants; this table is empty.
+# Source CC BY-NC-ND 4.0: values read from the supplement by analysis/phase3/build_vreeke.py for analysis in this private repository, not for redistribution.
+# second reading: not yet
+series_id,table,protein,accession,variant,p1_position,p1_residue,selectivity_percent,selectivity_se,rate_constant,rate_constant_se,rate_unit,category,source
