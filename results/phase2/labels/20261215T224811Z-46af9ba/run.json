@@ -1,0 +1,67 @@
+{
+  "experiment": "phase2/labels",
+  "started_utc": "20261215T224811Z",
+  "git_sha": "46af9bae0c792b1b0eec2da18ee37eb5566733bd",
+  "git_dirty": false,
+  "config": {
+    "sources": {
+      "bps-dump": "B",
+      "xu-chung2019": "A",
+      "rohrl2026": "A",
+      "kuhfeld2023": "A"
+    },
+    "pooling_rule": "one row per peptide; one value per original reference (copies of a reference averaged), then the mean over independent references; a peptide with no attributed original measurement keeps the mean of what the compilations state",
+    "censoring_rule": "a non-bitter record is right-censored only where the source states a concentration tasted ('>x' or 'no or >x'); a plain number on a non-bitter row is that paper's threshold for another taste quality and is not used as a censoring concentration",
+    "likelihood_rule": "the regression likelihood takes the peptides with a numeric threshold plus the right-censored peptides that state a tested concentration; peptides not bitter with no concentration on record stay out of it as an unused class and remain available to the bitter / not-bitter classification task; no bound is imputed",
+    "gate2_rule": "out-of-fold predictions are pooled over all folds within a length stratum and the bootstrap resamples reference groups, so the minimum of 30 peptides applies to the pooled count per stratum, not to a single fold",
+    "primary_design": "leave_study_out",
+    "sensitivity_designs": [
+      "leave_laboratory_out",
+      "kmer",
+      "plant_holdout_strict"
+    ],
+    "laboratory_rule": "leave_laboratory_out sends a peptide to the laboratory behind its primary reference, which is the alphabetically first of its original references, so a peptide several laboratories measured sits in exactly one fold",
+    "plant_holdout_rule": "plant_holdout holds out every peptide a source attributes to a plant food; plant_holdout_strict drops those another food also claims and carries no stratum statement, only one pooled number",
+    "leakage_flag_rule": "leak_<design> marks a peptide that shares a 4-residue stretch, or its unordered composition below four residues, with a peptide in another fold of that design",
+    "free_amino_acids": "single residues are not peptides: they are written to free_amino_acids.csv for the objective's exopeptidase term and kept out of the peptide modelling table",
+    "noise_floor_log10": 0.39,
+    "noise_floor_ci95_log10": [
+      0.306,
+      0.539
+    ],
+    "noise_floor_limit": "no independent repeat exists above three residues",
+    "compilations_not_counted_as_measurements": [
+      "10.1051/lait:1992426",
+      "10.3390/molecules24152846",
+      "10.1080/10408398.2023.2220792",
+      "10.1021/jm00393a031"
+    ],
+    "designs": [
+      "leave_study_out",
+      "leave_laboratory_out",
+      "plant_holdout",
+      "plant_holdout_strict",
+      "kmer",
+      "identity_cluster"
+    ],
+    "kmer": 4,
+    "identity_threshold": 0.8,
+    "gate2_minimum_pooled_peptides": 30
+  },
+  "config_sha256": "a8414be8dec9be831b3933f6886c9ddd7bea5a0ce1bcb9a97c1ce4ae23c205d7",
+  "seed": 0,
+  "datasets": {
+    "bps-dump/BPS_20AUG_all.csv": "b02047ea5b045ae3c27c5ec108bb3e2f0a118df984a4769e2515bb909c85aa0f",
+    "xu-chung2019/thresholds.csv": "bcd5c8599ee6245b9675c96ff35b20ec51971d8d82970bcbd0f88b62409fd1f1",
+    "rohrl2026/thresholds.csv": "221c532c8cbec61a29c88aa57dea97e54e8b6b8350353f3f6d2e90db8bfa03bc",
+    "kuhfeld2023/thresholds.csv": "e9f0a68489e3a895b3b1f3ce7843965463e22fd409e96c30e4f77884b9187701"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}
