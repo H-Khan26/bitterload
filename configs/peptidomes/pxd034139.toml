@@ -84,75 +84,92 @@ basis = "range of identified peptides in PXD034139 after reverse and contaminant
 # ---- Samples -----------------------------------------------------------------------------------
 # sample is the suffix of the Intensity column in peptides.txt (Flavourzyme is spelled
 # "Flavorzyme" there). enzyme is the key in configs/enzymes.toml.
+# yield_percent is the mass of freeze-dried supernatant as a share of the substrate mass, from
+# Table 2 of the paper ("Yield (%)"), so every sample is the SOLUBLE FRACTION of its hydrolysate:
+# between 8.8% (Flavourzyme 0.1%) and 39.9% (Neutrase 3%) of the substrate mass. The protein that
+# stayed in the pellet, visible as intact bands on SDS-PAGE (Fig. 3B), is not represented, and
+# yield rises with DH, so a comparison across samples also compares different soluble shares.
 
 [[samples]]
 sample = "Alcalase_01"
 enzyme = "alcalase"
 dose_percent = 0.1
 dh_percent = 1.2
+yield_percent = 9.7
 
 [[samples]]
 sample = "Alcalase_1"
 enzyme = "alcalase"
 dose_percent = 1.0
 dh_percent = 5.1
+yield_percent = 13.9
 
 [[samples]]
 sample = "Alcalase_3"
 enzyme = "alcalase"
 dose_percent = 3.0
 dh_percent = 6.2
+yield_percent = 17.5
 
 [[samples]]
 sample = "Flavorzyme_01"
 enzyme = "flavourzyme"
 dose_percent = 0.1
 dh_percent = 1.3
+yield_percent = 8.8
 
 [[samples]]
 sample = "Flavorzyme_1"
 enzyme = "flavourzyme"
 dose_percent = 1.0
 dh_percent = 2.7
+yield_percent = 12.4
 
 [[samples]]
 sample = "Flavorzyme_3"
 enzyme = "flavourzyme"
 dose_percent = 3.0
 dh_percent = 2.9
+yield_percent = 14.4
 
 [[samples]]
 sample = "Neutrase_01"
 enzyme = "neutrase"
 dose_percent = 0.1
 dh_percent = 2.7
+yield_percent = 15.1
 
 [[samples]]
 sample = "Neutrase_1"
 enzyme = "neutrase"
 dose_percent = 1.0
 dh_percent = 5.4
+yield_percent = 26.1
 
 [[samples]]
 sample = "Neutrase_3"
 enzyme = "neutrase"
 dose_percent = 3.0
 dh_percent = 10.8
+yield_percent = 39.9
 
 [[samples]]
 sample = "Trypsin_01"
 enzyme = "trypsin"
 dose_percent = 0.1
 dh_percent = 1.4
+yield_percent = 9.1
 
 [[samples]]
 sample = "Trypsin_1"
 enzyme = "trypsin"
 dose_percent = 1.0
 dh_percent = 2.9
+yield_percent = 19.5
 
 [[samples]]
 sample = "Trypsin_3"
 enzyme = "trypsin"
 dose_percent = 3.0
 dh_percent = 5.4
+yield_percent = 29.2

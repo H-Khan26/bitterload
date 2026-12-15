@@ -30,6 +30,10 @@ def _datasets() -> list[str]:
         for data_file in dataset.files:
             if dataset.access == "open" and not data_file.url:
                 found.append(f"datasets.{dataset.name}/{data_file.name}: no url")
+            if dataset.access == "open" and not data_file.sha256 and not dataset.pinned_by:
+                found.append(
+                    f"datasets.{dataset.name}/{data_file.name}: no sha256 and no pinned_by"
+                )
             if dataset.access == "curated" and not dataset.path(data_file.name).exists():
                 found.append(f"datasets.{dataset.name}/{data_file.name}: curated file missing")
     return found
