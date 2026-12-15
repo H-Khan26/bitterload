@@ -10,12 +10,15 @@
 # 3.0% of intensity) has no CHAIN feature and is replaced by the two reviewed potato lipoxygenase
 # entries. Q3S485 (proteinase inhibitor II) has neither SIGNAL nor CHAIN and is replaced by
 # Q3S493. Non-storage proteins (starch phosphorylase, enolase, PR10, aldolase and the rest of the
-# "other" class, together about 9% of relative protein abundance) are not represented.
+# "other" class, 9% of relative molar abundance, plus 8% "uncharacterized") are not represented.
 #
 # mass_share is a mass fraction of substrate protein. Class shares come from the SDS-PAGE
 # apparent weight distribution of the same isolate (KMC-Food) in Garcia-Moreno et al. 2020,
 # Sci. Rep. 10:690, Table 3: patatin 35%, Kunitz-type inhibitors 42%, PIN-type 15%, MCPI 1.7%,
-# lipoxygenase 3.9% (sum 97.6%, renormalised to 1 here). The split inside a class is equal per
+# lipoxygenase 3.9% (sum 97.6%, renormalised to 1 here). That table notes the SDS-PAGE classes
+# are molecular-weight ranges that may hold other proteins; its LC-MS/MS column (riBAQ, molar)
+# for the same isolate reads patatin 29%, KTIs 51%, PINs 1.7%, MCPI 0%, lipoxygenase 1.4%, so
+# the PIN-type share in particular is uncertain. The split inside a class is equal per
 # accession and is ASSUMED: no source gives isoform-level mass shares. Cysteine (PCPI), aspartic
 # (API) and serine (PI-7/PI-6) protease inhibitors are counted in the Kunitz-type class, which is
 # how that paper groups them.
