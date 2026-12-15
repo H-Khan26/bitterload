@@ -9,7 +9,7 @@
 [datasets.bps-dump]
 title = "BPS-1000 curated table as deposited with the de novo design paper (1044 rows, 430 thresholds)"
 access = "open"
-licence = "MIT (repository). The BPS-1000 website asks for written permission before systematic reuse: confirm with Leibniz-LSB before redistributing anything derived from it."
+licence = "MIT (repository). The BPS-1000 website asks for written permission before systematic reuse; the project owner has confirmed that BPS-1000 may be used in full scope (recorded 2026-12-15)."
 source = "https://github.com/DiPizio-Lab/bitter-peptide-design (commit 2c48980); Steuer et al., npj Sci. Food 2026, doi 10.1038/s41538-026-00942-0"
 used_in = ["phase-2"]
 files = [
