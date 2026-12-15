@@ -188,7 +188,8 @@ def _terminal(peptides: Sequence[str]) -> np.ndarray:
         offset += 2 * len(TERMINAL_SCALES)
         values[row, offset] = float(c_terminal in scales.HYDROPHOBIC)
         values[row, offset + 1] = float(c_terminal in scales.AROMATIC)
-        # Penultimate residue at the C-terminus: P1' of the cut that released the peptide.
+        # Penultimate residue: P2 of the cut that released the C-terminus, the last residue
+        # being P1. For a dipeptide it is the N-terminal residue, so the column repeats nterm_kd.
         values[row, offset + 2] = scales.KYTE_DOOLITTLE[peptide[-2]]
     return values
 
