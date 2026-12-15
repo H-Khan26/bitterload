@@ -8,7 +8,7 @@ held-out studies. The caller owns the outer split; nothing here reads it.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -16,6 +16,10 @@ import numpy as np
 from sklearn.model_selection import GroupKFold, KFold, StratifiedKFold
 
 from bitterload import features, heads
+
+# A held-out score: (predicted mean, recorded value, censoring flags, fitted sigma) -> higher is
+# better. The evaluation can supply its own without touching the heads.
+Score = Callable[[np.ndarray, np.ndarray, np.ndarray, float], float]
 
 RIDGE_GRID: tuple[dict[str, float], ...] = tuple(
     {"alpha": alpha} for alpha in (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0)
@@ -83,8 +87,14 @@ def inner_select(
     splits: int = 5,
     seed: int = 0,
     groups: Sequence[str] | None = None,
+    score: Score = heads.mean_log_likelihood,
 ) -> Selection:
-    """Pick hyperparameters by held-out Tobit log-likelihood inside the training rows only.
+    """Pick hyperparameters by a held-out score inside the training rows only, higher being better.
+
+    The default score is the per-row Tobit log-likelihood, the only criterion here that uses the
+    censored rows at all. It rewards a well-calibrated noise scale as much as a good mean, so an
+    evaluation whose headline metric is something else should pass that metric as `score` rather
+    than inherit this one.
 
     Every candidate is scored on all held-out rows, censored ones included, so a head fitted
     without the censored rows is still judged on them and the comparison stays fair.
@@ -110,15 +120,15 @@ def inner_select(
             except (ValueError, np.linalg.LinAlgError):
                 scores.append(-np.inf)
                 continue
-            scores.append(heads.mean_log_likelihood(centre, value[test], flags[test], model.sigma))
+            scores.append(score(centre, value[test], flags[test], model.sigma))
         mean = float(np.mean(scores)) if np.all(np.isfinite(scores)) else -np.inf
-        table.append({"rung": rung.name, **parameters, "held_out_log_likelihood": mean})
-    best = max(table, key=lambda row: row["held_out_log_likelihood"])
+        table.append({"rung": rung.name, **parameters, "held_out_score": mean})
+    best = max(table, key=lambda row: row["held_out_score"])
     chosen = {key: float(best[key]) for key in rung.grid[0]}
     return Selection(
         rung=rung.name,
         parameters=chosen,
-        score=float(best["held_out_log_likelihood"]),
+        score=float(best["held_out_score"]),
         table=table,
     )
 
@@ -132,6 +142,7 @@ def fit_selected(
     splits: int = 5,
     seed: int = 0,
     groups: Sequence[str] | None = None,
+    score: Score = heads.mean_log_likelihood,
 ) -> tuple[Any, Selection]:
     """Run the inner loop, then refit the winner on every training row handed in."""
     selection = inner_select(
@@ -142,6 +153,7 @@ def fit_selected(
         splits=splits,
         seed=seed,
         groups=groups,
+        score=score,
     )
     model = rung.build(selection.parameters)
     model.fit(peptides, log10_threshold_m, censored)
