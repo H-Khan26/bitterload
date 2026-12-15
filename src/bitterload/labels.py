@@ -1083,6 +1083,8 @@ def run() -> Path:
     spread = noise(records)
     spread_with_identical_kept = noise(records, drop_identical=False)
     cross_source = cross_source_disagreement(pooled, records)
+    floor, floor_ci = spread["pooled_sd_log10"], spread["ci95_log10"]
+    assert isinstance(floor, float) and isinstance(floor_ci, list)
 
     config = {
         "sources": {name: LICENCE_TIER[name] for name in ("bps-dump", *CURATED_SOURCES)},
@@ -1129,8 +1131,9 @@ def run() -> Path:
             "single residues are not peptides: they are written to free_amino_acids.csv for the "
             "objective's exopeptidase term and kept out of the peptide modelling table"
         ),
-        "noise_floor_log10": 0.390,
-        "noise_floor_ci95_log10": [0.306, 0.539],
+        # The floor is the between-laboratory SD this run computes, so it follows the data.
+        "noise_floor_log10": round(floor, 3),
+        "noise_floor_ci95_log10": [round(float(end), 3) for end in floor_ci],
         "noise_floor_limit": "no independent repeat exists above three residues",
         "compilations_not_counted_as_measurements": list(COMPILATIONS),
         "designs": list(DESIGNS),
