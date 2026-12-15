@@ -1,7 +1,7 @@
 {
   "experiment": "phase2/labels",
-  "started_utc": "20261215T230854Z",
-  "git_sha": "31f91df4c9548515dea4e01854107c38890994c0",
+  "started_utc": "20261215T231055Z",
+  "git_sha": "11d219977230eb7ccdcd7e2e4eb406f74f7bc1fc",
   "git_dirty": true,
   "config": {
     "sources": {
@@ -12,7 +12,7 @@
     },
     "pooling_rule": "one row per peptide; one value per original reference (copies of a reference averaged), then the mean over independent references; a peptide with no attributed original measurement keeps the mean of what the compilations state",
     "censoring_rule": "a non-bitter record is right-censored only where the source states a concentration tasted ('>x' or 'no or >x'), read as the number after '>'; a plain number on a non-bitter row is that paper's threshold for another taste quality and is not used as a censoring concentration; a peptide any source reports bitter is never censored",
-    "range_rule": "the cheese table's ranges span sources and are not ordered low to high, so they are never averaged across papers: a range printing one number per cited paper gives each number to its paper as its own record, a range from one paper is summarised by the geometric mean of its ends, and any other range leaves the row without a numeric label",
+    "range_rule": "the cheese table's ranges span sources and are not ordered low to high, so they are never averaged across papers: in table 2.5, whose ranges are known to run in the order of their cited papers, a range printing one number per cited paper gives each number to its paper as its own record; a range from one paper is summarised by the geometric mean of its ends; any other range leaves the row without a numeric label, unless that laboratory's own value is known from its paper",
     "dropped_values": {
       "FY 102,000": "bad value: 102 mmol/L is 1000x WF's 0,102; Wieser 1976 via two compilations gives 0.74 mM",
       "GE 403,000": "bad value: 403 mmol/L is 1000x WL's 0,403; Ohyama 1988 Table I gives 1.5 mM",
@@ -37,10 +37,10 @@
     "plant_holdout_rule": "plant_holdout holds out every peptide a source attributes to a plant food; plant_holdout_strict drops those another food also claims and carries no stratum statement, only one pooled number",
     "leakage_flag_rule": "leak_<design> marks a peptide that shares a 4-residue stretch, or its unordered composition below four residues, with a peptide in another fold of that design",
     "free_amino_acids": "single residues are not peptides: they are written to free_amino_acids.csv for the objective's exopeptidase term and kept out of the peptide modelling table",
-    "noise_floor_log10": 0.316,
+    "noise_floor_log10": 0.323,
     "noise_floor_ci95_log10": [
-      0.241,
-      0.462
+      0.244,
+      0.477
     ],
     "noise_floor_limit": "no independent repeat exists above three residues",
     "compilations_not_counted_as_measurements": [
@@ -63,7 +63,7 @@
     "identity_threshold": 0.8,
     "gate2_minimum_pooled_peptides": 30
   },
-  "config_sha256": "4f5b4b988dfda63d79fd862e75cbed49ee3eac3d12339c127bf48776372215cb",
+  "config_sha256": "9e69da1dc73a67368c4307cd28151eab52b989fa13434f19d1997b467abf4a2a",
   "seed": 0,
   "datasets": {
     "bps-dump/BPS_20AUG_all.csv": "b02047ea5b045ae3c27c5ec108bb3e2f0a118df984a4769e2515bb909c85aa0f",

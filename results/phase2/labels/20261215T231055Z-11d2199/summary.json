@@ -1,10 +1,10 @@
 {
   "counts": {
-    "records": 1220,
+    "records": 1219,
     "peptides": 817,
     "records_by_source": {
       "bps-dump": 841,
-      "kuhfeld2023": 236,
+      "kuhfeld2023": 235,
       "rohrl2026": 22,
       "xu-chung2019": 121
     },
@@ -17,8 +17,8 @@
       "exact, from the reference column": 27,
       "intensity rating, not a threshold": 4,
       "non-bitter, no concentration stated": 8,
-      "one paper's value from a range across papers": 10,
-      "range across papers, unattributable": 5,
+      "one paper's value from a range across papers": 8,
+      "range across papers, unattributable": 6,
       "that laboratory's own value": 1
     },
     "peptides_by_status": {
@@ -69,8 +69,8 @@
     "not_bitter_records_with_a_tested_concentration": 21,
     "bitter_without_threshold": 147,
     "peptides_in_more_than_one_source": 263,
-    "original_references": 123,
-    "reference_groups": 112,
+    "original_references": 122,
+    "reference_groups": 111,
     "reference_groups_over_labelled_peptides": 54,
     "classification_conflicts": 5,
     "bps_peptides_with_threshold": 335,
@@ -88,6 +88,7 @@
     "ranges_left_without_a_numeric_label": [
       "FL 1500\u20131413",
       "FP 1500\u20131698",
+      "GPFPIIV 170\u2212340d",
       "GV 4500\u201318197",
       "LPQE 600\u22126000d",
       "PF 38000\u20137244"
@@ -116,20 +117,19 @@
   },
   "noise": {
     "between_laboratory": {
-      "pooled_sd_log10": 0.3162871405857704,
+      "pooled_sd_log10": 0.3225772257173914,
       "ci95_log10": [
-        0.2405333322655409,
-        0.46196002640882816
+        0.24374342691322204,
+        0.4770351161742559
       ],
-      "degrees_of_freedom": 19,
-      "peptides": 18,
-      "independent_pairs": 20,
-      "laboratories_behind_it": 9,
+      "degrees_of_freedom": 18,
+      "peptides": 17,
+      "independent_pairs": 19,
+      "laboratories_behind_it": 6,
       "peptides_with_identical_copies": 4,
       "strata": {
         "2": 13,
-        "3": 4,
-        "4-7": 1
+        "3": 4
       },
       "unverified_pairs": [
         "LW"
@@ -138,81 +138,80 @@
     "sensitivity_leaving_peptides_out": [
       {
         "left_out": "nothing",
-        "pooled_sd_log10": 0.3163,
+        "pooled_sd_log10": 0.3226,
         "ci95_log10": [
-          0.2405,
-          0.462
+          0.2437,
+          0.477
         ],
-        "peptides": 18,
-        "degrees_of_freedom": 19
+        "peptides": 17,
+        "degrees_of_freedom": 18
       },
       {
         "left_out": "GGL",
-        "pooled_sd_log10": 0.2925,
+        "pooled_sd_log10": 0.2982,
         "ci95_log10": [
-          0.221,
-          0.4325
+          0.2238,
+          0.4471
         ],
-        "peptides": 17,
-        "degrees_of_freedom": 18
+        "peptides": 16,
+        "degrees_of_freedom": 17
       },
       {
         "left_out": "LA",
-        "pooled_sd_log10": 0.2965,
+        "pooled_sd_log10": 0.3025,
         "ci95_log10": [
-          0.2241,
-          0.4385
+          0.227,
+          0.4534
         ],
-        "peptides": 17,
-        "degrees_of_freedom": 18
+        "peptides": 16,
+        "degrees_of_freedom": 17
       },
       {
         "left_out": "IG",
-        "pooled_sd_log10": 0.3065,
+        "pooled_sd_log10": 0.3128,
         "ci95_log10": [
-          0.2316,
-          0.4532
+          0.2347,
+          0.4689
         ],
-        "peptides": 17,
-        "degrees_of_freedom": 18
+        "peptides": 16,
+        "degrees_of_freedom": 17
       },
       {
         "left_out": "GGL LA IG",
-        "pooled_sd_log10": 0.2515,
+        "pooled_sd_log10": 0.2562,
         "ci95_log10": [
-          0.1873,
-          0.3828
+          0.1892,
+          0.3965
         ],
-        "peptides": 15,
-        "degrees_of_freedom": 16
+        "peptides": 14,
+        "degrees_of_freedom": 15
       },
       {
         "left_out": "unverified: LW",
-        "pooled_sd_log10": 0.3243,
+        "pooled_sd_log10": 0.3313,
         "ci95_log10": [
-          0.2451,
-          0.4796
+          0.2486,
+          0.4966
         ],
-        "peptides": 17,
-        "degrees_of_freedom": 18
+        "peptides": 16,
+        "degrees_of_freedom": 17
       }
     ],
-    "every_repeat_is_a_di_or_tripeptide": false,
+    "every_repeat_is_a_di_or_tripeptide": true,
     "sensitivity_identical_values_kept": {
-      "pooled_sd_log10": 0.28747125003309193,
+      "pooled_sd_log10": 0.2917820791686463,
       "ci95_log10": [
-        0.22342656167687783,
-        0.4032533465852535
+        0.22566275636037753,
+        0.41297417434628525
       ],
-      "degrees_of_freedom": 23,
-      "peptides": 22,
-      "independent_pairs": 24,
-      "laboratories_behind_it": 10,
+      "degrees_of_freedom": 22,
+      "peptides": 21,
+      "independent_pairs": 23,
+      "laboratories_behind_it": 7,
       "peptides_with_identical_copies": 0,
       "strata": {
         "2": 13,
         "3": 4,
-        "4-7": 1,
         "8+": 4
       },
       "unverified_pairs": [
@@ -221,14 +220,14 @@
     }
   },
   "measurements": {
-    "peptide_reference_pairs": 595,
-    "independent_pairs": 419,
-    "pairs_copied_by_more_than_one_source": 69,
+    "peptide_reference_pairs": 594,
+    "independent_pairs": 418,
+    "pairs_copied_by_more_than_one_source": 68,
     "pairs_whose_copies_disagree_and_were_resolved_to_tier_a": 1,
-    "laboratories": 19
+    "laboratories": 18
   },
   "cross_source_disagreement": {
-    "peptides_with_a_number_from_more_than_one_source": 205,
+    "peptides_with_a_number_from_more_than_one_source": 204,
     "over_half_a_log": 8,
     "over_one_log": 2
   },
@@ -573,9 +572,9 @@
     "bitter_without_a_number": 147
   },
   "tables": {
-    "data/processed/labels/records.csv": "f97714cab02b01dbda131868a8ea16bfc53ae171380e184772a7e11256b12752",
-    "data/processed/labels/pooled.csv": "bc9939bbe10036a4dafa601685d13873df0269421a2048b0dcd2b77454028ed8",
-    "data/processed/labels/folds.csv": "2471b6f83721103fa19e3d00b9b8479348a0970f2d9cb3f754860f9df94286f1",
+    "data/processed/labels/records.csv": "2daa157430571b84f99ed54af06bd0cf7d3be7353cca79710742584bf434e084",
+    "data/processed/labels/pooled.csv": "4c853dd65f0e3c108688b3d4ca4ae2adaf465ad8c2a68000d20fa959bc4ef25e",
+    "data/processed/labels/folds.csv": "d92cb3876409032bc8f6a9b452e817bf23a7c8fbbbf8cfde348bf809b971ca44",
     "data/processed/labels/free_amino_acids.csv": "f55eef5eea9579f343b8c6b8c3a32980e516473043289c2b5f515055281ab5e8"
   }
 }

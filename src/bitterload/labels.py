@@ -62,6 +62,11 @@ UNKNOWN_SOURCE = "unknown: credited to Ney 1971, a prediction paper"
 # laboratory is known from that laboratory's own paper: DIKQM's 60 umol/L is Sebald 2020's
 # supplement Table S1.
 KNOWN_RANGE_ENDS = {"DIKQM": (60.0, "Sebald et al. 2020")}
+
+# Only table 2.5's ranges are known to run in the order of their cited papers (second reading,
+# 2026-12-15: PF's 38000 is Shinoda 1986a's 38.0 mM). Group III's ranges carry no such evidence,
+# so they are not split between papers.
+ORDERED_RANGE_TABLES = ("2.5",)
 MAX_TASTED_MMOL = 100.0  # above this a "tasted up to" figure is not a concentration in mmol/L
 
 # BPS names a food in three free-text columns; this maps the finest one to the schema vocabulary.
@@ -710,7 +715,7 @@ def kuhfeld_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
         attributed: list[tuple[float | None, str, str]]
         if len(numbers) <= 1:
             attributed = [(numbers[0] if numbers else None, papers[0] if papers else "", kind)]
-        elif len(papers) == len(numbers):
+        elif len(papers) == len(numbers) and str(row["table"]) in ORDERED_RANGE_TABLES:
             attributed = [
                 (value, paper, "one paper's value from a range across papers")
                 for value, paper in zip(numbers, papers, strict=True)
@@ -1288,10 +1293,11 @@ def run() -> Path:
         ),
         "range_rule": (
             "the cheese table's ranges span sources and are not ordered low to high, so they are "
-            "never averaged across papers: a range printing one number per cited paper gives "
-            "each number to its paper as its own record, a range from one paper is summarised by "
-            "the geometric mean of its ends, and any other range leaves the row without a "
-            "numeric label"
+            "never averaged across papers: in table 2.5, whose ranges are known to run in the "
+            "order of their cited papers, a range printing one number per cited paper gives each "
+            "number to its paper as its own record; a range from one paper is summarised by the "
+            "geometric mean of its ends; any other range leaves the row without a numeric label, "
+            "unless that laboratory's own value is known from its paper"
         ),
         "dropped_values": {f"{p} {v}": reason for (p, v), reason in BAD_VALUES.items()},
         "wrong_entries": {f"{s}:{p}": reason for (s, p), reason in WRONG_ENTRIES.items()},

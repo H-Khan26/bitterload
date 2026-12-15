@@ -40,7 +40,8 @@ def raw_bps() -> pd.DataFrame:
 def bps_by_hand() -> dict[str, int]:
     """Counts straight off the deposited file, without going through labels.py."""
     rows = raw_bps()
-    sequences = rows["amino acid sequence"].str.strip()
+    # BPS's own alpha-linkage prefix and hydrochloride suffix are stripped, as the reader does.
+    sequences = rows["amino acid sequence"].str.strip().map(labels.canonical_form)
     canonical = sequences.map(lambda s: chem.is_canonical(s) and len(s) >= 2)
     bitter = rows["taste quality (1)"].str.strip() == "bitter"
     not_bitter = rows["taste quality (1)"].str.strip() == "not bitter"
@@ -59,8 +60,12 @@ def bps_by_hand() -> dict[str, int]:
             (canonical & not_bitter & ~censoring & (tasted != "")).sum()
         ),
         "excluded entries that carry a threshold": len(excluded_with_threshold),
-        "excluded alpha-glutamyl entries with a threshold": int(
-            excluded_with_threshold.str.contains("Î±-").sum()
+        "alpha-glutamyl rows kept, with a threshold": int(
+            (rows["amino acid sequence"].str.contains("Î±-") & canonical & threshold).sum()
+        ),
+        "rows whose own figure is dropped as a bad value": sum(
+            (sequence, printed) in labels.BAD_VALUES
+            for sequence, printed in zip(sequences, rows["BTT [mmol/L]"].str.strip(), strict=True)
         ),
         "single amino acids with a threshold": int(
             (sequences.str.len() == 1).mul(threshold).sum()  # type: ignore[arg-type]
