@@ -117,18 +117,35 @@ def inner_select(
     table: list[dict[str, Any]] = []
     for parameters in rung.grid:
         scores = []
+        failures: list[str] = []
         for train, test in parts:
             model = rung.build(parameters)
             try:
                 model.fit([sequences[i] for i in train], value[train], flags[train])
                 centre = model.location([sequences[i] for i in test])
-            except (ValueError, np.linalg.LinAlgError):
+            except (ValueError, np.linalg.LinAlgError) as error:
                 scores.append(-np.inf)
+                failures.append(f"{type(error).__name__}: {error}")
                 continue
             scores.append(score(centre, value[test], flags[test], model.sigma))
         mean = float(np.mean(scores)) if np.all(np.isfinite(scores)) else -np.inf
-        table.append({"rung": rung.name, **parameters, "held_out_score": mean})
+        # A fold that could not be fitted sinks its candidate, so the count has to be visible:
+        # a rung that lost every fold to the same error otherwise looks merely unpromising.
+        table.append(
+            {
+                "rung": rung.name,
+                **parameters,
+                "held_out_score": mean,
+                "failed_folds": len(failures),
+                "first_failure": failures[0] if failures else "",
+            }
+        )
     best = max(table, key=lambda row: row["held_out_score"])
+    if not np.isfinite(best["held_out_score"]):
+        raise ValueError(
+            f"{rung.name}: no candidate could be fitted on any inner fold; "
+            f"first failure: {table[0]['first_failure'] or 'none recorded'}"
+        )
     chosen = {key: float(best[key]) for key in rung.grid[0]}
     return Selection(
         rung=rung.name,
