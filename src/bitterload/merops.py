@@ -62,9 +62,11 @@ COLUMNS = {
     1: "merops_id",
     2: "substrate_name",
     **{4 + i: name for i, name in enumerate(POSITIONS)},
+    12: "reference",
     13: "uniprot",
     14: "residue",
     16: "protease",
+    20: "evidence",  # MS: mass-spectrometric identification; NT: N-terminal sequencing
     22: "cleavage_type",
 }
 
@@ -104,8 +106,9 @@ def read(path: Path | None = None) -> pd.DataFrame:
     ).rename(columns=COLUMNS)
     for position in POSITIONS:
         raw[position] = raw[position].map(THREE_LETTER).fillna("")
-    for column in ("uniprot", "residue"):
+    for column in ("uniprot", "residue", "evidence"):
         raw[column] = raw[column].replace("NULL", "")
+    raw["reference"] = raw["reference"].str.extract(r"<%(.*?)\[", expand=False).fillna("")
     return raw
 
 

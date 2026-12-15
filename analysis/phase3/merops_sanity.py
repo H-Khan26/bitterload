@@ -15,6 +15,8 @@ of the weight, to show how much one substrate would otherwise steer a matrix.
 
 import tomllib
 
+import numpy as np
+
 from bitterload import merops, parameters, registry
 
 cleavages = merops.read()
@@ -65,6 +67,31 @@ for merops_id, description in merops.TARGETS.items():
         f"substrates {m.substrates}, effective {m.substrates_effective:.1f}; largest substrate "
         f"{m.top_substrate_share_raw:.1%} of cleavages, {m.top_substrate_share:.1%} of weight"
     )
+    rows = cleavages[
+        (cleavages["merops_id"] == merops_id)
+        & ~cleavages["cleavage_type"].isin(merops.EXCLUDED_TYPES)
+    ]
+    top_refs = rows["reference"].replace("", "no reference").value_counts(normalize=True)
+    print(
+        f"  {rows['reference'].nunique()} references; mass-spectrometric identifications "
+        f"{(rows['evidence'] == 'MS').mean():.1%}; largest: "
+        + "; ".join(f"{ref} {share:.1%}" for ref, share in top_refs.head(2).items())
+    )
+    # Proteomics artefact: K and R depleted and D, E, P enriched away from the scissile bond.
+    for subset, frame in (
+        ("MS", cleavages[cleavages["evidence"] == "MS"]),
+        ("non-MS", cleavages[cleavages["evidence"] != "MS"]),
+    ):
+        try:
+            part = merops.matrix(frame, merops_id)
+        except ValueError:
+            continue
+        cells = "  ".join(
+            f"{pos} K {part.factors[pos]['K']:.2f} R {part.factors[pos]['R']:.2f} "
+            f"DEP {np.mean([part.factors[pos][r] for r in 'DEP']):.2f}"
+            for pos in ("P3", "P2", "P2'", "P3'", "P4'")
+        )
+        print(f"  {subset:6s} ({part.cleavages:5d}) {cells}")
     for position in ("P2", "P1", "P1'", "P2'"):
         top = ", ".join(f"{r} {v:.2f}" for r, v in ranked(m, position))
         top_raw = ", ".join(f"{r} {v:.2f}" for r, v in ranked(uncapped, position, 4))

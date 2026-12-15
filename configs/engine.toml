@@ -5,6 +5,15 @@
 #   assumed  a starting value with no source, to be replaced by a fit
 #   fitted   estimated on measured peptidomes (none yet)
 # Matrices named by a model live in configs/merops_matrices.toml (status derived).
+#
+# Modelling assumptions the parameters below control (engine.py, ladder.py, nulls.py):
+#   intact_fraction (phi)  applied independently in each endo stage to whole original
+#                          molecules: a molecule cut in one stage can still escape the next
+#   exo stages             trim every molecule after the endo stages, including those that
+#                          escaped every endo stage intact
+#   shares                 activity share of a component = its share of the initial cutting
+#                          rate on the whole mixture, not on any one chain (see the plans)
+#   complete null          (nulls.complete, Engine(complete=True)) drops exo stages and phi
 
 # Phase 1 engine exactly: 0/1 rule weights, union of a preparation's endo sites, each chain
 # reaching the DH alone, phi = 0, exopeptidases left out.
@@ -16,26 +25,40 @@ min_copies = 0.0
 # Starting point for the Phase 3 fit.
 [presets.phase3]
 allocation = "shared"  # assumed: one exposure for the mixture
-intact_fraction = 0.0  # assumed: one-by-one until phi is fitted
+intact_fraction = 0.0  # assumed: one-by-one until phi is fitted; see phi above when > 0
 min_copies = 0.0
 
 # Class a: MEROPS matrix as weights within the rule.
+#
+# Trypsin: matrix at P1 and P1' only. 95.5% of the S01.151 cleavages are mass-spectrometric
+# identifications (Schilling & Overall 2008: 54%, Vidmar et al. 2017: 35%), and at every
+# flanking position they show K and R depleted (K 0.57-0.92, R 0.43-0.66). In the 1021
+# cleavages from other methods K is not depleted (0.76-1.74); R stays low there too, plausibly
+# the same peptide-mapping bias. A K/R deficit around a trypsin site is an identification
+# artefact, not kinetics. P2 and P2' come from Deng et al. (context below).
 [presets.phase3.models."trypsin/trypsin"]
 mode = "mask"
 matrix = "S01.151"
-# P2 and P2' come from Deng et al. below, not from the matrix, so they are not counted twice.
-matrix_positions = ["P4", "P3", "P1", "P1'", "P3'", "P4'"]
+matrix_positions = ["P1", "P1'"]
 status = "derived"
-source = "MEROPS S01.151 matrix"
+source = "MEROPS S01.151 matrix, P1 and P1' only (flanking positions carry an MS identification artefact)"
 
+# absent = 0.03 is assumed in value: Deng (thesis p. 57, Table 3.5 and the text above it) puts a
+# site whose P2 or P2' is missing (chain terminus) in the low/zero selectivity class and says
+# trypsin "cannot hydrolyse" such sites (K122-123 of alpha-lactalbumin, R1-2 of beta-casein);
+# 0.03 is the mean rate of that whole class (p. 60), which also holds the both-charged sites.
+# The thesis gives no rate for chain ends alone.
 [[presets.phase3.models."trypsin/trypsin".context]]
 positions = ["P2", "P2'"]
 residues = "KRDE"
 factors = [1.0, 0.24, 0.03]
 absent = 0.03
 status = "cited"
-source = "Deng et al. 2018 Process Biochem. 65:81, as Deng 2018 PhD thesis (WUR, edepot.wur.nl/429305) ch. 3: charged = K R D E at pH 8 (His neutral); mean k of sites with one charged residue at P2 or P2' is ~24% and with both ~3% of sites with neither (p. 59, eq. 16; conclusion p. 60); a missing P2 or P2' (chain terminus) is in the low/zero class (Table 3.5). Bovine trypsin; porcine trypsin is hindered mainly by D/E at P2 (ch. 4)."
+source = "Deng et al. 2018 Process Biochem. 65:81, as Deng 2018 PhD thesis (WUR, edepot.wur.nl/429305) ch. 3: charged = K R D E at pH 8, His neutral (p. 47); mean k of sites with one charged residue at P2 or P2' ~24% and with both ~3% of sites with neither (p. 60, eq. 16 and conclusion). absent (chain end) = 0.03 assumed in value: class membership from Table 3.5 (p. 57), value of the low/zero class mean. Bovine trypsin; porcine trypsin is hindered mainly by D/E at P2 (ch. 4)."
 
+# Chymotrypsin and pepsin: whole matrix. Their MS shares are 30% (Schilling & Overall 2008) and
+# 27% (6 substrates); K is enriched at several flanking positions of S01.001 in the MS and the
+# non-MS cleavages alike, so no identification artefact is evident.
 [presets.phase3.models."chymotrypsin/chymotrypsin"]
 mode = "mask"
 matrix = "S01.001"
@@ -46,20 +69,28 @@ source = "MEROPS S01.001 matrix"
 mode = "mask"
 matrix = "A01.001"
 status = "derived"
-source = "MEROPS A01.001 matrix"
+source = "MEROPS A01.001 matrix (31 substrates, 18 effective)"
 
-# Bacillolysin-type neutral proteases: thermolysin (M04.001) as the stated proxy.
+# Bacillolysin-type neutral proteases: thermolysin (M04.001) as the stated proxy, P1 and P1'
+# only. 93.6% of its cleavages are one MS study (Vidmar et al. 2017, the second-largest trypsin
+# source), and those show D, E and P enriched 2.0x at P3' and 2.6x at P4', which the 253 non-MS
+# cleavages do not (0.9 and 1.3), so the excess comes with the MS method. K and R at P4' are
+# low in both subsets (0.6-0.7), so that part is not MS-specific. P1'
+# is led by I, L, V, F in the MS and by F, L, V in the non-MS data. The rule still vetoes P at
+# P2'.
 [presets.phase3.models."M04.014"]
 mode = "mask"
 matrix = "M04.001"
+matrix_positions = ["P1", "P1'"]
 status = "derived"
-source = "MEROPS M04.001 (thermolysin) matrix as proxy"
+source = "MEROPS M04.001 (thermolysin) matrix as proxy, P1 and P1' only (flanking positions carry an MS identification artefact)"
 
 [presets.phase3.models."M04.018"]
 mode = "mask"
 matrix = "M04.001"
+matrix_positions = ["P1", "P1'"]
 status = "derived"
-source = "MEROPS M04.001 (thermolysin) matrix as proxy"
+source = "MEROPS M04.001 (thermolysin) matrix as proxy, P1 and P1' only (flanking positions carry an MS identification artefact)"
 
 # Flavourzyme exopeptidases.
 [presets.phase3.models."flavourzyme/leucine aminopeptidase"]
@@ -75,7 +106,14 @@ blocked_p1_prime = "P"
 status = "assumed"
 source = "releases Xaa-Pro (rule p1 = P in enzymes.toml) but not before a Pro at P1'; rate relative to the aminopeptidase assumed"
 
-# Component activity shares of the multi-endopeptidase preparations.
+# Component activity shares of the multi-endopeptidase preparations. A share scales the
+# component's bond weights divided by their mean over every bond of the mixture's digested
+# chains, weighted by chain abundance (umol/g): it is the component's share of the initial
+# cutting rate on the whole mixture. On a single chain the rate split differs (a chain poor in
+# one component's sites is cut mostly by the other), so under per-chain allocation a share is
+# not the rate share on any chain, and the same value means different things on different
+# substrates. A component with no site anywhere on the substrate is dropped and the others
+# share its part; the stage diagnostics name it in dropped_components.
 [[presets.phase3.plans.alcalase]]
 kind = "endo"
 dh_share = 1.0
@@ -90,7 +128,8 @@ shares = { "Bacillus licheniformis subtilisin" = 0.5, "Bacillus amyloliquefacien
 status = "assumed"
 source = "composition proprietary (enzymes.toml note); equal shares until fitted"
 
-# Flavourzyme: endo pass, then concurrent aminopeptidase and dipeptidyl peptidase on its products.
+# Flavourzyme: endo pass, then concurrent aminopeptidase and dipeptidyl peptidase on its products,
+# intact chains included.
 [[presets.phase3.plans.flavourzyme]]
 kind = "endo"
 dh_share = 0.6
@@ -102,4 +141,4 @@ kind = "exo"
 dh_share = 0.4
 split_dipeptides = false
 status = "assumed"
-source = "share of the DH from exo cuts; fit parameter. Dipeptides are left whole (no dipeptidase in the listed components)."
+source = "share of the DH from exo cuts; fit parameter. Dipeptides are left whole (no dipeptidase in the listed components). Also trims chains that escaped the endo stage."
