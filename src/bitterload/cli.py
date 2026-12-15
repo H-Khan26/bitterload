@@ -94,8 +94,9 @@ def _peptidome_summary(args: argparse.Namespace) -> int:
         frame = peptidome.read(name)
         tables = peptidome.summarise(name, frame)
         run = runs.start_run("phase3/peptidomes", {"peptidome": name, "config": config}, seed=0)
-        run.use(config["raw_dataset"], config["peptides_file"])
-        run.use(config["raw_dataset"], config["sdrf_file"])
+        for file_key in ("peptides_file", "sdrf_file", "parameters_file"):
+            if config.get(file_key):
+                run.use(config["raw_dataset"], config[file_key])
         run.use_frame(f"peptidome/{name}", frame)
         if config.get("substrate"):
             for path in substrate.source_files(config["substrate"]):
@@ -104,11 +105,14 @@ def _peptidome_summary(args: argparse.Namespace) -> int:
             table.to_csv(run.directory / f"{table_name}.csv", index=False)
         run.write_record()
         samples = tables["samples"]
+        headline = samples[samples["rows"] == "all rows"]
+        matched = 1.0 - samples.loc[samples["rows"] == "MS/MS rows", "peptides"].sum() / len(frame)
         print(
-            f"{name}: {len(samples)} samples, "
-            f"{int(samples['peptides'].min())}-{int(samples['peptides'].max())} peptides each, "
-            f"top-100 intensity share {samples['top100_intensity_share'].min():.2f}-"
-            f"{samples['top100_intensity_share'].max():.2f}"
+            f"{name}: {len(headline)} samples, "
+            f"{int(headline['peptides'].min())}-{int(headline['peptides'].max())} peptides each, "
+            f"{matched:.1%} of rows quantified by matching, "
+            f"top-100 intensity share {headline['top100_intensity_share'].min():.2f}-"
+            f"{headline['top100_intensity_share'].max():.2f}"
         )
         print(f"-> {run.directory}")
     return 0

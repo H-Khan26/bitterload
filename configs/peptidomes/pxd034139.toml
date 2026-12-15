@@ -22,6 +22,7 @@ substrate = "potato"
 raw_dataset = "pxd034139"
 peptides_file = "peptides.txt"
 sdrf_file = "sdrf.tsv"
+parameters_file = "parameters.txt"
 
 # ---- Degree of hydrolysis --------------------------------------------------------------------
 # DH per sample is Table 2 of the paper, read against enzyme and E/S ratio. The sample names in
