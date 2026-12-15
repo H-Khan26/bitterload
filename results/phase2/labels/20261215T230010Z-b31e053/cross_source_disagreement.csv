@@ -1,0 +1,210 @@
+peptide,n_sources,spread_log10,values
+GE,2,2.4353368721442172,bps-dump=-0.39; kuhfeld2023=-2.83
+FY,3,2.1387819637825896,bps-dump=-0.99; kuhfeld2023=-3.13; xu-chung2019=-3.13
+GF,3,1.319234475991129,bps-dump=-1.04; kuhfeld2023=-2.36; xu-chung2019=-1.80
+PA,3,1.2486362358410126,bps-dump=-2.57; kuhfeld2023=-1.32; xu-chung2019=-1.32
+PF,3,1.234909103989664,bps-dump=-1.57; kuhfeld2023=-1.78; xu-chung2019=-2.80
+DIKQM,2,0.9999999999999996,bps-dump=-4.22; kuhfeld2023=-3.22
+FGGF,2,0.9199999999999999,bps-dump=-3.00; xu-chung2019=-3.92
+GV,3,0.913393845571385,bps-dump=-1.74; kuhfeld2023=-2.04; xu-chung2019=-1.13
+LLL,4,0.7778856230437992,bps-dump=-2.92; kuhfeld2023=-2.92; rohrl2026=-3.70; xu-chung2019=-2.92
+RP,2,0.6442475419231792,bps-dump=-2.46; kuhfeld2023=-3.10
+FGFG,2,0.52,bps-dump=-3.00; xu-chung2019=-3.52
+LPQE,2,0.5000000000000004,bps-dump=-2.22; kuhfeld2023=-2.72
+GI,3,0.46998906406388197,bps-dump=-1.74; kuhfeld2023=-2.17; xu-chung2019=-1.70
+GP,3,0.44000270391763086,bps-dump=-1.79; kuhfeld2023=-1.79; xu-chung2019=-1.35
+GGL,2,0.4247425010840047,bps-dump=-1.58; xu-chung2019=-2.00
+LA,3,0.38995515623174337,bps-dump=-2.11; kuhfeld2023=-1.72; xu-chung2019=-1.72
+GY,3,0.3800280876711497,bps-dump=-2.15; kuhfeld2023=-2.15; xu-chung2019=-1.77
+IG,3,0.34287874528033746,bps-dump=-2.02; kuhfeld2023=-2.01; xu-chung2019=-1.68
+LGG,3,0.30102999566398125,bps-dump=-1.30; kuhfeld2023=-1.00; xu-chung2019=-1.00
+II,3,0.2826740567922439,bps-dump=-2.54; kuhfeld2023=-2.54; xu-chung2019=-2.26
+IL,3,0.2826740567922439,bps-dump=-2.54; kuhfeld2023=-2.54; xu-chung2019=-2.26
+AL,3,0.2543885613233081,bps-dump=-1.95; kuhfeld2023=-1.70; xu-chung2019=-1.70
+FG,3,0.22999999999999998,bps-dump=-2.00; kuhfeld2023=-2.00; xu-chung2019=-1.77
+AF,3,0.18308998699194357,bps-dump=-1.90; kuhfeld2023=-1.81; xu-chung2019=-1.72
+VL,3,0.1593793813122062,bps-dump=-2.16; kuhfeld2023=-2.11; xu-chung2019=-2.00
+KP,2,0.157787648223231,bps-dump=-2.68; kuhfeld2023=-2.52
+LF,3,0.15343770082276897,bps-dump=-2.90; kuhfeld2023=-2.80; xu-chung2019=-2.75
+LL,3,0.12577249674798585,bps-dump=-2.48; kuhfeld2023=-2.47; xu-chung2019=-2.35
+FP,3,0.12390874094431847,bps-dump=-2.82; kuhfeld2023=-2.80; xu-chung2019=-2.70
+LW,3,0.12287874528033749,bps-dump=-3.52; kuhfeld2023=-3.40; xu-chung2019=-3.40
+IP,3,0.12287874528033749,bps-dump=-2.52; kuhfeld2023=-2.40; xu-chung2019=-2.40
+YPF,3,0.12205999132796252,bps-dump=-3.46; kuhfeld2023=-3.40; xu-chung2019=-3.52
+LV,2,0.10796962650680308,bps-dump=-2.12; kuhfeld2023=-2.23
+FF,3,0.10115351070316914,bps-dump=-3.00; kuhfeld2023=-3.01; xu-chung2019=-3.10
+WW,2,0.09897000433601866,bps-dump=-3.70; xu-chung2019=-3.60
+VV,3,0.08869253225987239,bps-dump=-1.74; kuhfeld2023=-1.66; xu-chung2019=-1.71
+GL,3,0.08125253127626952,bps-dump=-1.72; kuhfeld2023=-1.64; xu-chung2019=-1.68
+PL,3,0.08105912300131957,bps-dump=-2.30; kuhfeld2023=-2.22; xu-chung2019=-2.22
+PP,2,0.08022762467252065,bps-dump=-2.42; kuhfeld2023=-2.34
+WE,3,0.0782721639824071,bps-dump=-1.64; kuhfeld2023=-1.56; xu-chung2019=-1.56
+IV,3,0.07498320568716865,bps-dump=-1.98; kuhfeld2023=-1.98; xu-chung2019=-2.05
+LY,3,0.06287874528033743,bps-dump=-2.52; kuhfeld2023=-2.46; xu-chung2019=-2.46
+AV,3,0.061848749616356447,bps-dump=-1.22; kuhfeld2023=-1.16; xu-chung2019=-1.16
+GGV,3,0.05978506749796275,bps-dump=-1.42; kuhfeld2023=-1.48; xu-chung2019=-1.48
+YL,3,0.05593195564972442,bps-dump=-2.46; kuhfeld2023=-2.40; xu-chung2019=-2.40
+LE,2,0.051340694741516035,bps-dump=-2.57; kuhfeld2023=-2.52
+RR,2,0.05043315773639945,bps-dump=-2.06; kuhfeld2023=-2.11
+IK,3,0.048970004336018835,bps-dump=-1.70; kuhfeld2023=-1.65; xu-chung2019=-1.65
+IW,3,0.04691001300805642,bps-dump=-3.10; kuhfeld2023=-3.05; xu-chung2019=-3.05
+FL,3,0.046091259055681455,bps-dump=-2.82; kuhfeld2023=-2.84; xu-chung2019=-2.87
+RF,2,0.03829179904756552,bps-dump=-2.64; kuhfeld2023=-2.60
+LG,3,0.034717560951013304,bps-dump=-1.74; kuhfeld2023=-1.71; xu-chung2019=-1.72
+IN,3,0.03287874528033763,bps-dump=-1.52; kuhfeld2023=-1.49; xu-chung2019=-1.49
+IQ,3,0.03287874528033763,bps-dump=-1.52; kuhfeld2023=-1.49; xu-chung2019=-1.49
+SL,3,0.03287874528033763,bps-dump=-1.52; kuhfeld2023=-1.49; xu-chung2019=-1.49
+IT,3,0.03287874528033763,bps-dump=-1.52; kuhfeld2023=-1.49; xu-chung2019=-1.49
+IS,3,0.03287874528033763,bps-dump=-1.52; kuhfeld2023=-1.49; xu-chung2019=-1.49
+VG,3,0.03184874961635642,bps-dump=-1.22; kuhfeld2023=-1.19; xu-chung2019=-1.19
+GW,3,0.03081875395237521,bps-dump=-1.92; kuhfeld2023=-1.89; xu-chung2019=-1.89
+IE,3,0.027940498572949224,bps-dump=-1.40; kuhfeld2023=-1.37; xu-chung2019=-1.37
+ID,3,0.027940498572949224,bps-dump=-1.40; kuhfeld2023=-1.37; xu-chung2019=-1.37
+VA,3,0.02708664335714439,bps-dump=-1.19; kuhfeld2023=-1.16; xu-chung2019=-1.16
+YYG,3,0.021878108860490908,bps-dump=-3.22; kuhfeld2023=-3.20; xu-chung2019=-3.20
+GYG,3,0.021254601600984246,bps-dump=-1.72; kuhfeld2023=-1.70; xu-chung2019=-1.70
+GLGG,2,0.021246399047171183,bps-dump=-1.72; xu-chung2019=-1.70
+GPFPIIV,2,0.01923608319267167,bps-dump=-3.64; kuhfeld2023=-3.62
+IA,3,0.018970808600746736,bps-dump=-1.70; kuhfeld2023=-1.68; xu-chung2019=-1.68
+PGP,3,0.017728766960431575,bps-dump=-2.02; kuhfeld2023=-2.04; xu-chung2019=-2.04
+PPG,3,0.017728766960431575,bps-dump=-2.02; kuhfeld2023=-2.04; xu-chung2019=-2.04
+GGP,2,0.017723605288847644,bps-dump=-2.02; xu-chung2019=-2.04
+VD,2,0.013952118762152299,bps-dump=-1.89; kuhfeld2023=-1.90
+RGP,3,0.013952118762152299,bps-dump=-1.89; kuhfeld2023=-1.90; xu-chung2019=-1.90
+LGGG,2,0.013943352306836632,bps-dump=-1.89; xu-chung2019=-1.90
+YP,2,0.010627300800492012,bps-dump=-1.72; kuhfeld2023=-1.71
+YGG,3,0.008272163982407044,bps-dump=-2.64; kuhfeld2023=-2.63; xu-chung2019=-2.63
+PPF,3,0.008272163982407044,bps-dump=-2.64; kuhfeld2023=-2.63; xu-chung2019=-2.63
+YY,2,0.008229771328459812,bps-dump=-2.64; kuhfeld2023=-2.63
+PK,2,0.008183449054201208,bps-dump=-2.22; kuhfeld2023=-2.23
+LD,2,0.008183449054201208,bps-dump=-2.22; kuhfeld2023=-2.23
+AD,2,0.008183449054201208,bps-dump=-2.22; kuhfeld2023=-2.23
+VE,2,0.008183449054201208,bps-dump=-2.22; kuhfeld2023=-2.23
+VI,2,0.008183449054201208,bps-dump=-2.22; kuhfeld2023=-2.23
+FV,2,0.008183449054201208,bps-dump=-2.22; kuhfeld2023=-2.23
+LLLL,2,0.008151250383643394,bps-dump=-3.22; xu-chung2019=-3.23
+GFF,2,0.008151250383643394,bps-dump=-3.22; xu-chung2019=-3.23
+FFG,2,0.0075773191777939175,bps-dump=-2.66; xu-chung2019=-2.65
+FPP,3,0.006798707513987257,bps-dump=-2.35; kuhfeld2023=-2.34; xu-chung2019=-2.34
+GGGL,2,0.006787486224656636,bps-dump=-2.35; xu-chung2019=-2.34
+VVV,3,0.006787486224656636,bps-dump=-2.35; kuhfeld2023=-2.35; xu-chung2019=-2.34
+FGG,2,0.006787486224656636,bps-dump=-2.35; xu-chung2019=-2.34
+PGG,2,0.006787486224656636,bps-dump=-2.35; xu-chung2019=-2.34
+GVV,2,0.006787486224656636,bps-dump=-2.35; xu-chung2019=-2.34
+PFPP,2,0.006787486224656636,bps-dump=-2.35; xu-chung2019=-2.34
+IF,2,0.006123085058789002,bps-dump=-2.82; kuhfeld2023=-2.83
+GGY,3,0.006123085058789002,bps-dump=-2.82; kuhfeld2023=-2.83; xu-chung2019=-2.83
+GLL,3,0.006123085058789002,bps-dump=-2.82; kuhfeld2023=-2.83; xu-chung2019=-2.83
+FI,2,0.006123085058789002,bps-dump=-2.82; kuhfeld2023=-2.83
+RPF,2,0.0060912590556814195,bps-dump=-2.82; xu-chung2019=-2.83
+GGF,2,0.0060912590556814195,bps-dump=-2.82; xu-chung2019=-2.83
+FIV,2,0.0060912590556814195,bps-dump=-2.82; xu-chung2019=-2.83
+KF,2,0.005752328889091274,bps-dump=-2.05; kuhfeld2023=-2.04
+RG,2,0.0045800230616031,bps-dump=-2.06; kuhfeld2023=-2.06
+GPFF,2,0.0041199826559248365,bps-dump=-3.80; xu-chung2019=-3.80
+RGFF,2,0.0041199826559248365,bps-dump=-3.80; xu-chung2019=-3.80
+RPGF,2,0.0041199826559248365,bps-dump=-3.80; xu-chung2019=-3.80
+VIF,2,0.003943352306837067,bps-dump=-2.89; xu-chung2019=-2.89
+PIP,3,0.003871964321761734,bps-dump=-2.85; kuhfeld2023=-2.85; xu-chung2019=-2.85
+GGFF,2,0.003871964321761734,bps-dump=-2.85; xu-chung2019=-2.85
+YGY,3,0.0032694845648473247,bps-dump=-3.10; kuhfeld2023=-3.10; xu-chung2019=-3.10
+GRP,3,0.0032694845648473247,bps-dump=-3.10; kuhfeld2023=-3.10; xu-chung2019=-3.10
+YF,2,0.0032694845648473247,bps-dump=-3.10; kuhfeld2023=-3.10
+RPG,2,0.0030899869919438494,bps-dump=-3.10; xu-chung2019=-3.10
+FFPG,2,0.0030899869919438494,bps-dump=-2.90; xu-chung2019=-2.90
+FFPE,2,0.0030380486862942035,bps-dump=-2.76; xu-chung2019=-2.76
+YG,2,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52
+VF,2,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52
+VYP,3,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52; xu-chung2019=-2.52
+VYPF,3,0.0028856882374879156,bps-dump=-3.52; kuhfeld2023=-3.52; xu-chung2019=-3.52
+PR,2,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52
+VY,2,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52
+FPK,3,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52; xu-chung2019=-2.52
+KPK,3,0.0028856882374879156,bps-dump=-2.52; kuhfeld2023=-2.52; xu-chung2019=-2.52
+FFPP,2,0.0028787452803373803,bps-dump=-2.52; xu-chung2019=-2.52
+FFGG,2,0.0028787452803373803,bps-dump=-2.52; xu-chung2019=-2.52
+GPPF,2,0.0028787452803373803,bps-dump=-2.52; xu-chung2019=-2.52
+PFIV,2,0.0028787452803373803,bps-dump=-3.52; xu-chung2019=-3.52
+GFG,2,0.0028787452803373803,bps-dump=-2.52; xu-chung2019=-2.52
+LI,2,0.002067813743864555,bps-dump=-2.40; kuhfeld2023=-2.40
+RPFF,2,0.0020599913279628623,bps-dump=-4.40; xu-chung2019=-4.40
+GYY,2,0.0020599913279624182,bps-dump=-3.40; xu-chung2019=-3.40
+FPF,2,0.0020599913279624182,bps-dump=-3.40; xu-chung2019=-3.40
+RRR,2,0.0020599913279624182,bps-dump=-2.40; xu-chung2019=-2.40
+PFP,3,0.0020599913279624182,bps-dump=-3.40; kuhfeld2023=-3.40; xu-chung2019=-3.40
+KPF,2,0.0020599913279624182,bps-dump=-3.40; xu-chung2019=-3.40
+PGR,2,0.002059991327962196,bps-dump=-1.60; xu-chung2019=-1.60
+GGLG,2,0.002059991327962196,bps-dump=-1.60; xu-chung2019=-1.60
+RPFG,2,0.0010646070264992424,bps-dump=-3.41; xu-chung2019=-3.41
+LLG,3,0.001041057986093552,bps-dump=-2.30; kuhfeld2023=-2.30; xu-chung2019=-2.30
+LGL,3,0.001041057986093552,bps-dump=-2.30; kuhfeld2023=-2.30; xu-chung2019=-2.30
+YYY,2,0.0010299956639814312,bps-dump=-3.70; xu-chung2019=-3.70
+RRPP,2,0.0010299956639814312,bps-dump=-2.70; xu-chung2019=-2.70
+FFF,2,0.0010299956639814312,bps-dump=-3.70; xu-chung2019=-3.70
+PPP,2,0.0010299956639814312,bps-dump=-2.70; xu-chung2019=-2.70
+GPG,2,0.0010299956639812091,bps-dump=-1.70; xu-chung2019=-1.70
+FGF,2,0.0008187539523754062,bps-dump=-2.92; xu-chung2019=-2.92
+DLL,2,0.00017949757290347534,kuhfeld2023=-3.10; xu-chung2019=-3.10
+ELL,2,0.00011692792631201598,kuhfeld2023=-3.40; xu-chung2019=-3.40
+PI,2,3.2630091495899904e-05,kuhfeld2023=-2.33; xu-chung2019=-2.33
+PY,2,1.8654066018530813e-06,kuhfeld2023=-1.80; xu-chung2019=-1.80
+FFPR,2,0.0,bps-dump=-4.00; xu-chung2019=-4.00
+VLPVPQ,2,0.0,bps-dump=-3.51; kuhfeld2023=-3.51
+VLPVPQKAVPYPQ,2,0.0,bps-dump=-3.47; kuhfeld2023=-3.47
+AIPPKKNQDKTEIPTIN,2,0.0,bps-dump=-3.55; kuhfeld2023=-3.55
+VRGPFP,2,0.0,bps-dump=-3.38; kuhfeld2023=-3.38
+VVPPFL,2,0.0,bps-dump=-3.74; kuhfeld2023=-3.74
+VVVPP,2,0.0,bps-dump=-2.43; kuhfeld2023=-2.43
+VVVPPFL,2,0.0,bps-dump=-3.85; kuhfeld2023=-3.85
+VVVPPFLQP,2,0.0,bps-dump=-3.42; kuhfeld2023=-3.42
+FFVAPFPEVF,2,0.0,bps-dump=-3.82; kuhfeld2023=-3.82
+FFSDKIAK,2,0.0,bps-dump=-3.24; kuhfeld2023=-3.24
+AIPPKKNQDKTEIPTINTIASGEPT,2,0.0,bps-dump=-3.54; kuhfeld2023=-3.54
+VYPFPGPIPN,2,0.0,bps-dump=-3.77; kuhfeld2023=-3.77
+YQQKPVAL,2,0.0,bps-dump=-3.30; kuhfeld2023=-3.30
+YPFPGPIPNS,2,0.0,bps-dump=-3.48; kuhfeld2023=-3.48
+YPFPGPIPN,2,0.0,bps-dump=-3.64; kuhfeld2023=-3.64
+YPFPGPIHNS,2,0.0,bps-dump=-4.30; kuhfeld2023=-4.30
+YPFPGPIHN,2,0.0,bps-dump=-4.00; kuhfeld2023=-4.00
+YPFPGPI,2,0.0,bps-dump=-3.80; kuhfeld2023=-3.80
+WMHQPHQPLPPTVMFPPQ,2,0.0,bps-dump=-3.77; kuhfeld2023=-3.77
+AMAPKHKEMPFPKYPVEPF,2,0.0,bps-dump=-3.60; kuhfeld2023=-3.60
+ERYLGYLEQ,2,0.0,bps-dump=-3.34; kuhfeld2023=-3.34
+ARHPHPHLSFM,2,0.0,bps-dump=-4.52; kuhfeld2023=-4.52
+ELEEL,2,0.0,bps-dump=-3.06; kuhfeld2023=-3.06
+EIVPN,2,0.0,bps-dump=-3.37; kuhfeld2023=-3.37
+FALPQYLKT,2,0.0,bps-dump=-3.92; kuhfeld2023=-3.92
+PFPIIV,2,0.0,bps-dump=-3.89; kuhfeld2023=-3.89
+GLG,3,0.0,bps-dump=-2.00; kuhfeld2023=-2.00; xu-chung2019=-2.00
+RGPFPIIV,2,0.0,bps-dump=-5.40; kuhfeld2023=-5.40
+PGPIP,2,0.0,bps-dump=-3.10; kuhfeld2023=-3.10
+PFPGPI,2,0.0,bps-dump=-3.36; kuhfeld2023=-3.36
+NLLRFF,2,0.0,bps-dump=-3.80; kuhfeld2023=-3.80
+NLHLPLPLLQS,2,0.0,bps-dump=-3.74; kuhfeld2023=-3.74
+MI,2,0.0,bps-dump=-3.38; kuhfeld2023=-3.38
+MAPKHKEMPFPKYPVEPF,2,0.0,bps-dump=-4.05; kuhfeld2023=-4.05
+LVYPFPGPIHN,2,0.0,bps-dump=-4.10; kuhfeld2023=-4.10
+PVLGPV,2,0.0,bps-dump=-3.30; kuhfeld2023=-3.30
+PVLGPVRGPFPIIV,2,0.0,bps-dump=-4.82; kuhfeld2023=-4.82
+PVRGPFPIIV,2,0.0,bps-dump=-5.40; kuhfeld2023=-5.40
+QEPVLGPVRGPFPII,2,0.0,bps-dump=-3.48; kuhfeld2023=-3.48
+LPLPLLQSW,2,0.0,bps-dump=-3.96; kuhfeld2023=-3.96
+LLRLKK,2,0.0,bps-dump=-3.72; kuhfeld2023=-3.72
+LHLPLPLLQS,2,0.0,bps-dump=-3.80; kuhfeld2023=-3.80
+LHLPLPLL,2,0.0,bps-dump=-3.96; kuhfeld2023=-3.96
+GPVRGPFP,2,0.0,bps-dump=-2.93; kuhfeld2023=-2.93
+LHLPLP,2,0.0,bps-dump=-3.47; kuhfeld2023=-3.47
+KVLPVPQKAVPYPQ,2,0.0,bps-dump=-3.85; kuhfeld2023=-3.85
+IQKEDVPS,2,0.0,bps-dump=-3.16; kuhfeld2023=-3.16
+SLVYPFPGPIHNS,2,0.0,bps-dump=-4.22; kuhfeld2023=-4.22
+SLVYPFPGPIPNSL,2,0.0,bps-dump=-3.92; kuhfeld2023=-3.92
+TQTPVVVPPFL,2,0.0,bps-dump=-3.70; kuhfeld2023=-3.70
+TQTPVVVPPFLQPE,2,0.0,bps-dump=-3.55; kuhfeld2023=-3.55
+IAKYIPI,2,0.0,bps-dump=-3.80; kuhfeld2023=-3.80
+VAPFPEVFGKE,2,0.0,bps-dump=-3.24; kuhfeld2023=-3.24
+HLPLPLLQS,2,0.0,bps-dump=-3.80; kuhfeld2023=-3.80
+PFPGPIP,2,0.0,bps-dump=-3.60; kuhfeld2023=-3.60
+VENLHLPLPLL,2,0.0,bps-dump=-3.55; kuhfeld2023=-3.55
+VENLHLPLPLLQSW,2,0.0,bps-dump=-3.46; kuhfeld2023=-3.46
+VFGKEKVNEL,2,0.0,bps-dump=-3.96; kuhfeld2023=-3.96
+HLPLPLLQ,2,0.0,bps-dump=-3.36; kuhfeld2023=-3.36

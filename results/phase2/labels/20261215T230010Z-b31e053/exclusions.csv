@@ -1,0 +1,229 @@
+source,entry,reason,taste
+bps-dump,(E)-S-1-Propenyl-Cys,not a written-out peptide sequence,not bitter
+bps-dump,(E)-S-1-Propenyl-Cys-sulfoxid,modified or non-protein residue,not bitter
+bps-dump,(RGPPFIV)2,"repeat notation, not a written-out sequence",bitter
+bps-dump,(RPFF)2,"repeat notation, not a written-out sequence",bitter
+bps-dump,(RPFF)3,"repeat notation, not a written-out sequence",bitter
+bps-dump,(Z)-S-1-Propenyl-Cys,not a written-out peptide sequence,not bitter
+bps-dump,(Z)-S-1-Propenyl-Cys-sulfoxid,modified or non-protein residue,not bitter
+bps-dump,A,"free amino acid, not a peptide",not bitter
+bps-dump,A-Î³-DA,non-canonical residues,bitter
+bps-dump,A-Î³-EA,non-canonical residues,not bitter
+bps-dump,Bacitracin,"a compound name, not a written-out sequence",bitter
+bps-dump,C,"free amino acid, not a peptide",not bitter
+bps-dump,D,"free amino acid, not a peptide",not bitter
+bps-dump,D-Orn,non-protein amino acid,not bitter
+bps-dump,DA-OMe,esterified C terminus,not bitter
+bps-dump,DF-OMe,esterified C terminus,not bitter
+bps-dump,DG-OMe,esterified C terminus,not bitter
+bps-dump,E,"free amino acid, not a peptide",not bitter
+bps-dump,E-Orn,non-protein amino acid,not bitter
+bps-dump,EIVPNS[phos]VEQK,modified residue: phosphoserine,not bitter
+bps-dump,F,"free amino acid, not a peptide",bitter
+bps-dump,FALPQYL,listed as not tested,not tested
+bps-dump,FFVAPFPEVFGKE,listed as not tested,not tested
+bps-dump,G,"free amino acid, not a peptide",not bitter
+bps-dump,G-Nle,non-protein amino acid,bitter
+bps-dump,G-Nle-Nle,non-protein amino acid,bitter
+bps-dump,G-Nva,non-protein amino acid,bitter
+bps-dump,G-Nva-Nva,non-protein amino acid,bitter
+bps-dump,G-Orn,non-protein amino acid,not bitter
+bps-dump,G-Î³-DG,non-canonical residues,not bitter
+bps-dump,G-Î³-EG,non-canonical residues,bitter
+bps-dump,H,"free amino acid, not a peptide",bitter
+bps-dump,I,"free amino acid, not a peptide",bitter
+bps-dump,K,"free amino acid, not a peptide",bitter
+bps-dump,K-Tau,non-protein amino acid,not bitter
+bps-dump,KVPQLEIVPNS[phos]AEERL,modified residue: phosphoserine,not bitter
+bps-dump,L,"free amino acid, not a peptide",bitter
+bps-dump,L-2-Aminobutanoic acid,non-protein amino acid,bitter
+bps-dump,"L-3,4-Dihydroxyphenylalanine",non-protein amino acid,bitter
+bps-dump,L-Norleucine,non-protein amino acid,bitter
+bps-dump,L-Norvaline,non-protein amino acid,bitter
+bps-dump,L-Phenylglycine,non-protein amino acid,bitter
+bps-dump,L-Pipecolic acid,non-protein amino acid,bitter
+bps-dump,L-Î³-DL,non-protein amino acid,bitter
+bps-dump,L-Î³-EL,non-protein amino acid,bitter
+bps-dump,M,"free amino acid, not a peptide",not bitter
+bps-dump,N,"free amino acid, not a peptide",not bitter
+bps-dump,N-L-Lac-G,modified or non-protein residue,bitter
+bps-dump,N-L-Lac-L-A,modified or non-protein residue,not bitter
+bps-dump,N-L-Lac-L-D,modified or non-protein residue,not bitter
+bps-dump,N-L-Lac-L-E,modified or non-protein residue,not bitter
+bps-dump,N-L-Lac-L-N,modified or non-protein residue,not bitter
+bps-dump,N-L-Lac-L-Q,modified or non-protein residue,not bitter
+bps-dump,N-Suc-G,modified or non-protein residue,not bitter
+bps-dump,N-Suc-L-A,modified or non-protein residue,not bitter
+bps-dump,N-Suc-L-D,modified or non-protein residue,not bitter
+bps-dump,N-Suc-L-E,modified or non-protein residue,not bitter
+bps-dump,N-Suc-L-F,modified or non-protein residue,bitter
+bps-dump,N-Suc-L-I,modified or non-protein residue,bitter
+bps-dump,N-Suc-L-L,modified or non-protein residue,bitter
+bps-dump,N-Suc-L-N,modified or non-protein residue,not bitter
+bps-dump,N-Suc-L-Q,modified or non-protein residue,not bitter
+bps-dump,N-Suc-L-V,modified or non-protein residue,not bitter
+bps-dump,Nle-G,non-protein amino acid,bitter
+bps-dump,Nle-G-Nle,non-protein amino acid,bitter
+bps-dump,Nle-Nle,non-protein amino acid,bitter
+bps-dump,Nle-Nle-Nle,non-protein amino acid,bitter
+bps-dump,Nva-G,non-protein amino acid,bitter
+bps-dump,Nva-G-Nva,non-protein amino acid,bitter
+bps-dump,Nva-Nva,non-protein amino acid,bitter
+bps-dump,Nva-Nva-Nva,non-protein amino acid,bitter
+bps-dump,Orn-D,non-protein amino acid,not bitter
+bps-dump,Orn-E,non-protein amino acid,not bitter
+bps-dump,Orn-G,non-protein amino acid,not bitter
+bps-dump,Orn-Orn,non-protein amino acid,not bitter
+bps-dump,Orn-P,non-protein amino acid,bitter
+bps-dump,Orn-PPFIV,non-protein amino acid,bitter
+bps-dump,Orn-Î²-Alaâˆ™HCl,non-protein amino acid,not bitter
+bps-dump,Ornithine,non-protein amino acid,not bitter
+bps-dump,P,"free amino acid, not a peptide",bitter
+bps-dump,Q,"free amino acid, not a peptide",not bitter
+bps-dump,QLFGPNVNPW-COOC2H5,esterified C terminus,bitter
+bps-dump,QLFNPSTNPW-COOC2H5,esterified C terminus,bitter
+bps-dump,R,"free amino acid, not a peptide",bitter
+bps-dump,S,"free amino acid, not a peptide",not bitter
+bps-dump,S-Allyl-Cys,not a written-out peptide sequence,not bitter
+bps-dump,S-Allyl-Cys-Sulfoxid,not a written-out peptide sequence,not bitter
+bps-dump,S-Ethyl-Cys,not a written-out peptide sequence,not bitter
+bps-dump,S-Ethyl-Cys-Sulfoxid,not a written-out peptide sequence,not bitter
+bps-dump,S-Methyl-Cys,not a written-out peptide sequence,not bitter
+bps-dump,S-Methyl-Cys-Sulfoxid,not a written-out peptide sequence,not bitter
+bps-dump,S-Propyl-Cys,not a written-out peptide sequence,bitter
+bps-dump,S-Propyl-Cys-Sulfoxid,not a written-out peptide sequence,bitter
+bps-dump,T,"free amino acid, not a peptide",not bitter
+bps-dump,V,"free amino acid, not a peptide",bitter
+bps-dump,V-Î³-DV,non-canonical residues,not bitter
+bps-dump,V-Î³-EV,non-canonical residues,not bitter
+bps-dump,VP-Orn,non-protein amino acid,bitter
+bps-dump,VPQLEIVPNS[phos]AEER,modified residue: phosphoserine,not bitter
+bps-dump,W,"free amino acid, not a peptide",bitter
+bps-dump,W,"free amino acid, not a peptide",bitter
+bps-dump,Y,"free amino acid, not a peptide",bitter
+bps-dump,YKCKDXXLR,unknown residue X in the sequence,not bitter
+bps-dump,YKVPQLEIVPNS[phos]AEER,modified residue: phosphoserine,not bitter
+bps-dump,YP-Orn,non-protein amino acid,bitter
+bps-dump,cyclo(-Orn-G-),cyclic peptide,not bitter
+bps-dump,cyclo(-Orn-Orn-),cyclic peptide,not bitter
+bps-dump,cyclo(AA),cyclic peptide,not bitter
+bps-dump,cyclo(AF),cyclic peptide,bitter
+bps-dump,cyclo(AG),cyclic peptide,bitter
+bps-dump,cyclo(AI),cyclic peptide,bitter
+bps-dump,cyclo(AL),cyclic peptide,bitter
+bps-dump,cyclo(AP),cyclic peptide,not bitter
+bps-dump,cyclo(AV),cyclic peptide,bitter
+bps-dump,cyclo(AY),cyclic peptide,bitter
+bps-dump,cyclo(DF),cyclic peptide,not bitter
+bps-dump,cyclo(DG),cyclic peptide,not bitter
+bps-dump,cyclo(EG),cyclic peptide,not bitter
+bps-dump,cyclo(FD),cyclic peptide,bitter
+bps-dump,cyclo(FF),cyclic peptide,not bitter
+bps-dump,cyclo(FG),cyclic peptide,bitter
+bps-dump,cyclo(FI),cyclic peptide,bitter
+bps-dump,cyclo(FL),cyclic peptide,bitter
+bps-dump,cyclo(FN),cyclic peptide,bitter
+bps-dump,cyclo(FS),cyclic peptide,bitter
+bps-dump,cyclo(FV),cyclic peptide,not bitter
+bps-dump,cyclo(GF),cyclic peptide,not bitter
+bps-dump,cyclo(GG),cyclic peptide,not bitter
+bps-dump,cyclo(GI),cyclic peptide,bitter
+bps-dump,cyclo(GL),cyclic peptide,bitter
+bps-dump,cyclo(GP),cyclic peptide,not bitter
+bps-dump,cyclo(HF),cyclic peptide,bitter
+bps-dump,cyclo(IG),cyclic peptide,bitter
+bps-dump,cyclo(II),cyclic peptide,bitter
+bps-dump,cyclo(KG),cyclic peptide,bitter
+bps-dump,cyclo(KK),cyclic peptide,not bitter
+bps-dump,cyclo(L),cyclic peptide,bitter
+bps-dump,cyclo(LG),cyclic peptide,bitter
+bps-dump,cyclo(LL),cyclic peptide,bitter
+bps-dump,cyclo(LP),cyclic peptide,not bitter
+bps-dump,cyclo(LWLW),cyclic peptide,bitter
+bps-dump,cyclo(NF),cyclic peptide,bitter
+bps-dump,cyclo(NP),cyclic peptide,not bitter
+bps-dump,cyclo(PA),cyclic peptide,bitter
+bps-dump,cyclo(PF),cyclic peptide,bitter
+bps-dump,cyclo(PG),cyclic peptide,bitter
+bps-dump,cyclo(PI),cyclic peptide,bitter
+bps-dump,cyclo(PL),cyclic peptide,bitter
+bps-dump,cyclo(PN),cyclic peptide,bitter
+bps-dump,cyclo(PP),cyclic peptide,bitter
+bps-dump,cyclo(PT),cyclic peptide,bitter
+bps-dump,cyclo(PV),cyclic peptide,bitter
+bps-dump,cyclo(PY),cyclic peptide,bitter
+bps-dump,cyclo(RF),cyclic peptide,bitter
+bps-dump,cyclo(RG),cyclic peptide,bitter
+bps-dump,cyclo(RGPPFIV),cyclic peptide,bitter
+bps-dump,cyclo(RP),cyclic peptide,bitter
+bps-dump,cyclo(RR),cyclic peptide,bitter
+bps-dump,cyclo(VF),cyclic peptide,bitter
+bps-dump,cyclo(VG),cyclic peptide,bitter
+bps-dump,cyclo(VL),cyclic peptide,bitter
+bps-dump,cyclo(VV),cyclic peptide,bitter
+bps-dump,cyclo(VY),cyclic peptide,bitter
+bps-dump,cyclo(WL),cyclic peptide,bitter
+bps-dump,pyroGlu,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-A,modified residue: pyroglutamate,bitter
+bps-dump,pyroGlu-E,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-EE,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-F,modified residue: pyroglutamate,bitter
+bps-dump,pyroGlu-K,modified residue: pyroglutamate,bitter
+bps-dump,pyroGlu-L,modified residue: pyroglutamate,bitter
+bps-dump,pyroGlu-P,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-Q,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-QAT,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-R,modified residue: pyroglutamate,bitter
+bps-dump,pyroGlu-S,modified residue: pyroglutamate,not bitter
+bps-dump,pyroGlu-V,modified residue: pyroglutamate,bitter
+bps-dump,pyroGlu-VL,modified residue: pyroglutamate,not bitter
+bps-dump,Î³-E-((E)-S-1-propenyl-Cys),non-canonical residues,not bitter
+bps-dump,Î³-E-((E)-S-1-propenyl-Cys)-((E)-S-1-propenyl-Cys-sulfoxid),modified or non-protein residue,not bitter
+bps-dump,Î³-E-((E)-S-1-propenyl-Cys)-Î³-E-((E)-S-1-propenyl-Cys),non-canonical residues,not bitter
+bps-dump,Î³-E-((E)-S-1-propenyl-Cys-sulfoxid),modified or non-protein residue,not bitter
+bps-dump,Î³-E-(S-allyl-Cys),non-canonical residues,not bitter
+bps-dump,Î³-E-(S-allyl-Cys)-G,non-canonical residues,not bitter
+bps-dump,Î³-E-(S-allyl-Cys-sulfoxid),modified or non-protein residue,not bitter
+bps-dump,Î³-E-(S-allyl-Cys-sulfoxid)-G,modified or non-protein residue,not bitter
+bps-dump,Î³-E-(S-ethyl-Cys),non-canonical residues,not bitter
+bps-dump,Î³-E-(S-ethyl-Cys)-G,non-canonical residues,not bitter
+bps-dump,Î³-E-(S-ethyl-Cys-sulfoxid),modified or non-protein residue,not bitter
+bps-dump,Î³-E-(S-methyl-Cys),non-canonical residues,not bitter
+bps-dump,Î³-E-(S-methyl-Cys)-G,non-canonical residues,not bitter
+bps-dump,Î³-E-(S-methyl-Cys-sulfoxid),modified or non-protein residue,not bitter
+bps-dump,Î³-E-(S-propyl-Cys),non-canonical residues,not bitter
+bps-dump,Î³-E-(S-propyl-Cys)-G,non-canonical residues,not bitter
+bps-dump,Î³-E-(S-propyl-Cys-sulfoxid),modified or non-protein residue,not bitter
+bps-dump,Î³-E-Î³-E-Î³-E-Î³-E-Î³-EF,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-E-Î³-EF,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-E-Î³-EM,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-E-Î³-EV,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-EF,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-EM,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-EV,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-E-Î³-EY,non-canonical residues,bitter
+bps-dump,Î³-E-Î³-EF,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-EM,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-EV,non-canonical residues,not bitter
+bps-dump,Î³-E-Î³-EY,non-canonical residues,bitter
+bps-dump,Î³-EA,non-canonical residues,not bitter
+bps-dump,Î³-EC-Î²-A,non-canonical residues,not bitter
+bps-dump,Î³-ECG,non-canonical residues,not bitter
+bps-dump,Î³-ED,non-canonical residues,not bitter
+bps-dump,Î³-EE,non-canonical residues,not bitter
+bps-dump,Î³-EF,non-canonical residues,not bitter
+bps-dump,Î³-EG,non-canonical residues,not bitter
+bps-dump,Î³-EGF,non-canonical residues,not bitter
+bps-dump,Î³-EH,non-canonical residues,not bitter
+bps-dump,Î³-EI,non-canonical residues,not bitter
+bps-dump,Î³-EK,non-canonical residues,not bitter
+bps-dump,Î³-EL,non-canonical residues,not bitter
+bps-dump,Î³-EM,non-canonical residues,not bitter
+bps-dump,Î³-EQ,non-canonical residues,not bitter
+bps-dump,Î³-ET,non-canonical residues,not bitter
+bps-dump,Î³-EV,non-canonical residues,not bitter
+bps-dump,Î³-EVG,non-canonical residues,not bitter
+bps-dump,Î³-EVL,non-canonical residues,not bitter
+bps-dump,Î³-EW,non-canonical residues,not bitter
+bps-dump,Î³-EY,non-canonical residues,bitter
+kuhfeld2023,EIVPNS[phos]VEQK,modified residue: phosphoserine,group III

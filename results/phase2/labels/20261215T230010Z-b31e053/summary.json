@@ -1,0 +1,477 @@
+{
+  "counts": {
+    "records": 1223,
+    "peptides": 820,
+    "records_by_source": {
+      "bps-dump": 844,
+      "kuhfeld2023": 234,
+      "rohrl2026": 22,
+      "xu-chung2019": 123
+    },
+    "records_by_value_kind": {
+      "censored": 16,
+      "censored, read as umol/L": 5,
+      "class only": 498,
+      "exact": 531,
+      "exact, as log10(1/T)": 123,
+      "exact, from the reference column": 27,
+      "intensity rating, not a threshold": 4,
+      "mean of the printed range": 8,
+      "mean of the printed range, group III": 3,
+      "non-bitter, no concentration stated": 8
+    },
+    "peptides_by_status": {
+      "bitter": 147,
+      "censored": 10,
+      "threshold": 366,
+      "untested_concentration": 297
+    },
+    "peptides_with_threshold": 366,
+    "peptides_with_threshold_by_stratum": {
+      "2": 93,
+      "3": 91,
+      "4-7": 107,
+      "8+": 75
+    },
+    "peptides_with_threshold_by_length_band": {
+      "2-5 residues": 238,
+      "6-10 residues": 99,
+      "11+ residues": 29
+    },
+    "peptides_by_licence_tier": {
+      "A": 294,
+      "B": 526
+    },
+    "peptides_by_food_source": {
+      "cereal": 15,
+      "dairy": 297,
+      "legume": 36,
+      "other": 98,
+      "potato": 21,
+      "unspecified": 353
+    },
+    "peptides_with_threshold_by_food_source": {
+      "cereal": 3,
+      "dairy": 174,
+      "legume": 7,
+      "other": 28,
+      "potato": 21,
+      "unspecified": 133
+    },
+    "plant_peptides": 101,
+    "plant_peptides_with_threshold": 49,
+    "plant_only_peptides_with_threshold": 30,
+    "not_bitter_peptides": 307,
+    "not_bitter_with_a_tested_concentration": 10,
+    "not_bitter_without_a_tested_concentration": 297,
+    "not_bitter_records": 327,
+    "not_bitter_records_with_a_tested_concentration": 21,
+    "bitter_without_threshold": 147,
+    "peptides_in_more_than_one_source": 266,
+    "original_references": 123,
+    "reference_groups": 112,
+    "reference_groups_over_labelled_peptides": 55,
+    "classification_conflicts": 5,
+    "bps_peptides_with_threshold": 337,
+    "tier_a_peptides": 294
+  },
+  "exclusions": {
+    "a compound name, not a written-out sequence": 1,
+    "cyclic peptide": 59,
+    "esterified C terminus": 5,
+    "free amino acid, not a peptide": 21,
+    "listed as not tested": 2,
+    "modified or non-protein residue": 25,
+    "modified residue: phosphoserine": 5,
+    "modified residue: pyroglutamate": 14,
+    "non-canonical residues": 48,
+    "non-protein amino acid": 34,
+    "not a written-out peptide sequence": 10,
+    "repeat notation, not a written-out sequence": 3,
+    "unknown residue X in the sequence": 1
+  },
+  "noise": {
+    "between_laboratory": {
+      "pooled_sd_log10": 0.390506825922546,
+      "ci95_log10": [
+        0.3049188084450467,
+        0.5432544173083815
+      ],
+      "degrees_of_freedom": 24,
+      "peptides": 22,
+      "independent_pairs": 26,
+      "laboratories_behind_it": 7,
+      "peptides_with_identical_copies": 1
+    },
+    "sensitivity_identical_values_kept": {
+      "pooled_sd_log10": 0.382616985833637,
+      "ci95_log10": [
+        0.30007017933058844,
+        0.5281678560626778
+      ],
+      "degrees_of_freedom": 25,
+      "peptides": 23,
+      "independent_pairs": 27,
+      "laboratories_behind_it": 7,
+      "peptides_with_identical_copies": 0
+    }
+  },
+  "measurements": {
+    "peptide_reference_pairs": 610,
+    "independent_pairs": 422,
+    "pairs_copied_by_more_than_one_source": 60,
+    "pairs_whose_copies_disagree_and_were_resolved_to_tier_a": 3,
+    "laboratories": 21
+  },
+  "cross_source_disagreement": {
+    "peptides_with_a_number_from_more_than_one_source": 209,
+    "over_half_a_log": 12,
+    "over_one_log": 5
+  },
+  "splits": {
+    "leave_study_out": {
+      "design": "leave_study_out",
+      "folds": 55,
+      "peptides": 366,
+      "largest_fold": 45,
+      "singleton_folds": 18,
+      "folds_with_every_stratum": 3,
+      "largest_fold_per_stratum": {
+        "2": 34,
+        "3": 17,
+        "4-7": 10,
+        "8+": 22
+      },
+      "gate2": {
+        "pooled_out_of_fold_by_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 107,
+          "8+": 75
+        },
+        "folds_contributing_per_stratum": {
+          "2": 20,
+          "3": 20,
+          "4-7": 34,
+          "8+": 24
+        },
+        "folds_resampled": 55,
+        "strata_below_gate_minimum": [],
+        "minimum": 30
+      }
+    },
+    "leave_laboratory_out": {
+      "design": "leave_laboratory_out",
+      "folds": 22,
+      "peptides": 366,
+      "largest_fold": 176,
+      "singleton_folds": 9,
+      "folds_with_every_stratum": 2,
+      "largest_fold_per_stratum": {
+        "2": 34,
+        "3": 48,
+        "4-7": 71,
+        "8+": 32
+      },
+      "gate2": {
+        "pooled_out_of_fold_by_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 107,
+          "8+": 75
+        },
+        "folds_contributing_per_stratum": {
+          "2": 7,
+          "3": 8,
+          "4-7": 11,
+          "8+": 11
+        },
+        "folds_resampled": 22,
+        "strata_below_gate_minimum": [],
+        "minimum": 30
+      }
+    },
+    "plant_holdout": {
+      "held_out_fold": "plant",
+      "held_out_peptides": 49,
+      "held_out_by_stratum": {
+        "2": 20,
+        "3": 21,
+        "4-7": 6,
+        "8+": 2
+      },
+      "held_out_strata_below_gate_minimum": [
+        "2",
+        "3",
+        "4-7",
+        "8+"
+      ],
+      "design": "plant_holdout",
+      "folds": 2,
+      "peptides": 366,
+      "largest_fold": 317,
+      "singleton_folds": 0,
+      "folds_with_every_stratum": 2,
+      "largest_fold_per_stratum": {
+        "2": 73,
+        "3": 70,
+        "4-7": 101,
+        "8+": 73
+      },
+      "gate2": {
+        "pooled_out_of_fold_by_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 107,
+          "8+": 75
+        },
+        "folds_contributing_per_stratum": {
+          "2": 2,
+          "3": 2,
+          "4-7": 2,
+          "8+": 2
+        },
+        "folds_resampled": 2,
+        "strata_below_gate_minimum": [],
+        "minimum": 30
+      }
+    },
+    "plant_holdout_strict": {
+      "held_out_fold": "plant",
+      "held_out_peptides": 30,
+      "held_out_by_stratum": {
+        "2": 2,
+        "3": 20,
+        "4-7": 6,
+        "8+": 2
+      },
+      "held_out_strata_below_gate_minimum": [
+        "2",
+        "3",
+        "4-7",
+        "8+"
+      ],
+      "design": "plant_holdout_strict",
+      "folds": 2,
+      "peptides": 366,
+      "largest_fold": 336,
+      "singleton_folds": 0,
+      "folds_with_every_stratum": 2,
+      "largest_fold_per_stratum": {
+        "2": 91,
+        "3": 71,
+        "4-7": 101,
+        "8+": 73
+      },
+      "gate2": {
+        "pooled_out_of_fold_by_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 107,
+          "8+": 75
+        },
+        "folds_contributing_per_stratum": {
+          "2": 2,
+          "3": 2,
+          "4-7": 2,
+          "8+": 2
+        },
+        "folds_resampled": 2,
+        "strata_below_gate_minimum": [],
+        "minimum": 30
+      }
+    },
+    "kmer": {
+      "design": "kmer",
+      "folds": 169,
+      "peptides": 366,
+      "largest_fold": 111,
+      "singleton_folds": 109,
+      "folds_with_every_stratum": 0,
+      "largest_fold_per_stratum": {
+        "2": 2,
+        "3": 4,
+        "4-7": 58,
+        "8+": 53
+      },
+      "gate2": {
+        "pooled_out_of_fold_by_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 107,
+          "8+": 75
+        },
+        "folds_contributing_per_stratum": {
+          "2": 65,
+          "3": 59,
+          "4-7": 36,
+          "8+": 12
+        },
+        "folds_resampled": 169,
+        "strata_below_gate_minimum": [],
+        "minimum": 30
+      }
+    },
+    "identity_cluster": {
+      "design": "identity_cluster",
+      "folds": 304,
+      "peptides": 366,
+      "largest_fold": 5,
+      "singleton_folds": 269,
+      "folds_with_every_stratum": 0,
+      "largest_fold_per_stratum": {
+        "2": 1,
+        "3": 1,
+        "4-7": 5,
+        "8+": 4
+      },
+      "gate2": {
+        "pooled_out_of_fold_by_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 107,
+          "8+": 75
+        },
+        "folds_contributing_per_stratum": {
+          "2": 93,
+          "3": 91,
+          "4-7": 73,
+          "8+": 50
+        },
+        "folds_resampled": 304,
+        "strata_below_gate_minimum": [],
+        "minimum": 30
+      }
+    }
+  },
+  "leakage": [
+    {
+      "design": "leave_study_out",
+      "peptides": 366,
+      "flagged": 203,
+      "share": 0.5546,
+      "share_2": 0.4731,
+      "flagged_2": 44,
+      "share_3": 0.2967,
+      "flagged_3": 27,
+      "share_4-7": 0.6075,
+      "flagged_4-7": 65,
+      "share_8+": 0.8933,
+      "flagged_8+": 67
+    },
+    {
+      "design": "leave_laboratory_out",
+      "peptides": 366,
+      "flagged": 161,
+      "share": 0.4399,
+      "share_2": 0.3548,
+      "flagged_2": 33,
+      "share_3": 0.1758,
+      "flagged_3": 16,
+      "share_4-7": 0.4579,
+      "flagged_4-7": 49,
+      "share_8+": 0.84,
+      "flagged_8+": 63
+    },
+    {
+      "design": "plant_holdout",
+      "peptides": 366,
+      "flagged": 45,
+      "share": 0.123,
+      "share_2": 0.1398,
+      "flagged_2": 13,
+      "share_3": 0.022,
+      "flagged_3": 2,
+      "share_4-7": 0.1215,
+      "flagged_4-7": 13,
+      "share_8+": 0.2267,
+      "flagged_8+": 17
+    },
+    {
+      "design": "plant_holdout_strict",
+      "peptides": 366,
+      "flagged": 11,
+      "share": 0.0301,
+      "share_2": 0.043,
+      "flagged_2": 4,
+      "share_3": 0.022,
+      "flagged_3": 2,
+      "share_4-7": 0.0467,
+      "flagged_4-7": 5,
+      "share_8+": 0.0,
+      "flagged_8+": 0
+    },
+    {
+      "design": "kmer",
+      "peptides": 366,
+      "flagged": 0,
+      "share": 0.0,
+      "share_2": 0.0,
+      "flagged_2": 0,
+      "share_3": 0.0,
+      "flagged_3": 0,
+      "share_4-7": 0.0,
+      "flagged_4-7": 0,
+      "share_8+": 0.0,
+      "flagged_8+": 0
+    },
+    {
+      "design": "identity_cluster",
+      "peptides": 366,
+      "flagged": 273,
+      "share": 0.7459,
+      "share_2": 0.7097,
+      "flagged_2": 66,
+      "share_3": 0.6374,
+      "flagged_3": 58,
+      "share_4-7": 0.729,
+      "flagged_4-7": 78,
+      "share_8+": 0.9467,
+      "flagged_8+": 71
+    }
+  ],
+  "identity_clustering": {
+    "labelled": {
+      "peptides": 366,
+      "clusters": 304,
+      "singletons": 269,
+      "singleton_share": 0.8849,
+      "largest_cluster": 5
+    },
+    "all": {
+      "peptides": 820,
+      "clusters": 685,
+      "singletons": 610,
+      "singleton_share": 0.8905,
+      "largest_cluster": 12
+    }
+  },
+  "free_amino_acids": {
+    "residues_with_a_threshold": 10,
+    "rows": 20,
+    "proteinogenic_residues_without_a_threshold": [
+      "A",
+      "C",
+      "D",
+      "E",
+      "G",
+      "M",
+      "N",
+      "Q",
+      "S",
+      "T"
+    ]
+  },
+  "likelihood_rows": {
+    "numeric_thresholds": 366,
+    "right_censored": 10,
+    "unused_not_bitter_class": 297,
+    "bitter_without_a_number": 147
+  },
+  "tables": {
+    "data/processed/labels/records.csv": "b94d50a6dd624014f5abc8cd61250bd64dd8242d0ecb1ebeb530ba249a57a9b5",
+    "data/processed/labels/pooled.csv": "a8372c43dfb5f1ea9959eb7b0d52d03dee7c0f7161e0a1574a6a60f282bd9d90",
+    "data/processed/labels/folds.csv": "fe5c643fa16abd6baf8d11e9b65c22c6d281492f0e0c4a2c6115a6eeb3a86bd5",
+    "data/processed/labels/free_amino_acids.csv": "f55eef5eea9579f343b8c6b8c3a32980e516473043289c2b5f515055281ab5e8"
+  }
+}
