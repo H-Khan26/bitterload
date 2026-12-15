@@ -13,6 +13,7 @@ from bitterload import (
     chem,
     corpus,
     enzymes,
+    features,
     labels,
     objective,
     parameters,
@@ -20,6 +21,7 @@ from bitterload import (
     peptidome,
     prereg,
     registry,
+    rungs,
     schema,
     specificity,
     splits,
@@ -342,6 +344,8 @@ def run_all() -> list[str]:
         _splits,
     ):
         found.extend(check())
+    found.extend(features.problems())
+    found.extend(rungs.problems())
     found.extend(enzymes.problems(enzymes.load()))
     for directory in (paths.CONFIGS, paths.CURATED, paths.PREREG):
         if not directory.is_dir():

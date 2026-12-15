@@ -14,6 +14,7 @@ from bitterload import (
     digest,
     engine,
     enzymes,
+    features,
     labels,
     merops,
     mixture,
@@ -22,6 +23,7 @@ from bitterload import (
     prereg,
     registry,
     ruledigest,
+    rungs,
     runs,
     skeleton,
     substrate,
@@ -55,6 +57,29 @@ def _data_fetch(args: argparse.Namespace) -> int:
         print(f"FAIL {failure}")
     print(f"{len(failures)} file(s) failed")
     return int(bool(failures))
+
+
+def _features_list(_: argparse.Namespace) -> int:
+    held = features.cache_state()
+    for name, featuriser in features.REGISTRY.items():
+        extra = featuriser.extra or "-"
+        print(
+            f"{name:14s} dim={featuriser.dimension:5d} extra={extra:5s} "
+            f"cached={held[name]:5d}  {featuriser.description}"
+        )
+    return 0
+
+
+def _ladder_list(_: argparse.Namespace) -> int:
+    for rung in rungs.DEFAULT_LADDER:
+        width = sum(features.get(name).dimension for name in rung.features)
+        extras = ",".join(rung.extras) or "-"
+        censoring = "tobit" if rung.use_censored else "observed-only"
+        print(
+            f"{rung.name:22s} head={rung.head:7s} {censoring:14s} dim={width:5d} "
+            f"extras={extras:9s} grid={len(rung.grid)}  features={'+'.join(rung.features)}"
+        )
+    return 0
 
 
 def _substrate_build(args: argparse.Namespace) -> int:
@@ -355,6 +380,20 @@ def main(argv: list[str] | None = None) -> int:
     ).set_defaults(run=_engine_matrices)
     eng.add_parser("presets", help="list the presets in configs/engine.toml").set_defaults(
         run=_engine_presets
+    )
+
+    feat = groups.add_parser("features", help="peptide featurisers").add_subparsers(
+        dest="command", required=True
+    )
+    feat.add_parser("list", help="name, width, extra and cached rows of each").set_defaults(
+        run=_features_list
+    )
+
+    lad = groups.add_parser("ladder", help="threshold-predictor ladder").add_subparsers(
+        dest="command", required=True
+    )
+    lad.add_parser("list", help="each (features, head) rung of the ladder").set_defaults(
+        run=_ladder_list
     )
 
     dig = groups.add_parser(
