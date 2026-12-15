@@ -39,6 +39,7 @@ OUTPUT_DIR = paths.PROCESSED / "peptidomes"
 INTENSITY_PREFIX = "Intensity "
 CANONICAL = frozenset(chem.AMINO_ACIDS)
 CARBAMIDOMETHYL_DA = 57.021464  # fixed cysteine modification in the search
+MASS_TOLERANCE_DA = 1e-3  # reported and computed masses differ in the fourth decimal
 
 RAW_COLUMNS = (
     "Sequence",
@@ -186,7 +187,7 @@ def range_problems(frame: pd.DataFrame, limits: Detectable) -> list[str]:
                 f"{field}: config {getattr(limits, field)}, data {getattr(observed, field)}"
             )
     for field in ("min_mass_da", "max_mass_da"):
-        if abs(getattr(observed, field) - getattr(limits, field)) > 1e-3:
+        if abs(getattr(observed, field) - getattr(limits, field)) > MASS_TOLERANCE_DA:
             found.append(
                 f"{field}: config {getattr(limits, field)}, data {getattr(observed, field)}"
             )
@@ -206,8 +207,8 @@ def filter_detectable(peptidome: pd.DataFrame, limits: Detectable) -> pd.DataFra
     keep = (
         (length >= limits.min_length)
         & (length <= limits.max_length)
-        & (mass >= limits.min_mass_da)
-        & (mass <= limits.max_mass_da)
+        & (mass >= limits.min_mass_da - MASS_TOLERANCE_DA)
+        & (mass <= limits.max_mass_da + MASS_TOLERANCE_DA)
     )
     return peptidome[keep]
 
