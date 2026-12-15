@@ -61,11 +61,12 @@ def peptide_mass(sequence: str, *, monoisotopic: bool = True) -> float:
     return sum(RESIDUE_MASS[residue][index] for residue in sequence) + WATER_MASS[index]
 
 
-def peptide_masses(sequences: pd.Series) -> np.ndarray:
-    """Average masses in Da of many sequences at once, by residue counts."""
-    total = np.full(len(sequences), WATER_MASS[1])
-    for residue, (_, average) in RESIDUE_MASS.items():
-        total += sequences.str.count(residue).to_numpy(dtype=float) * average
+def peptide_masses(sequences: pd.Series, *, monoisotopic: bool = False) -> np.ndarray:
+    """Masses in Da of many sequences at once, by residue counts; average unless asked otherwise."""
+    index = 0 if monoisotopic else 1
+    total = np.full(len(sequences), WATER_MASS[index])
+    for residue, masses in RESIDUE_MASS.items():
+        total += sequences.str.count(residue).to_numpy(dtype=float) * masses[index]
     return total
 
 

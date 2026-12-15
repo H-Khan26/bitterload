@@ -1,0 +1,148 @@
+# The measured potato peptidome: twelve MaxQuant samples of PXD034139 as the Phase 3 target.
+#
+# Source: Gregersen Echers et al., Targeted hydrolysis of native potato protein, Food
+# Hydrocolloids 137 (2023) 108299, doi 10.1016/j.foodhyd.2022.108299 (CC BY 4.0). Data:
+# PRIDE PXD034139, peptides.txt and PXD034139_community_annotated.sdrf.tsv, pinned in
+# configs/datasets.toml.
+#
+# Substrate: the potato protein isolate of KMC AmbA (Brande, Denmark), 87% protein by Kjeldahl-N
+# and Dumas, cold-extracted and native as supplied (section 2). These twelve hydrolysates come
+# from method B (section 2.2): a 10% (w/v) solution heated to 90 C for 30 min to inactivate the
+# tuber protease inhibitors, diluted to 4.35% (w/v) protein, pH set to 8.0 and left to fall
+# freely, one protease added at an enzyme-to-substrate ratio of 0.1, 1 or 3%, 50 C for 2 h, then
+# pH 7.0, 90 C for 15 min to inactivate, centrifuged and the supernatant freeze-dried. Method A
+# (no heat denaturation, E/S 0.1, 0.5 and 1%) was also run but its hydrolysates were not analysed
+# by LC-MS/MS and are not in this dataset.
+#
+# Composition of the isolate: no class composition is reported for this batch. The same isolate
+# (KMC-Food) was measured in Garcia-Moreno et al. 2020, Sci. Rep. 10:690, Table 3, and those
+# shares are what configs/substrates/potato.toml uses.
+name = "pxd034139"
+substrate = "potato"
+raw_dataset = "pxd034139"
+peptides_file = "peptides.txt"
+sdrf_file = "sdrf.tsv"
+
+# ---- Degree of hydrolysis --------------------------------------------------------------------
+# DH per sample is Table 2 of the paper, read against enzyme and E/S ratio. The sample names in
+# peptides.txt carry the E/S ratio as 01, 1 and 3 and the SDRF maps every assay name to its
+# "E/S 0.1% / 1% / 3%" source name and factor value, so the dose of each column is stated, not
+# inferred. What stays ASSUMED is only that the LC-MS/MS run of a given enzyme and dose is the
+# same hydrolysate batch whose DH Table 2 reports (the paper states one hydrolysate per
+# condition, and the SDRF gives one biological and one technical replicate each).
+[dh]
+method = "free alpha-amino nitrogen (FAN), PFAN-25 kit, glycine standard, A530"
+formula = "DH% = (AN_i - AN_0) / (AN_tot - AN_0) * 100, AN_0 the untreated substrate"
+h_tot_convention = "AN_tot is measured on the same material after 6 M HCl, 110 C, 24 h, from duplicate amino acid analysis: the denominator is the substrate's own total alpha-amino nitrogen, not a tabulated h_tot"
+h_tot_mmol_per_g = 9.008
+h_tot_source = "assumed: no h_tot is printed. Complete acid hydrolysis frees one alpha-amino group per residue, so the denominator is residues per gram, 9.056 mmol/g for configs/substrates/potato.toml; the value here is that substrate's peptide bonds per gram, 0.5% lower, which is the quantity the engine cleaves (analysis/phase3/substrate_h_tot.py)"
+replicates = 3
+source = "Gregersen Echers et al. 2023, sections 2.3 and 3.2, Table 2"
+
+# ---- MaxQuant search -------------------------------------------------------------------------
+# Section 2.8 and the SDRF. The search space, not the detectable range: see [detectable].
+[search]
+software = "MaxQuant 1.6.10.43"
+enzyme_setting = "unspecific"
+min_length = 3
+max_length = 65
+fdr = 0.05
+fdr_levels = "peptide and protein"
+database = "UniProt Solanum tuberosum (tax 4113), manually curated to drop redundant fragments"
+fixed_modifications = "Carbamidomethyl (C)"
+variable_modifications = "Oxidation (M), Acetyl (protein N-term)"
+instrument = "Q Exactive HF, DDA top-20, MS1 200-3000 m/z"
+precursor_tolerance_ppm = 4.5
+fragment_tolerance_ppm = 20.0
+quantification = "MS1 intensity per sample (the Intensity <sample> columns); LFQ columns exist but are empty"
+controls = "none in peptides.txt: all twelve columns are hydrolysates. The unhydrolysed isolate and the no-protease process control were run on SDS-PAGE only (Fig. 3), not by LC-MS/MS"
+source = "Gregersen Echers et al. 2023, section 2.8; data/raw/pxd034139/sdrf.tsv"
+
+# ---- Detectable range --------------------------------------------------------------------------
+# Measured, not assumed: the limits are the smallest and largest identified peptide over the
+# twelve samples, with the per-sample ranges in the descriptive summary. `bitterload peptidome
+# build` recomputes them and fails if the data no longer match. The planning assumption "seven
+# residues and longer" holds as a floor and is a property of the data, not of the search: the
+# search allowed three residues and nothing below seven was identified.
+[detectable]
+min_length = 7
+max_length = 49
+min_mass_da = 535.2238
+max_mass_da = 4596.2350
+basis = "range of identified peptides in PXD034139 after reverse and contaminant removal; masses are monoisotopic, as MaxQuant reports them"
+
+# ---- Samples -----------------------------------------------------------------------------------
+# sample is the suffix of the Intensity column in peptides.txt (Flavourzyme is spelled
+# "Flavorzyme" there). enzyme is the key in configs/enzymes.toml.
+
+[[samples]]
+sample = "Alcalase_01"
+enzyme = "alcalase"
+dose_percent = 0.1
+dh_percent = 1.2
+
+[[samples]]
+sample = "Alcalase_1"
+enzyme = "alcalase"
+dose_percent = 1.0
+dh_percent = 5.1
+
+[[samples]]
+sample = "Alcalase_3"
+enzyme = "alcalase"
+dose_percent = 3.0
+dh_percent = 6.2
+
+[[samples]]
+sample = "Flavorzyme_01"
+enzyme = "flavourzyme"
+dose_percent = 0.1
+dh_percent = 1.3
+
+[[samples]]
+sample = "Flavorzyme_1"
+enzyme = "flavourzyme"
+dose_percent = 1.0
+dh_percent = 2.7
+
+[[samples]]
+sample = "Flavorzyme_3"
+enzyme = "flavourzyme"
+dose_percent = 3.0
+dh_percent = 2.9
+
+[[samples]]
+sample = "Neutrase_01"
+enzyme = "neutrase"
+dose_percent = 0.1
+dh_percent = 2.7
+
+[[samples]]
+sample = "Neutrase_1"
+enzyme = "neutrase"
+dose_percent = 1.0
+dh_percent = 5.4
+
+[[samples]]
+sample = "Neutrase_3"
+enzyme = "neutrase"
+dose_percent = 3.0
+dh_percent = 10.8
+
+[[samples]]
+sample = "Trypsin_01"
+enzyme = "trypsin"
+dose_percent = 0.1
+dh_percent = 1.4
+
+[[samples]]
+sample = "Trypsin_1"
+enzyme = "trypsin"
+dose_percent = 1.0
+dh_percent = 2.9
+
+[[samples]]
+sample = "Trypsin_3"
+enzyme = "trypsin"
+dose_percent = 3.0
+dh_percent = 5.4

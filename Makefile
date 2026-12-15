@@ -1,4 +1,4 @@
-.PHONY: help setup fetch substrates skeleton check lint format typecheck clean
+.PHONY: help setup fetch substrates peptidomes skeleton check lint format typecheck clean
 
 # Optional stacks to install with `make setup`, e.g. EXTRAS="--extra plm --extra chem"
 EXTRAS ?=
@@ -13,8 +13,13 @@ setup:            ## install the locked Python env and pre-commit hooks
 fetch:            ## download every open dataset in configs/datasets.toml and verify checksums
 	uv run bitterload data fetch
 
-substrates:       ## build pea, soy and lupin mature chains from UniProt into data/processed/substrates/
-	uv run bitterload substrate build pea soy lupin
+substrates:       ## build every substrate's mature chains from UniProt into data/processed/substrates/
+	uv run bitterload substrate build pea soy lupin potato patatin \
+		alpha-lactalbumin beta-casein beta-lactoglobulin whey whey-wpc80
+
+peptidomes:       ## build the measured peptidome tables and their descriptive summary
+	uv run bitterload peptidome build
+	uv run bitterload peptidome summary
 
 skeleton:         ## exploratory Phase 1 run: corpus treatments to baselines, scored on the development study
 	uv run bitterload skeleton

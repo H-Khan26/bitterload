@@ -97,6 +97,23 @@ def names() -> list[str]:
     return sorted(path.stem for path in CONFIG_DIR.glob("*.toml"))
 
 
+def mass_shares(name: str) -> dict[str, float] | None:
+    """Mass share of each parent protein as the config fixes it, or None when it fixes none.
+
+    A config either gives mass_share for every protein or for none; a partial table is an error.
+    Shares are mass fractions of substrate protein and need not sum to exactly one:
+    mixture.normalised rescales them.
+    """
+    proteins = load_config(name)["proteins"]
+    shares = {p["accession"]: float(p["mass_share"]) for p in proteins if "mass_share" in p}
+    if not shares:
+        return None
+    if len(shares) != len(proteins):
+        missing = [p["accession"] for p in proteins if "mass_share" not in p]
+        raise ValueError(f"{name}: mass_share is missing for {missing}")
+    return shares
+
+
 def source_files(name: str) -> list[Path]:
     """The cached UniProt entries a substrate is built from, for run records."""
     return [CACHE / f"{protein['accession']}.json" for protein in load_config(name)["proteins"]]

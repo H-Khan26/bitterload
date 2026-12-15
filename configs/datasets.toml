@@ -102,6 +102,54 @@ files = [
     { name = "sdrf.tsv", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/PXD034139_community_annotated.sdrf.tsv", sha256 = "7aec4dd3f12a3b27fd36d4fee0c3cd7d63d7dcaa10d2b0c6392056f73ac17673" },
 ]
 
+[datasets.uniprot]
+title = "UniProt entries behind the Phase 3 substrates: potato, patatin and the bovine dairy proteins"
+access = "open"
+licence = "CC BY 4.0 (UniProt)"
+source = "UniProtKB REST API, entry versions as commented below; substrate.py caches them under data/raw/uniprot/ and pins each sequence by its md5 in configs/substrates/*.toml"
+used_in = ["phase-3"]
+# The sha256 is of the JSON as served on 2026-12-15. A new UniProt release rewrites the file and
+# the checksum goes to "mismatch" even when the sequence is unchanged; the sequence_md5 pin in
+# each substrate config is what guards the build. The entries of the pea, soy and lupin
+# substrates are fetched by the same code path but were never registered.
+files = [
+    { name = "A0A097H120.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H120.json", sha256 = "cac3980903af5b820ccf8f66631aaff2e2d5f9a99a0a53487c93f6dcac5bc9be" },  # entry version 20
+    { name = "A0A097H127.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H127.json", sha256 = "398ed79d0490aad67165f6d986e96e248c69396ef5a19d2ed5ac82db35e005d3" },  # entry version 32
+    { name = "A0A097H141.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H141.json", sha256 = "0179981dde81bc341d7dd62d721b5d827904dc5854389b6dc8e66782a88eff60" },  # entry version 28
+    { name = "A0A097H158.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H158.json", sha256 = "33674bf2d8d23b67646e9d79c015518135f62b27fd2b5024bae5eb8e0f948adf" },  # entry version 28
+    { name = "M1AMY4.json", url = "https://rest.uniprot.org/uniprotkb/M1AMY4.json", sha256 = "709fea3406f98bbbc145f01751f0d9e916bef18c4e49580a023d3b734f6a5ed2" },  # entry version 45
+    { name = "M1AMZ1.json", url = "https://rest.uniprot.org/uniprotkb/M1AMZ1.json", sha256 = "3c6e6a04d46bc0355acef389af1cbcdd0a2cfa09098501a259cb59812abbe0b6" },  # entry version 46
+    { name = "M1AN26.json", url = "https://rest.uniprot.org/uniprotkb/M1AN26.json", sha256 = "49f6396c35695e3c2fdc19facad2139898ad3e9773129774134550af3dd8ecb4" },  # entry version 49
+    { name = "O24379.json", url = "https://rest.uniprot.org/uniprotkb/O24379.json", sha256 = "c40a235767867739068792b737f10ddf575379d5338dbf65312268f6dfffdea0" },  # entry version 132
+    { name = "P00711.json", url = "https://rest.uniprot.org/uniprotkb/P00711.json", sha256 = "581226fe039bd716655e2e398c99f71bc8bf19752feae8b7f5f013f18875d07e" },  # entry version 194
+    { name = "P01075.json", url = "https://rest.uniprot.org/uniprotkb/P01075.json", sha256 = "55c430ede55109d5065ad165bab2c149a325e9da5c8d202befd7e424263ac839" },  # entry version 118
+    { name = "P02666.json", url = "https://rest.uniprot.org/uniprotkb/P02666.json", sha256 = "9f799a352bd0587abd3d18746055a5e9cd57bceb24a30a8e7498f1c171cd5470" },  # entry version 196
+    { name = "P02668.json", url = "https://rest.uniprot.org/uniprotkb/P02668.json", sha256 = "69c4e25141d925047024fb970f39d7533c816814c6033a5a16ca6f5f4ab9c1c1" },  # entry version 176
+    { name = "P02754.json", url = "https://rest.uniprot.org/uniprotkb/P02754.json", sha256 = "ae5ca4851bfeaccc879e2951123924026382fc7d42075155ffb8b9fa420bb074" },  # entry version 201
+    { name = "P02769.json", url = "https://rest.uniprot.org/uniprotkb/P02769.json", sha256 = "ed6e3dcfdada5565dd056a35fcf2230743352c359eccf18d9846ccb0e3be17e4" },  # entry version 202
+    { name = "P17979.json", url = "https://rest.uniprot.org/uniprotkb/P17979.json", sha256 = "aa03d9ff5066b9fff3b31148acaab49456db88dcbae56da7c7c1446d4ec28349" },  # entry version 107
+    { name = "P20347.json", url = "https://rest.uniprot.org/uniprotkb/P20347.json", sha256 = "55df32713d81f4e33eb799b51f15a96c759d899ca907de8b54613b9a8411afb2" },  # entry version 125
+    { name = "P24627.json", url = "https://rest.uniprot.org/uniprotkb/P24627.json", sha256 = "d92371c268f215dedd588c8af68ba6378c3dec0bdb92d18fdba8cba917305f35" },  # entry version 221
+    { name = "P30941.json", url = "https://rest.uniprot.org/uniprotkb/P30941.json", sha256 = "830670d2a20a11a3d982a64a2f22ecf61b2d19852e3b65284385333183e40005" },  # entry version 124
+    { name = "P37831.json", url = "https://rest.uniprot.org/uniprotkb/P37831.json", sha256 = "1fa706a736c48efcc68ed2e65a6315b8a07afb339775da4049ec5d37d4562a59" },  # entry version 130
+    { name = "Q00652.json", url = "https://rest.uniprot.org/uniprotkb/Q00652.json", sha256 = "17d5361fc79d9511b932e7ff48bc725fccd57cfcdf7c11c00cc5dba07c27da94" },  # entry version 96
+    { name = "Q2MY36.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY36.json", sha256 = "a0f4343f639bea143fd45a8e33ef62e1e6c3b9c46efdebc10bd6d658d8c0b30c" },  # entry version 66
+    { name = "Q2MY44.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY44.json", sha256 = "97d76e1fe595dd366e453d0b8d54534a03f22758c719e5df74f73813a2b82178" },  # entry version 60
+    { name = "Q2MY50.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY50.json", sha256 = "966cc6498497e6b87ecb0c393fadf495a1179937dece03d1c6293613ed2700ed" },  # entry version 59
+    { name = "Q2MY54.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY54.json", sha256 = "c4083977e707aec1d4ae3abe1d07e8b604b0b7673d2d324cd8cf3cfe29b8d2c9" },  # entry version 61
+    { name = "Q2XPY0.json", url = "https://rest.uniprot.org/uniprotkb/Q2XPY0.json", sha256 = "b51441438975c14dd84e52b4cfc487e20ae76806bca4ae546b63ca0e6d20e31e" },  # entry version 53
+    { name = "Q3S474.json", url = "https://rest.uniprot.org/uniprotkb/Q3S474.json", sha256 = "a6c791e818850ba43e27b98f2f64e67646d6476db7e58708781d7e8862137066" },  # entry version 79
+    { name = "Q3S479.json", url = "https://rest.uniprot.org/uniprotkb/Q3S479.json", sha256 = "75eb2251e3c38e075000a572da723a81a59a0ee33baa1e24988b4984719215f4" },  # entry version 57
+    { name = "Q3S493.json", url = "https://rest.uniprot.org/uniprotkb/Q3S493.json", sha256 = "3918197dd83c149f2b7ef18ec7a2a47b0726687731518b20be50ed0f778cd77e" },  # entry version 52
+    { name = "Q3YJS9.json", url = "https://rest.uniprot.org/uniprotkb/Q3YJS9.json", sha256 = "d8f5f1f6a5ab1b62f41248aacb62178f1620ebbb928b6eb921dd61be3d8df2f1" },  # entry version 62
+    { name = "Q3YJT2.json", url = "https://rest.uniprot.org/uniprotkb/Q3YJT2.json", sha256 = "08357322da8784862aefa4dc9e08a611de344da5e01c67e185d6db7214b1bc8b" },  # entry version 56
+    { name = "Q3YJT3.json", url = "https://rest.uniprot.org/uniprotkb/Q3YJT3.json", sha256 = "7340080afea6a104901c9251cd69853eb63876a6540dc8c381dff14cee36a673" },  # entry version 59
+    { name = "Q41433.json", url = "https://rest.uniprot.org/uniprotkb/Q41433.json", sha256 = "1302d82fda255d291cb16a2b15e4cc219991b9242e4c6c400359d4d7494bece3" },  # entry version 98
+    { name = "Q42502.json", url = "https://rest.uniprot.org/uniprotkb/Q42502.json", sha256 = "8a03000b14dc93c0ee065b73416ef3d7e8c64bf5050883fb12fe76e0acd2cecb" },  # entry version 82
+    { name = "Q43648.json", url = "https://rest.uniprot.org/uniprotkb/Q43648.json", sha256 = "622abc804036a15c92d66f321b360a8f354232ad09afc202b699631164be7485" },  # entry version 73
+    { name = "Q6PMR6.json", url = "https://rest.uniprot.org/uniprotkb/Q6PMR6.json", sha256 = "196cd3206bbcf66a96d3e7a1b70e94939fd2f4a0e8389d95bbbbb38f47e0f5bf" },  # entry version 57
+]
+
 [datasets.merops]
 title = "MEROPS substrate cleavage collection (108,180 cleavages with P4-P4' residues)"
 access = "open"

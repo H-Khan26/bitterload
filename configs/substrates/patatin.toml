@@ -1,0 +1,62 @@
+# Purified patatin: the reference fraction of Gregersen Echers et al. 2023, Food Hydrocolloids
+# 137:108299 (Table 2 and 3), purified from the same potato protein isolate by Lihme Protein
+# Solutions through a proprietary pH-shift precipitation, about 95% protein by elemental analysis
+# with a nitrogen factor of 6.25. The planned held-out set is Alcalase on purified patatin; no
+# source for that peptidome was found while reading (see the Phase 3 report).
+#
+# The isoform composition of the purified fraction is not reported. The eight patatin isoforms of
+# configs/substrates/potato.toml are used with equal mass shares, which is ASSUMED.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "patatin"
+organism = "Solanum tuberosum"
+taxon = 4113
+mass_share_source = "assumed: equal shares over the eight patatin isoforms of the potato substrate; no isoform composition published for the purified fraction"
+mass_share_assumed = true
+
+[[proteins]]
+accession = "Q3YJT3"  # Patatin-2-Kuras 1
+class = "patatin"
+sequence_md5 = "12ED903CF47406A5EE2AF51591078A53"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q2MY44"  # Patatin-07
+class = "patatin"
+sequence_md5 = "B49F299D60CDD75F83281A12E632DFDD"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q3YJS9"  # Probable inactive patatin-3-Kuras 1
+class = "patatin"
+sequence_md5 = "E39D52FB1542BFAFE4E5F1CC8D95548C"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q2MY54"  # Patatin group J-1
+class = "patatin"
+sequence_md5 = "8CE6630DFA28880FDF7242879CBF9578"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q2MY50"  # Patatin-01
+class = "patatin"
+sequence_md5 = "CD0415F4DE830DE385B2D09F489A69DA"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q2MY36"  # Patatin-15
+class = "patatin"
+sequence_md5 = "DDC603ECE93471EE04AC70BB18C04BC6"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q42502"  # Patatin-2-Kuras 3
+class = "patatin"
+sequence_md5 = "66939880960EFD5FB4F8BA2D746E72E8"
+mass_share = 0.125
+
+[[proteins]]
+accession = "Q3YJT2"  # Patatin-2-Kuras 2
+class = "patatin"
+sequence_md5 = "59FD298CBD00DA6E336DC7B45BEB3E6F"
+mass_share = 0.125

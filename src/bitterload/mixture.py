@@ -50,3 +50,14 @@ def chain_umol_per_g(chains: list[Chain], shares: Mapping[str, float]) -> dict[s
         chain.chain_id: shares[chain.accession] / protein_mass[chain.accession] * 1e6
         for chain in chains
     }
+
+
+def h_tot_mmol_per_g(chains: list[Chain], shares: Mapping[str, float]) -> float:
+    """Peptide bonds per gram of substrate protein (mmol/g): the mixture's own h_tot.
+
+    Each chain contributes its bonds in proportion to its molar abundance in the mixture, so a
+    reported DH converts through this number (digest.cleaved_bond_fraction).
+    """
+    umol = chain_umol_per_g(chains, shares)
+    lengths = {chain.chain_id: chain.length for chain in chains}
+    return sum(value * (lengths[chain_id] - 1) for chain_id, value in umol.items()) / 1000.0

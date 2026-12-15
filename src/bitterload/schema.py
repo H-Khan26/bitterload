@@ -68,6 +68,37 @@ PEPTIDOME = Table(
     key=("substrate", "enzyme", "dh_percent", "peptide", "origin"),
 )
 
+# One row per peptide per measured sample. Mass spectrometry gives relative abundance, so this
+# table carries intensity and its share of the sample, never umol_per_g_protein.
+MEASURED_PEPTIDOME = Table(
+    "measured_peptidome",
+    (
+        Column("dataset", "str"),
+        Column("sample", "str"),
+        Column("enzyme", "str"),
+        Column("dose_percent", "float"),
+        Column("dh_percent", "float"),
+        Column("peptide", "str", peptide=True),
+        Column("length", "int"),
+        Column("mass_da", "float"),  # monoisotopic, as MaxQuant reports it
+        Column("leading_protein", "str"),  # MaxQuant leading razor protein
+        Column("protein_count", "int"),  # proteins the peptide maps to
+        Column("start", "int"),  # 1-based position in the leading protein's precursor
+        Column("end", "int"),
+        # The residues around each cut. At a protein terminus the outer residue does not exist:
+        # it is empty and the terminus is flagged instead.
+        Column("n_term_p1", "str", nullable=True),  # residue before the peptide
+        Column("n_term_p1_prime", "str"),  # first residue of the peptide
+        Column("c_term_p1", "str"),  # last residue of the peptide
+        Column("c_term_p1_prime", "str", nullable=True),  # residue after the peptide
+        Column("n_term_is_protein_terminus", "bool"),
+        Column("c_term_is_protein_terminus", "bool"),
+        Column("intensity", "float"),
+        Column("intensity_share", "float"),  # of the sample's total intensity
+    ),
+    key=("dataset", "sample", "peptide"),
+)
+
 # One row per chain per digestion condition: how reachable the DH was by specific cleavage.
 DIGEST_DIAGNOSTICS = Table(
     "digest_diagnostics",

@@ -1,0 +1,20 @@
+# Bovine beta-casein as a single-protein substrate: the mature chain, signal peptide
+# (residues 1-15 of the precursor) removed.
+#
+# Genetic variants: the UniProt canonical sequence is variant A2 (Pro at precursor position 82,
+# mature position 67). Variant A1 and variant B carry His there, and A1 differs further at
+# precursor 132, 152, 153 and 190. Commercial beta-casein is a mixture of A1 and A2 in proportions
+# the supplier does not state, and Deng (2018) names no variant, so using A2 alone is ASSUMED.
+# The phosphoserines of the mature chain (five, at mature positions 15, 17, 18, 19 and 35) are
+# not modelled: the engine works on the unmodified sequence, which changes peptide masses by
+# 80 Da per phosphate when a measured peptidome is compared.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "beta-casein"
+organism = "Bos taurus"
+taxon = 9913
+
+[[proteins]]
+accession = "P02666"  # Beta-casein: signal 1-15, mature chain 16-224
+class = "casein"
+sequence_md5 = "69D05DD92ABBB2E78756A224F7844BFB"
+mass_share = 1.0
