@@ -21,8 +21,13 @@ from bitterload import features, heads
 # better. The evaluation can supply its own without touching the heads.
 Score = Callable[[np.ndarray, np.ndarray, np.ndarray, float], float]
 
+# The ridge penalty is alpha * ||beta||^2 against a per-row log-likelihood, so alpha scales with
+# the training rows: at about 360 rows, alpha = 1 is a conventional lambda of a few hundred. A
+# 960- or 1280-wide embedding interpolates its training rows for every alpha at or below 10, where
+# the fitted sigma pins at SIGMA_BOUNDS and the held-out log-likelihood collapses. The grid
+# therefore has to reach well past 10 or the widest rungs are judged in that degenerate regime.
 RIDGE_GRID: tuple[dict[str, float], ...] = tuple(
-    {"alpha": alpha} for alpha in (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0)
+    {"alpha": alpha} for alpha in (1e-4, 1e-3, 1e-2, 1e-1, 1.0, 10.0, 1e2, 1e3, 1e4)
 )
 KERNEL_GRID: tuple[dict[str, float], ...] = tuple(
     {"alpha": alpha, "gamma_multiplier": multiplier}
