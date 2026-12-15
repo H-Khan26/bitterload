@@ -157,7 +157,8 @@ def build(name: str, *, path: Path | None = None) -> pd.DataFrame:
         rows["dh_percent"] = entry.dh_percent
         rows["intensity"] = intensity[present]
         rows["intensity_share"] = rows["intensity"] / rows["intensity"].sum()
-        frames.append(rows.sort_values("intensity", ascending=False))
+        # Peptide breaks ties so the row order is the same on every machine.
+        frames.append(rows.sort_values(["intensity", "peptide"], ascending=[False, True]))
     frame = pd.concat(frames, ignore_index=True)
     ordered = [column.name for column in schema.MEASURED_PEPTIDOME.columns]
     return schema.validate(frame[ordered], schema.MEASURED_PEPTIDOME)
