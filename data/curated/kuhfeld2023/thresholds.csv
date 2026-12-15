@@ -1,17 +1,30 @@
 # Source: Kuhfeld, Eshpari, Atamer & Dallas, Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792 (CC BY 4.0), Tables 2-6 of the compilation.
 # Transcribed from the open thesis version of the same chapter: R. Kuhfeld, Identification of Bitter Peptides in Aged Cheddar Cheese,
 # M.S. thesis, Oregon State University, 2023, https://ir.library.oregonstate.edu/downloads/ht24ws693 (PDF sha256 a5da2a78d6fe350ff3196c480be0726dd3b0ce0b3bc02407b430e5d3271ba96c),
-# printed pages 30-36, Tables 2.2 (group I, 38 rows), 2.3 (II, 70), 2.4 (III, 26), 2.5 (IV, 75) and 2.6 (V, 26); 235 rows, 226 distinct peptides.
+# printed pages 29-35 (PDF pages 39-45), Tables 2.2 (group I, 38 rows), 2.3 (II, 70), 2.4 (III, 26), 2.5 (IV, 75) and 2.6 (V, 26); 235 rows, 226 distinct peptides.
 # Units: weight_da in Da, q_value_cal_per_mol the Ney Q-value in cal/mol, printed_value as printed.
 # printed_value is umol/L in tables 2.3, 2.5 and 2.6; in table 2.4 it carries the footnote letter (d = umol/L, e = NB non-bitter, f = 15-point
 # intensity rating, not a threshold). "a-b" is a range across the cited sources, ">x" a concentration tasted without bitterness, "-" no value.
+# Ranges are not ordered low-high; in table 2.5 the first number is the first cited paper's value (PF 38000 is Shinoda 1986a's 38.0 mM)
+# and log_inv_t follows the second (IV excepted). ">x" is the solubility limit reached without a threshold (thesis section 2.4.1).
+# In references "*" marks Lemieux & Simard 1992 as secondary source, "#" and "†" the QSAR datasets of Soltani 2013 and Kim & Li-Chan 2006;
+# "#; †" values are antilogs of those log(1/T) figures (3020 = 10^-2.52 M).
 # log_inv_t is the table 2.5 log10(1/T) column, T in mol/L. Group I (table 2.2) is bitter with no quantitative value.
 # Every sequence was checked against the printed length and average mass; two source errors stand as printed: table 2.6 gives VYP as 4 residues
 # and 439 Da (both are LPPL's values; the origin IGHG (8-10) and the 3020 umol/L threshold agree with VYP in table 2.3), and table 2.6 lists LGL twice.
+# Further source errors stand as printed: table 2.3 places VYP at beta (60-62), it is beta (59-61); FPK's origin reads ALBU(246-268);
+# PPFL's 25 umol/L is not in its cited Shinoda 1986b (whose only 0.025 mM peptide is RGPPFI); DLL and ELL (table 2.6, Ohyama 1988)
+# are the branched Asp(Leu)2 and Glu(Leu)2 of Ohyama's Table I (Leu on both carboxyl groups), not the linear tripeptides.
 # EIVPNS[phos]VEQK (table 2.4) keeps its phosphoserine marker and is not a canonical sequence.
-# protein_origin is empty for all of table 2.5, which has no such column, and for ten rows whose origin cell runs over
-# several printed lines (EIVPN and PFP in 2.3, IVPN and LPPL in 2.4, LLL, ELL, KPK, FPK and LGL twice in 2.6).
-# Transcribed 2026-12-15 by layout extraction of the thesis PDF; a second reading against the article supplement is pending.
+# protein_origin is empty for all of table 2.5, which has no such column.
+# Transcribed 2026-12-15 by layout extraction of the thesis PDF.
+# second reading 2026-12-15: thesis PDF pages 39-45 viewed as rendered images, all 235 rows and every field; 235 sequences, lengths, masses,
+# Q-values and printed values match (VYP mass and length aside), 0 values corrected; 75 text fields corrected in 49 rows where wrapped cells had
+# shifted or cut source_of_peptides, primary_reference and protein_origin; casein rows match UniProt P02662/3/6/8 at the printed positions;
+# Sebald 2020 SI Table S1 (figshare 9918950, umol/L) matches 41 of its 42 peptides here, DIKQM's 60 being the low end of "60-6000";
+# Shinoda 1985/1986a/b, Otagiri 1985, Ohyama 1988 and Ishibashi 1987a/b, 1988b tables agree with the values sourced to them,
+# except GF, GY, GP and FG (Asao first), whose printed values differ from the Okai-group figures (1.2, 3.0, 6 and 6 mM).
+# The journal article was not readable (publisher returns 403 to scripted access), so thesis and article were not compared.
 sequence,group,table,protein_origin,weight_da,length_aa,q_value_cal_per_mol,printed_value,log_inv_t,source_of_peptides,primary_reference
 RPKHPIK,I,2.2,αs1: (1−7),875,7,1777,,,EDC,Lee et al. 1996
 RPKHPIKHQ,I,2.2,αs1: (1−9),1140,9,1427,,,Ch,"Broadbent et al. 1998, 2002"
@@ -44,7 +57,7 @@ APK,I,2.2,β: (103−105),314,3,1617,,,EDC,Pélissier et al. 1974; *
 TDVENLHLPLPL,I,2.2,β: (128−139),1361,12,1553,,,EDC,Visser et al. 1975; *
 QSKVLPVPQ,I,2.2,β: (167−175),995,9,1376,,,EDC,Monnet et al. 1986; *
 KAVPYPQ,I,2.2,β: (176−182),802,7,1704,,,EDC,Monnet et al. 1986; *
-PYP,I,2.2,"β: (179−181),",375,3,2703,,,EDC,Park and Lee 1993
+PYP,I,2.2,"β: (179−181), κ: (57−59)",375,3,2703,,,EDC,Park and Lee 1993
 RDMPIQAFLLY,I,2.2,β: (183−193),1367,11,1741,,,EDC,Monnet et al. 1986; *
 FLL,I,2.2,β: (190−192),392,3,2497,,,EDC,Pélissier et al. 1974; *
 YQEPVLGPVRGPFPII,I,2.2,β: (193−208),1782,16,1808,,,"Gu, EDC","Visser et al. 1975, 1983; *"
@@ -53,14 +66,14 @@ EPVLGPVRGPFPIIV,I,2.2,β: (195−209),1590,15,1856,,,EDC,Gordon and Groves 1975;
 GPFPII,I,2.2,β: (203−208),643,6,2305,,,EDC,Pélissier et al. 1974; *
 NLLRFF,II,2.3,αs1: (19−24),809,6,1810,160,,"Ca, Gu, Fr",Sebald et al. 2020
 FFVAPFPEVF,II,2.3,αs1: (23−32),1199,10,2050,150,,Ca,Sebald et al. 2020
-VAPFPEVFGKE,II,2.3,αs1: (25−35),1219,11,1568,570,,"Sebald et al. 2018, 2020",
-VFGKEKVNEL,II,2.3,αs1: (31−40),1162,10,1254,110,,"Sebald et al. 2018, 2020",
-EIVPN,II,2.3,,571,5,1564,430,,Gu,Toelstede and Hofmann 2008a
-IQKEDVPS,II,2.3,αs1: (81−88),915,8,1226,690,,"Sebald et al, 2018, 2020",
+VAPFPEVFGKE,II,2.3,αs1: (25−35),1219,11,1568,570,,"Ca, E, Gu, PR, Fr, B","Sebald et al. 2018, 2020"
+VFGKEKVNEL,II,2.3,αs1: (31−40),1162,10,1254,110,,"Ca, E, Gu, PR, Fr, B","Sebald et al. 2018, 2020"
+EIVPN,II,2.3,"αs1: (70−74, 110−114)",571,5,1564,430,,Gu,Toelstede and Hofmann 2008a
+IQKEDVPS,II,2.3,αs1: (81−88),915,8,1226,690,,"Ca, E, Gu, PR, Fr, S, Bu","Sebald et al, 2018, 2020"
 ERYLGYLEQ,II,2.3,αs1: (89−97),1170,9,1368,460,,"Gu, Fr, Bu",Sebald et al. 2020
 LLRLKK,II,2.3,αs1: (98−103),770,6,1832,190,,Fr,Sebald et al. 2020
 FALPQYLKT,II,2.3,αs2: (174−182),1080,9,1728,120,,"Ca, E, Gu, Fr",Sebald et al. 2020
-ELEEL,II,2.3,β: (2−6),632,5,1298,880,,Sebald et al. 2020,
+ELEEL,II,2.3,β: (2−6),632,5,1298,880,,"Ca, E, Gu, PR, Fr, B",Sebald et al. 2020
 SLVYPFPGPIHNS,II,2.3,β: (57−69),1428,13,1618,60,,Gu,Toelstede and Hofmann 2008a
 SLVYPFPGPIPNSL,II,2.3,β: (57−70),1501,14,1826,120,,N/A,Sebald et al. 2020
 LVYPFPGPIHN,II,2.3,β: (58−68),1254,11,1905,80,,Gu,Toelstede and Hofmann 2008a
@@ -68,19 +81,19 @@ VYPF,II,2.3,β: (59−62),525,4,2458,302,,Syn,Isibashi et al. 1987b; #; †
 VYPFPGPIPN,II,2.3,βA2:(59−68),1100,10,2065,170,,Gu,Toelstede and Hofmann 2008a
 VYP,II,2.3,β: (60−62),377,3,2393,3020,,Syn,Ishibashi et al. 1988b; #; †
 YPFPGPIPN,II,2.3,βA2:(60−68),1001,9,2107,230,,Gu,Toelstede and Hofmann 2008a
-YPF,II,2.3,"110−112,",425,3,2713,400,,Syn,Shinoda et al. 1986a; *
+YPF,II,2.3,"β: (60−62, 110−112, 204−206)",425,3,2713,400,,Syn,Shinoda et al. 1986a; *
 YPFPGPI,II,2.3,β: (60−66),790,7,2336,160,,Syn,Shinoda et al. 1986a; *
 YPFPGPIHN,II,2.3,β: (60−68),1041,9,1871,100,,Gu,Toelstede and Hofmann 2008a
 YPFPGPIHNS,II,2.3,β: (60−69),1128,10,1688,50,,Gu,Toelstede and Hofmann 2008a
 YPFPGPIPNS,II,2.3,βA2:(60−69),1088,10,1900,330,,Gu,Toelstede and Hofmann 2008a
-PFP,II,2.3,,359,3,2630,400,,Syn,Shinoda et al. 1986a
+PFP,II,2.3,"β: (61−63, 110−112, 204−206), αs1: (27−29)",359,3,2630,400,,Syn,Shinoda et al. 1986a
 PGPIP,II,2.3,β: (63−67),480,5,2166,800,,Syn,Shinoda et al. 1986a
 PFPGPI,II,2.3,β: (61−66),627,6,2247,440,,Syn,Shinoda et al. 1986a; *
 PFPGPIP,II,2.3,β: (61−67),724,7,2300,250,,Syn,Shinoda et al. 1986a; *
 PGP,II,2.3,β: (63−65),269,3,1747,9120,,Syn,Ishibashi et al. 1988b; #; †
 PIP,II,2.3,β: (65−67),325,3,2737,1400,,Syn,Shinoda et al. 1986a
-TQTPVVVPPFL,II,2.3,β: (78−88),1198,11,1707,200,,Sebald et al. 2020,
-TQTPVVVPPFLQPE,II,2.3,β: (78−91),1552,14,1561,280,,"Sebald et al. 2018, 2020",
+TQTPVVVPPFL,II,2.3,β: (78−88),1198,11,1707,200,,"Ca, E, Gu, Fr, B, Go",Sebald et al. 2020
+TQTPVVVPPFLQPE,II,2.3,β: (78−91),1552,14,1561,280,,"Ca, E, Gu, PR, Fr, S, B, Go","Sebald et al. 2018, 2020"
 VVV,II,2.3,β: (82−84),315,3,1690,4500,,Syn,Shinoda et al. 1986b; *
 VVVPP,II,2.3,β: (82−86),510,5,2062,3750,,Syn,Shinoda et al. 1986b
 VVVPPFL,II,2.3,β: (82−88),770,7,2197,140,,Syn,Shinoda et al. 1986b; *
@@ -94,25 +107,25 @@ FPK,II,2.3,β: (111−113),390,3,2257,3020,,Syn,Ishibashi et al. 1987b; #; †
 VENLHLPLPLL,II,2.3,β: (130−140),1258,11,1825,280,,"E, Fr",Sebald et al. 2020
 VENLHLPLPLLQSW,II,2.3,β: (130−143),1659,14,1644,350,,"Ca, E, PR, Fr",Sebald et al. 2020
 NLHLPLPLLQS,II,2.3,β: (132−142),1245,11,1615,180,,"E, Gu, Fr, B",Sebald et al. 2020
-LHLPLP,II,2.3,β: (133−138),689,6,2167,340,,"Sebald et al. 2018, 2020",
-LHLPLPLL,II,2.3,β: (133−140),915,8,2230,110,,"Sebald et al. 2018, 2020",
-LHLPLPLLQS,II,2.3,β: (133−142),1130,10,1778,160,,Sebald et al. 2020,
-HLPLPLLQ,II,2.3,β: (134−141),930,8,1915,440,,"Sebald et al. 2018, 2020",
-HLPLPLLQS,II,2.3,β: (134−142),1017,9,1707,160,,Sebald et al. 2020,
-LPLPLLQSW,II,2.3,β: (135−143),1066,9,1984,110,,Sebald et al. 2020,
+LHLPLP,II,2.3,β: (133−138),689,6,2167,340,,"Ca, E, Gu, PR, Fr, S, B, Go","Sebald et al. 2018, 2020"
+LHLPLPLL,II,2.3,β: (133−140),915,8,2230,110,,"Ca, E, Gu, PR, Fr, B","Sebald et al. 2018, 2020"
+LHLPLPLLQS,II,2.3,β: (133−142),1130,10,1778,160,,"Ca, E, Gu, PR, Fr, B",Sebald et al. 2020
+HLPLPLLQ,II,2.3,β: (134−141),930,8,1915,440,,"Ca, E, Gu, PR, Fr, B","Sebald et al. 2018, 2020"
+HLPLPLLQS,II,2.3,β: (134−142),1017,9,1707,160,,"Ca, E, Gu, PR, Fr, B",Sebald et al. 2020
+LPLPLLQSW,II,2.3,β: (135−143),1066,9,1984,110,,"Ca, E, Gu, PR, Fr, B",Sebald et al. 2020
 WMHQPHQPLPPTVMFPPQ,II,2.3,β: (143−160),2169,18,1623,170,,Fr,Sebald et al. 2020
 FPP,II,2.3,β: (157−159),359,3,2630,4571,,Syn,Otagiri et al. 1985; #; †
-KVLPVPQKAVPYPQ,II,2.3,β: (169−182),1564,14,1741,140,,"Sebald et al. 2018, 2020",
-VLPVPQ,II,2.3,β: (170−175),652,6,1823,310,,"Sebald et al. 2018, 2020",
+KVLPVPQKAVPYPQ,II,2.3,β: (169−182),1564,14,1741,140,,"Ca, E, Gu, PR, Fr, B","Sebald et al. 2018, 2020"
+VLPVPQ,II,2.3,β: (170−175),652,6,1823,310,,"Ca, E, Gu, PR, Fr, S, B, Go","Sebald et al. 2018, 2020"
 VLPVPQKAVPYPQ,II,2.3,β: (170−182),1436,13,1759,340,,"Ca, E, Gu, Fr, B",Sebald et al. 2020
 YQEPVLGPVRGPFPIIV,II,2.3,β: (193−209),1881,17,1801,180,,"Gu, Ch, EDC",Visser et al. 1983; Toelstede and Hofmann 2008a; *
-QEPVLGPVRGPFPII,II,2.3,β: (194−208),1619,15,1737,330,,Sebald et al. 2020,
+QEPVLGPVRGPFPII,II,2.3,β: (194−208),1619,15,1737,330,,"Ca, E, Gu, PR, Fr, S, B, Go",Sebald et al. 2020
 PVLGPV,II,2.3,β: (196−201),581,6,1840,500,,Syn,Shinoda et al. 1985
 PVLGPVRGPFPIIV,II,2.3,β: (196−209),1461,14,1949,15,,Syn,Shinoda et al. 1985
 GPVRGPFP,II,2.3,β: (199−206),826,8,1616,1180,,Gu,Toelstede and Hofmann 2008a
 VRGPFP,II,2.3,β: (201−206),672,6,1718,420,,Gu,Toelstede and Hofmann 2008a
 PVRGPFPIIV,II,2.3,β: (200−209),1094,10,2056,4,,Syn,"Shinoda et al., 1985"
-RGPFPIIV,II,2.3,β: (202−209),898,8,2031,4,,Syn,
+RGPFPIIV,II,2.3,β: (202−209),898,8,2031,4,,Syn,Minamiura et al. 1972; Shinoda et al. 1985; *
 RGP,II,2.3,β: (202−204),328,3,1117,12589,,Syn,Otagiri et al. 1985; #; †
 PFPIIV,II,2.3,β: (204−209),685,6,2587,130,,Syn,Shinoda et al. 1985
 FFSDKIAK,II,2.3,κ: (17−24),955,8,1573,570,,N/A,"Sebald et al. 2018, 2020"
@@ -121,42 +134,42 @@ YQQKPVAL,II,2.3,κ: (43−50),946,8,1454,500,,"Ca, E, PR, Fr, B","Sebald et al. 
 ARHPHPHLSFM,II,2.3,κ: (96−106),1330,11,1328,30,,"Fr, S","Sebald et al. 2018, 2020"
 AIPPKKNQDKTEIPTIN,II,2.3,κ: (107−123),1907,17,1403,280,,"Fr, B",Sebald et al. 2020
 AIPPKKNQDKTEIPTINTIASGEPT,II,2.3,κ: (107−131),2664,25,1266,290,,"Ca, Gu, Fr","Sebald et al. 2018, 2020"
-LPQE,III,2.4,αs1: (11−14),486,4,1373,600−6000d,,"Gu, EDC",
-DIKQM,III,2.4,αs1: (56−60),634,5,1242,60−6000d,,Gu,
-EIVPNS[phos]VEQK,III,2.4,αs1: (70−79),1222,10,1150,>1200d,,,
-IVPN,III,2.4,,442,4,1818,>4000d,,Gu,Toelstede & Hofmann 2008a
-SITRINK,III,2.4,β: (22−28),831,7,1234,>6000d,,,
+LPQE,III,2.4,αs1: (11−14),486,4,1373,600−6000d,,"Gu, EDC","Lee et al. 1996; Toelstede and Hofmann 2008a,b"
+DIKQM,III,2.4,αs1: (56−60),634,5,1242,60−6000d,,Gu,"Toelstede and Hofmann 2008a,b; Sebald et al. 2018, 2020"
+EIVPNS[phos]VEQK,III,2.4,αs1: (70−79),1222,10,1150,>1200d,,"E, Gu, PR, Fr","Sebald et al. 2018, 2020"
+IVPN,III,2.4,"αs1: (71−74, 111−114)",442,4,1818,>4000d,,Gu,Toelstede & Hofmann 2008a
+SITRINK,III,2.4,β: (22−28),831,7,1234,>6000d,,Gu,Toelstede & Hofmann 2008a
 QDKIHPFAQTQSLVYPFPGPIPNSLPQNIPPLTQTPVVV,III,2.4,β: (46−84),4280,39,1508,NBe,,Ch,Hamilton et al. 1974; *
 IPPL,III,2.4,β: (74−77),439,4,2658,>6000d,,Gu,Toelstede and Hofmann 2008a
 IPPLTQTPVVVPP,III,2.4,β: (74−86),1358,13,1872,>6000d,,Gu,Toelstede and Hofmann 2008b
-TPVVVPPFLQPEVM,III,2.4,β: (80−93),1553,14,1750,>1600d,,Sebald et al. 2020,
-VPPFLQPE,III,2.4,β: (84−91),926,8,1884,>1730d,,"PR, Fr, S, B,",Sebald et al. 2020
-VKEAMAPK,III,2.4,β: (98−105),873,8,1328,>1560d,,Sebald et al. 2020,
+TPVVVPPFLQPEVM,III,2.4,β: (80−93),1553,14,1750,>1600d,,"Ca, E, Gu, PR, Fr",Sebald et al. 2020
+VPPFLQPE,III,2.4,β: (84−91),926,8,1884,>1730d,,"Ca, E, Gu, PR, Fr, S, B, Go",Sebald et al. 2020
+VKEAMAPK,III,2.4,β: (98−105),873,8,1328,>1560d,,"Ca, E, Gu, PR, Fr, B",Sebald et al. 2020
 APKHKEMPFPKYPVEPF,III,2.4,β: (103−119),2043,17,1829,0.3f,,Ch,Karametsi et al. 2014
-MPFPKYPVEPF,III,2.4,β: (109−119),1352,11,2154,0.5f,,,
+MPFPKYPVEPF,III,2.4,β: (109−119),1352,11,2154,0.5f,,Ch,Karametsi et al. 2014
 EMPFPKYPVEPF,III,2.4,β: (108−119),1481,12,2020,NBe,,Ch,Karametsi et al. 2014
-LPPL,III,2.4,,439,4,2520,>6000d,,Gu,Toelstede and Hofmann 2008a
+LPPL,III,2.4,βG: (135−138),439,4,2520,>6000d,,Gu,Toelstede and Hofmann 2008a
 YQEPVLGPVRGPFP,III,2.4,β: (193−206),1556,14,1641,NBe,,Ch,Karametsi et al. 2014
-YQEPVLGPVRGPFPI,III,2.4,β: (193−207),1669,15,1730,0.5f,,,
+YQEPVLGPVRGPFPI,III,2.4,β: (193−207),1669,15,1730,0.5f,,"Ch, Gu, EDC","Karametsi et al. 2014; Visser et al. 1975, 1983; *"
 QEPVLGPVRGPFP,III,2.4,β: (194−206),1393,13,1547,NBe,,Ch,Karametsi et al. 2014
-QEPVLGPVRGPFPI,III,2.4,β: (194−207),1506,14,1649,NBe,,"Ch, EDC",
-EPVLGPVRGPFP,III,2.4,β: (195−206),1265,12,1684,NBe,,,
+QEPVLGPVRGPFPI,III,2.4,β: (194−207),1506,14,1649,NBe,,"Ch, EDC",Monnet et al. 1986; Karametsi et al. 2014; *
+EPVLGPVRGPFP,III,2.4,β: (195−206),1265,12,1684,NBe,,Ch,Karametsi et al. 2014
 PVLGPVRGPFP,III,2.4,β: (196−206),1135,11,1787,NBe,,Ch,Karametsi et al. 2014
 LGPVRGPFP,III,2.4,β: (198−206),939,9,1706,NBe,,Ch,Karametsi et al. 2014
 GPVRGPFPIIV,III,2.4,β: (199−209),1151,11,1869,4.5f,,Ch,Karametsi et al. 2014
-GPFPIIV,III,2.4,β: (203−209),742,7,2217,170−340d,,"EDC, Syn",
-NYYQQKPVA,III,2.4,κ: (41−49),1110,9,1341,>1960d,,,
-INTIASGEPT,III,2.4,κ: (122−131),1002,10,1075,>1500d,,"Sebald et al. 2018, 2020",
-LF,IV,2.5,,278,2,2535,1585,2.8,"EDC,",Belitz and Sparrer 1971; *; Asao et al. 1987;
-LW,IV,2.5,,317,2,2710,398,3.4,"Alpkase,",Guigoz and Solms 1974; Hill and Van
+GPFPIIV,III,2.4,β: (203−209),742,7,2217,170−340d,,"EDC, Syn",Pélissier et al. 1974; Hashimoto et al. 1980; *
+NYYQQKPVA,III,2.4,κ: (41−49),1110,9,1341,>1960d,,"Ca, PR, Fr",Sebald et al. 2020
+INTIASGEPT,III,2.4,κ: (122−131),1002,10,1075,>1500d,,"Ca, E, Gu, Fr, B","Sebald et al. 2018, 2020"
+LF,IV,2.5,,278,2,2535,1585,2.8,"EDC, syn",Belitz and Sparrer 1971; *; Asao et al. 1987; Ishibashi et al. 1987b; #; †
+LW,IV,2.5,,317,2,2710,398,3.4,"Alpkase, EDC, syn",Guigoz and Solms 1974; Hill and Van Leeuwen 1974; *; Asao et al. 1987; #; †
 MI,IV,2.5,,262,2,2135,420,,Gu,Toelstede and Hofmann 2008a
-YP,IV,2.5,,278,2,2745,19000–19953,1.7,Syn,Shinoda et al. 1986a; *; Ishibashi et al. 1988b;
-PF,IV,2.5,,262,2,2635,38000–7244,2.1,Syn,Shinoda et al. 1986a; Asao et al. 1987; Otagiri
-FP,IV,2.5,,262,2,2635,1500–1698,2.8,Syn,Shinoda et al. 1986a; Asao et al. 1987;
+YP,IV,2.5,,278,2,2745,19000–19953,1.7,Syn,Shinoda et al. 1986a; *; Ishibashi et al. 1988b; #; †
+PF,IV,2.5,,262,2,2635,38000–7244,2.1,Syn,Shinoda et al. 1986a; Asao et al. 1987; Otagiri et al. 1985
+FP,IV,2.5,,262,2,2635,1500–1698,2.8,Syn,Shinoda et al. 1986a; Asao et al. 1987; Ishibashi et al. 1988b
 RG,IV,2.5,,231,2,365,10000–7762,2.1,Syn,Shinoda et al. 1985; Otagiri et al. 1985: #; †
-GV,IV,2.5,,174,2,845,4500–18197,1.7,Syn,Shinoda et al. 1986b; Asao et al. 1987;
+GV,IV,2.5,,174,2,845,4500–18197,1.7,Syn,Shinoda et al. 1986b; Asao et al. 1987; Ishibashi et al. 1988a; #; †
 VV,IV,2.5,,216,2,1690,25000–19498,1.7,Syn,Shinoda et al. 1986b; *; Asao et al. 1987; #; †
-FL,IV,2.5,,278,2,2535,1500–1413,2.9,Syn,Shinoda et al. 1986b; Asao et al. 1987;
+FL,IV,2.5,,278,2,2535,1500–1413,2.9,Syn,Shinoda et al. 1986b; Asao et al. 1987; Ishibashi et al. 1987b
 II,IV,2.5,,244,2,2970,2884,2.5,Syn,Asao et al. 1987; Ishibashi et al. 1988c; #; †
 VL,IV,2.5,,230,2,2055,7762,2.1,Syn,Asao et al. 1987; Ishibashi et al. 1988a; #; †
 GP,IV,2.5,,172,2,1310,16218,1.8,Syn,Asao et al. 1987; Otagiri et al. 1985
@@ -222,24 +235,24 @@ LE,IV,2.5,,260,2,1485,3020,2.5,Syn,Ohyama et al. 1988; #; †
 GE,IV,2.5,,204,2,275,1479,2.8,Syn,Ohyama et al. 1988; #; †
 LG,IV,2.5,,188,2,1210,19498,1.7,Syn,Asao et al. 1987; Ishibashi et al. 1988c; #; †
 LL,IV,2.5,,244,2,2420,3388,2.5,Syn,Asao et al. 1987; Ishibashi et al. 1988c; #; †
-LLL,V,2.6,,358,3,2420,1202,,Syn,Ishibashi et al. 1987a; #; †
+LLL,V,2.6,"LACB (7−9, 4−6), ALBU (9−11, 10–12), LAPE: (385–387)",358,3,2420,1202,,Syn,Ishibashi et al. 1987a; #; †
 GYG,V,2.6,LALB (36−38),295,3,957,19953,,Syn,Ishibashi et al. 1987b; #; †
 YGG,V,2.6,LALB (37−39),295,3,957,2344,,Syn,Ishibashi et al. 1987b; #; †
 GGV,V,2.6,LALB (38−40),231,3,563,33113,,Syn,Ishibashi et al. 1987b; #; †
-ELL,V,2.6,,373,3,1797,398,,Syn,Ohyama et al. 1988; #; †
-KPK,V,2.6,,371,3,1873,3020,,Syn,Ishibashi et al. 1988; #; †
+ELL,V,2.6,"ALBU (176–178), LAFN: (247–249)",373,3,1797,398,,Syn,Ohyama et al. 1988; #; †
+KPK,V,2.6,"ALBU (559–561), IGHG (117-119)",371,3,1873,3020,,Syn,Ishibashi et al. 1988; #; †
 LRL,V,2.6,ALBU (370−372),401,3,1857,-,,EDC,Pélissier et al. 1974; *
-FPK,V,2.6,,390,3,2257,3020,,Syn,Ishibashi et al. 1987b; #; †
+FPK,V,2.6,"ALBU(246−268), LAPE: (261–263)",390,3,2257,3020,,Syn,Ishibashi et al. 1987b; #; †
 LPPL,V,2.6,ALBU (325−328),439,4,2520,">6,000",,Gu,Toelstede & Hofmann 2008a
 FYPE,V,2.6,IGHG (243–246),555,4,2173,-,,EDC,Belitz and Sparrer 1971; *
 APK,V,2.6,IGHG (5–7),314,3,1617,-,,EDC,Pélissier et al. 1974; *
 VVV,V,2.6,IGHG (133–135),315,3,1690,4500,,Syn,Shinoda et al. 1986b; *
 FPP,V,2.6,IGHG (114–116),359,3,2630,4571,,Syn,Otagiri et al. 1985; #; †
 VYP,V,2.6,IGHG (8–10),439,4,2520,3020,,Syn,Ishibashi et al. 1988b; #; †
-LGL,V,2.6,,301,3,1613,5012,,Syn,Ishibashi et al. 1987a; #; †
+LGL,V,2.6,"LAPE: (327–329), LAFN: (14–16)",301,3,1613,5012,,Syn,Ishibashi et al. 1987a; #; †
 GLL,V,2.6,LAPE: (515–517),301,3,1613,1479,,Syn,Ishibashi et al. 1987a; #; †
 LLG,V,2.6,LAPE: (631–633),301,3,1613,5012,,Syn,Ishibashi et al. 1987a; #; †
-LGL,V,2.6,,301,3,1613,5012,,Syn,Ishibashi et al. 1987a; #; †
+LGL,V,2.6,"LAPE: (327–329), LAFN: (14–16)",301,3,1613,5012,,Syn,Ishibashi et al. 1987a; #; †
 GLG,V,2.6,LAFN: (137–139),245,3,807,10000,,Syn,Ishibashi et al. 1987a; #; †
 PPG,V,2.6,LAFN: (311–313),269,3,1747,9120,,Syn,Ishibashi et al. 1988b; #; †
 DLL,V,2.6,LAFN: (316–318),359,3,1793,794,,Syn,Ohyama et al. 1988; #; †
