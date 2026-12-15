@@ -1,5 +1,0 @@
-peptide,reference,kind,spread_log10,values
-GE,10.1271/bbb1961.52.871,transcription difference,2.4353368721442172,"bps-dump=403,000 (-0.39); kuhfeld2023=1479 (-2.83)"
-PA,10.1021/jm00393a031,transcription difference,1.2486361520702325,"bps-dump=2,7 (-2.57); kuhfeld2023=47863 (-1.32)"
-PF,10.1271/bbb1961.50.1247,transcription difference,0.35990257748739496,bps-dump=38 (-1.42); kuhfeld2023=38000–7244 (-1.78)
-QDKIHPFAQTQSLVYPFPGPIPNSLPQNIPPLTQTPVVV,10.1080/00021369.1974.10861162,"bitter in one source, not bitter in another",,bps-dump:bitter; kuhfeld2023:not bitter

@@ -9,6 +9,8 @@
 # Every sequence was checked against the printed length and average mass; two source errors stand as printed: table 2.6 gives VYP as 4 residues
 # and 439 Da (both are LPPL's values; the origin IGHG (8-10) and the 3020 umol/L threshold agree with VYP in table 2.3), and table 2.6 lists LGL twice.
 # EIVPNS[phos]VEQK (table 2.4) keeps its phosphoserine marker and is not a canonical sequence.
+# protein_origin is empty for all of table 2.5, which has no such column, and for ten rows whose origin cell runs over
+# several printed lines (EIVPN and PFP in 2.3, IVPN and LPPL in 2.4, LLL, ELL, KPK, FPK and LGL twice in 2.6).
 # Transcribed 2026-12-15 by layout extraction of the thesis PDF; a second reading against the article supplement is pending.
 sequence,group,table,protein_origin,weight_da,length_aa,q_value_cal_per_mol,printed_value,log_inv_t,source_of_peptides,primary_reference
 RPKHPIK,I,2.2,αs1: (1−7),875,7,1777,,,EDC,Lee et al. 1996
