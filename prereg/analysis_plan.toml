@@ -20,7 +20,8 @@ development_studies = ["meinlschmidt2016", "sun2022"]  # never enter the confirm
 [unit_of_analysis]
 unit = "enzyme preparation within study"
 time_series_rule = "the longest hydrolysis time reported for each enzyme"
-dh_input = "each treatment's reported DH, converted to a bond fraction with the study's own h_tot"
+dh_input = "each treatment's reported DH, converted to a bond fraction with the study's own h_tot; where a study states none, the value of its cited method for the substrate, marked assumed in configs/skeleton.toml"
+matched_dh_rule = "a study that hydrolyses every enzyme to the same set of target DH levels contributes one within-study correlation per DH level, averaged over levels; enzyme labels are permuted once and applied to every level; DH is constant within a level, so the partial correlation there is the plain Spearman correlation"
 reference_rows = "untreated isolate is excluded from rank statistics and kept as the baseline of the native-compound term"
 
 [objective]
@@ -40,6 +41,7 @@ alpha_one_sided = 0.025
 # predictions correlate 0.95 with DH (analysis/design/partial_spearman_size.py).
 size_calibration = "set in phase 4: the rejection threshold is lowered until the simulated size of the pooled test, at the confirmatory study sizes and with predictions correlated 0.95 with DH, is at most alpha_one_sided"
 estimate = "Fisher-z random effects with Hartung-Knapp-Sidik-Jonkman interval"
+sensitivity = "the pooled statistic is recomputed leaving each confirmatory study out in turn"
 underpowered_rule = "below min_studies the pooled statistic is reported as an estimate with its interval and no pass or fail is claimed"
 
 [comparators]

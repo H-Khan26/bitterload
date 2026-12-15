@@ -12,12 +12,13 @@ seed = 0
 "lupin protein isolate" = "lupin"
 
 # h_tot (mmol/g) behind each study's reported DH, as studies.csv dh_method_detail states it.
-# Studies without a stated value are skipped.
+# Studies without a value here are skipped. A value the paper does not state is marked assumed.
 [h_tot]
 meinlschmidt2016 = 7.8  # "OPA (serine standard, htot 7.8)"
 schlegel2019 = 7.8  # "OPA (serine standard, htot 7.8 soy factor)"
 garcia-arteaga2020 = 8.0  # "htot 8.0, alpha 1.0, beta 4.0, general values for unexamined raw material"
 garcia-arteaga2022 = 8.0  # "OPA (serine, htot 8.0, alpha 1.0, beta 4.0)"
+yolandani2024 = 7.8  # assumed: htot not stated; soy value of the cited method (Adler-Nissen 1986)
 
 # Protein as tasted: percent_w_w x 10 g/L (density 1 kg/L) x protein_fraction, the share of
 # protein in the tasted powder. protein_fraction is 1.0 where the study states none.
@@ -35,3 +36,8 @@ source = "studies.csv sensory_method: 1% w/w; no protein content stated"
 percent_w_w = 2.0
 protein_fraction = 0.839
 source = "studies.csv sensory_method: 2% w/w in tap water pH 7.0; protein 83.9 +/- 0.6% of PPI in Table A-1 of data/raw/garcia-arteaga2020/Datasets_14022020.pdf (basis not printed; hydrolysates 83.3-84.5%)"
+
+[tasting.yolandani2024]
+percent_w_w = 12.0
+protein_fraction = 0.862
+source = "assumed: tasting concentration not stated; hydrolysate taken as tasted at its 12% w/v hydrolysis concentration; protein 86.20% of SPI (Section 2.1)"
