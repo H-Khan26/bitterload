@@ -1,0 +1,5 @@
+peptide,stratum,n_laboratories,sd_log10,range_log10,laboratories,values_log10,references,unverified
+HLPLPLLQ,8+,2,0.0,0.0,hofmann okai,hofmann=-3.36; okai=-3.36,10.1021/acs.jafc.8b04479 10.1271/bbb1961.51.2103,
+IQKEDVPS,8+,2,0.0,0.0,hofmann okai,hofmann=-3.16; okai=-3.16,10.1021/acs.jafc.8b04479 10.1271/bbb1961.51.2103,
+LHLPLPLL,8+,2,0.0,0.0,hofmann okai,hofmann=-3.96; okai=-3.96,10.1021/acs.jafc.8b04479 10.1271/bbb1961.51.2103,
+RGPFPIIV,8+,2,0.0,0.0,lab:10.1271/bbb1961.36.588 okai,lab:10.1271/bbb1961.36.588=-5.40; okai=-5.40,10.1246/bcsj.57.819 10.1271/bbb1961.36.588,

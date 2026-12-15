@@ -8,6 +8,7 @@ three definitions of identity.
 
 from __future__ import annotations
 
+import json
 import re
 
 import pandas as pd
@@ -223,6 +224,24 @@ def main() -> None:
     )
     print(f"  no threshold on record: {labels.residues_without_a_threshold(amino_acids)}")
     assert not set(amino_acids["residue"]) & set(pooled["peptide"]), "a residue reached the pool"
+
+    print("\n== built tables against the latest committed run record")
+    runs = sorted((paths.RESULTS / "phase2" / "labels").glob("*/run.json"))
+    record = json.loads(runs[-1].read_text()) if runs else {}
+    committed = json.loads((runs[-1].parent / "summary.json").read_text())["tables"] if runs else {}
+    built_now = labels.table_digests()
+    drift = {
+        name: (digest, built_now.get(name))
+        for name, digest in committed.items()
+        if built_now.get(name) != digest
+    }
+    print(
+        f"  run {runs[-1].parent.name if runs else '-'} at commit {record.get('git_sha', '-')[:7]}"
+    )
+    for name, (was, now) in drift.items():
+        print(f"  DRIFT {name}: committed {was[:16]}, built {now[:16] if now else 'missing'}")
+    assert not drift, f"built tables differ from the committed run record: {sorted(drift)}"
+    print(f"  {len(committed)} tables match the committed digests")
 
     print("\n== files on disk")
     for name, digest in labels.table_digests().items():

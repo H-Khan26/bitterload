@@ -1,7 +1,0 @@
-design,peptides,flagged,share,share_2,flagged_2,share_3,flagged_3,share_4-7,flagged_4-7,share_8+,flagged_8+
-leave_study_out,366,203,0.5546,0.4731,44,0.2967,27,0.6075,65,0.8933,67
-leave_laboratory_out,366,161,0.4399,0.3548,33,0.1758,16,0.4579,49,0.84,63
-plant_holdout,366,45,0.123,0.1398,13,0.022,2,0.1215,13,0.2267,17
-plant_holdout_strict,366,11,0.0301,0.043,4,0.022,2,0.0467,5,0.0,0
-kmer,366,0,0.0,0.0,0,0.0,0,0.0,0,0.0,0
-identity_cluster,366,273,0.7459,0.7097,66,0.6374,58,0.729,78,0.9467,71

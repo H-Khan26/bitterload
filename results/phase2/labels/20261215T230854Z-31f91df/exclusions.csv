@@ -22,6 +22,7 @@ bps-dump,EIVPNS[phos]VEQK,modified residue: phosphoserine,not bitter
 bps-dump,F,"free amino acid, not a peptide",bitter
 bps-dump,FALPQYL,listed as not tested,not tested
 bps-dump,FFVAPFPEVFGKE,listed as not tested,not tested
+bps-dump,FY,"bad value: 102 mmol/L is 1000x WF's 0,102; Wieser 1976 via two compilations gives 0.74 mM",bitter
 bps-dump,G,"free amino acid, not a peptide",not bitter
 bps-dump,G-Nle,non-protein amino acid,bitter
 bps-dump,G-Nle-Nle,non-protein amino acid,bitter
@@ -30,6 +31,8 @@ bps-dump,G-Nva-Nva,non-protein amino acid,bitter
 bps-dump,G-Orn,non-protein amino acid,not bitter
 bps-dump,G-Î³-DG,non-canonical residues,not bitter
 bps-dump,G-Î³-EG,non-canonical residues,bitter
+bps-dump,GE,"bad value: 403 mmol/L is 1000x WL's 0,403; Ohyama 1988 Table I gives 1.5 mM",bitter
+bps-dump,GF,"bad value: 519 mmol/L is 1000x WP's 0,519; Otagiri 1985 and Ishibashi 1987b give 1.2 mM, Wieser 1976 15-17 mM",bitter
 bps-dump,H,"free amino acid, not a peptide",bitter
 bps-dump,I,"free amino acid, not a peptide",bitter
 bps-dump,K,"free amino acid, not a peptide",bitter
@@ -226,4 +229,9 @@ bps-dump,Î³-EVG,non-canonical residues,not bitter
 bps-dump,Î³-EVL,non-canonical residues,not bitter
 bps-dump,Î³-EW,non-canonical residues,not bitter
 bps-dump,Î³-EY,non-canonical residues,bitter
+kuhfeld2023,DLL,"branched Asp(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",bitter
 kuhfeld2023,EIVPNS[phos]VEQK,modified residue: phosphoserine,group III
+kuhfeld2023,ELL,"branched Glu(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",bitter
+kuhfeld2023,PPFL,"25 umol/L is not in its cited Shinoda 1986b, whose only 0.025 mM value is RGPPFI's; it sits 2 log below similar tetrapeptides",bitter
+xu-chung2019,DLL,"branched Asp(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",bitter
+xu-chung2019,ELL,"branched Glu(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",bitter

@@ -28,6 +28,40 @@ BPS = ("bps-dump", "BPS_20AUG_all.csv")
 CURATED_SOURCES = ("xu-chung2019", "rohrl2026", "kuhfeld2023")
 LICENCE_TIER = {"bps-dump": "B", "xu-chung2019": "A", "rohrl2026": "A", "kuhfeld2023": "A"}
 COPY_TOLERANCE = 0.3  # log10 units two copies of one measurement may differ by before it counts
+
+# BPS rows whose own figure is wrong, keyed by (sequence, printed figure). Their digits are a
+# thousand times the BPS rows WF 0,102, WL 0,403 and WP 0,519, and the primary papers disagree.
+BAD_VALUES = {
+    ("FY", "102,000"): "bad value: 102 mmol/L is 1000x WF's 0,102; Wieser 1976 via two "
+    "compilations gives 0.74 mM",
+    (
+        "GE",
+        "403,000",
+    ): "bad value: 403 mmol/L is 1000x WL's 0,403; Ohyama 1988 Table I gives 1.5 mM",
+    ("GF", "519,000"): "bad value: 519 mmol/L is 1000x WP's 0,519; Otagiri 1985 and Ishibashi "
+    "1987b give 1.2 mM, Wieser 1976 15-17 mM",
+}
+
+# Listed entries that are not what their sequence says, or whose value is not in its source,
+# keyed by (source, sequence).
+WRONG_ENTRIES = {
+    ("kuhfeld2023", "DLL"): "branched Asp(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+    ("kuhfeld2023", "ELL"): "branched Glu(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+    ("xu-chung2019", "DLL"): "branched Asp(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+    ("xu-chung2019", "ELL"): "branched Glu(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+    ("kuhfeld2023", "PPFL"): "25 umol/L is not in its cited Shinoda 1986b, whose only 0.025 mM "
+    "value is RGPPFI's; it sits 2 log below similar tetrapeptides",
+}
+
+# Ney 1971, "Voraussage der Bitterkeit von Peptiden aus deren Aminosaeurezusammensetzung", is
+# a prediction paper: a value BPS credits to it has an unknown source and stays a label only.
+NEY_1971 = "10.1007/BF01879606"
+UNKNOWN_SOURCE = "unknown: credited to Ney 1971, a prediction paper"
+
+# Cheese-table rows that print fewer numbers than they cite papers but whose value for one
+# laboratory is known from that laboratory's own paper: DIKQM's 60 umol/L is Sebald 2020's
+# supplement Table S1.
+KNOWN_RANGE_ENDS = {"DIKQM": (60.0, "Sebald et al. 2020")}
 MAX_TASTED_MMOL = 100.0  # above this a "tasted up to" figure is not a concentration in mmol/L
 
 # BPS names a food in three free-text columns; this maps the finest one to the schema vocabulary.
@@ -40,7 +74,7 @@ FOOD_SOURCE = {
     "maize": ("cereal", True),
     "rice": ("cereal", True),
     "cocoa beans": ("other", True),
-    "papain": ("other", True),
+    "papain": ("unspecified", False),  # an enzyme, not a food: the substrate is not named
     "mushroom": ("other", False),
     "yeast extract": ("other", False),
     "fish-derived food": ("other", False),
@@ -144,25 +178,37 @@ COMPILATIONS = (
     # values sit within 0.03 log of Wieser & Belitz for 20 dipeptides, which is a copy, not a
     # repeat. Both compilations that carry these numbers trace back to it.
     "10.1021/jm00393a031",
+    NEY_1971,
+    UNKNOWN_SOURCE,
 )
+
+# References a noise pair may rest on without its value being traceable to the paper itself.
+# BPS and the cheese table map "Guigoz and Solms 1974" to their 1976 review in Chemical Senses;
+# Crossref holds no 1974 paper by them, and the cheese table's LW figure is the antilog of a
+# QSAR dataset's log(1/T), so the pair it forms is reported as unverified.
+UNVERIFIED_REFERENCES = {
+    "10.1093/chemse/2.1.71": "Guigoz and Solms 1974 is mapped to their 1976 review; the 1974 "
+    "paper is not in Crossref and the value is not traced to it",
+}
 
 # Which laboratory stands behind a reference. Papers from one group are not independent repeats:
 # Sebald 2018 and Sebald 2020 publish the same panel's thresholds twice, and the Okai group in
 # Hiroshima produced most of the 1983-1988 synthetic-peptide series. A reference that is not
 # listed is its own laboratory.
 LAB_BY_REFERENCE = {
-    "10.1007/BF01879606": "ney",
     "10.1021/jm00393a031": "fujita",  # Asao, Iwamura, Akamatsu & Fujita
-    "10.1007/BF01106329": "belitz",  # Wieser & Belitz, Munich
+    # Wieser & Belitz, Bumberger & Belitz and the DFLC in-house data are one Garching laboratory.
+    "10.1007/BF01106329": "belitz",
     "10.1007/BF01135779": "belitz",
     "10.5555/19720490434": "belitz",  # Belitz & Sparrer
+    "10.1007/bf01202693": "belitz",  # Bumberger & Belitz 1993
+    "in-house:dflc-1995": "belitz",  # Bumberger 1995, Deutsche Forschungsanstalt, Garching
     "10.1093/chemse/2.1.71": "solms",  # Guigoz & Solms, Nestle
     "10.1002/jsfa.7058": "liu",
     "10.1021/jf7036664": "kim",
     "10.1111/j.1365-2621.2003.tb07039.x": "kim",
     "10.1021/jf5020654": "peterson",
     "10.1080/00021369.1974.10861162": "hamilton",
-    "in-house:dflc-1995": "dflc",  # Bumberger, Deutsche Forschungsanstalt fuer Lebensmittelchemie
     "in-house:bps-project": "bps-project",
     "10.1021/acs.jafc.5c10819": "tum-dawid",  # Rohrl et al., potato hydrolysate
     **{
@@ -295,6 +341,15 @@ def _number(text: str) -> float | None:
     if len(numbers) == 1:
         return numbers[0]
     return math.exp(sum(math.log(n) for n in numbers if n > 0) / len([n for n in numbers if n > 0]))
+
+
+def _tested_up_to(text: str) -> float | None:
+    """The concentration a '>x' cell says was tasted without bitterness, in its printed unit.
+
+    Only the number after '>' counts: "no or >4 (solubility max. in H2O pH 5.7)" is 4.
+    """
+    match = re.search(r">\s*(\d[\d.,]*)", text)
+    return _number(match.group(1).rstrip(".,")) if match else None
 
 
 def _log10_m(mmol_per_l: float) -> float:
@@ -437,6 +492,13 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
         dois = [_doi_id(row[f"doi{i}"]) for i in range(1, 9) if row[f"doi{i}"].strip()]
         reference = dois[0] if dois else ""
         threshold = _number(row["BTT [mmol/L]"])
+        bad = BAD_VALUES.get((sequence, row["BTT [mmol/L]"].strip()))
+        if bad:
+            # The row's own figure is dropped; values its notes credit to other papers stay.
+            exclusions.append(
+                {"source": "bps-dump", "entry": sequence, "reason": bad, "taste": quality}
+            )
+            threshold = None
         citations = re.sub(r"\s+", " ", row["References (red=not found)"]).strip()
         stated: list[tuple[tuple[str, str], str, float]] = []
         for citation, note in _alternatives(citations):
@@ -454,7 +516,7 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
             elif any(ids[0] == reference for ids, _, _ in stated):
                 reference, attribution = "", "unknown: the first DOI's note states another value"
         tasted = row["Taste threshold [mmol/L]"].strip()
-        censored = _number(tasted) if ">" in tasted else None
+        censored = _tested_up_to(tasted)
         # BPS heads this column mmol/L but copies the cheese studies' umol/L figures into it:
         # ">1960" for NYYQQKPVA is the 1960 umol/L the compilation prints. Nothing in these
         # studies was tasted above MAX_TASTED_MMOL, so a larger figure is read as umol/L.
@@ -494,7 +556,8 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
                 if part
             ),
         }
-        records.append(base)
+        if not bad:
+            records.append(base)
         # A bracketed number beside a citation is that paper's own value for the same peptide.
         for (identifier, printed), note, value in stated:
             if base["log10_threshold_m"] is not None and identifier == reference:
@@ -579,27 +642,44 @@ def rohrl_records() -> list[dict[str, object]]:
     return records
 
 
-def _kuhfeld_value(printed: str) -> tuple[float | None, float | None, bool, str]:
-    """(threshold mmol/L, concentration tasted mmol/L, bitter, value kind) for a printed cell."""
+def _kuhfeld_value(printed: str) -> tuple[list[float], float | None, bool, str]:
+    """(thresholds in mmol/L as printed, concentration tasted mmol/L, bitter, value kind).
+
+    A range is returned as its printed numbers in printed order: the compilation's ranges span
+    sources and are not ordered low to high, so they are never averaged here.
+    """
     text = printed.strip()
     if not text or text == "-":
-        return None, None, True, "class only"
+        return [], None, True, "class only"
     if text.endswith("e") or text.upper().startswith("NB"):
-        return None, None, False, "non-bitter, no concentration stated"
+        return [], None, False, "non-bitter, no concentration stated"
     if text.endswith("f"):
-        return None, None, True, "intensity rating, not a threshold"
-    censored = ">" in text
-    numbers = [float(n.replace(",", "")) for n in re.findall(r"[\d,]+\.?\d*", text)]
+        return [], None, True, "intensity rating, not a threshold"
+    numbers = [float(n.replace(",", "")) / 1000.0 for n in re.findall(r"\d[\d,]*\.?\d*", text)]
     if not numbers:
-        return None, None, True, "class only"
-    geometric = math.exp(sum(math.log(n) for n in numbers) / len(numbers))
-    micromolar = numbers[0] if len(numbers) == 1 else geometric
-    if censored:
-        return None, micromolar / 1000.0, False, "censored"
-    kind = "exact" if len(numbers) == 1 else "mean of the printed range"
-    if text.endswith("d") and len(numbers) > 1:
-        kind = "mean of the printed range, group III"
-    return micromolar / 1000.0, None, True, kind
+        return [], None, True, "class only"
+    if ">" in text:
+        return [], numbers[0], False, "censored"
+    return numbers, None, True, "exact" if len(numbers) == 1 else "range"
+
+
+def cited_papers(text: str) -> list[str]:
+    """The papers a cheese-table reference cell cites, one 'Author year' each, in order.
+
+    "*", "#" and "dagger" mark secondary and QSAR sources and are not papers of their own;
+    "Toelstede and Hofmann 2008a,b" is two papers, as is "Sebald et al. 2018, 2020".
+    """
+    papers = []
+    for part in re.split(r"[;|]", text):
+        cleaned = re.sub("[*#†]", "", part).strip(" :,")
+        match = re.match(r"^(.*?)(\d{4}.*)$", cleaned)
+        if not match:
+            continue
+        author, years, year = match.group(1).strip().rstrip(","), match.group(2), ""
+        for token in re.findall(r"\d{4}[a-c]?|\b[a-c]\b", years):
+            year = token[:4] if token[0].isdigit() else year
+            papers.append(f"{author} {token if token[0].isdigit() else year + token}")
+    return papers
 
 
 def kuhfeld_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
@@ -621,33 +701,56 @@ def kuhfeld_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
                 }
             )
             continue
-        citation = str(row["primary_reference"]).split("|")[0].split(";")[0]
-        reference, printed = resolve(citation)
-        threshold, censored, bitter, kind = _kuhfeld_value(str(row["printed_value"]))
-        records.append(
-            {
-                "peptide": sequence,
-                "bitter": bitter,
-                "log10_threshold_m": _log10_m(threshold) if threshold else None,
-                "tested_up_to_log10_m": _log10_m(censored) if censored else None,
-                "source": "kuhfeld2023",
-                "reference": reference or "10.1080/10408398.2023.2220792",
-                "food_source": "dairy",
-                "licence_tier": "A",
-                "record_id": f"kuhfeld2023:{index}",
-                "reference_citation": printed,
-                "reference_kind": "original" if reference else "compilation",
-                "co_references": "",
-                "value_kind": kind,
-                "raw_value": str(row["printed_value"]),
-                "other_taste_threshold_mmol_l": None,
-                "food_detail": (
-                    f"cheese group {row['group']}, {row['source_of_peptides']}".strip(", ")
-                ),
-                "plant_source": False,
-                "note": str(row["protein_origin"]),
-            }
-        )
+        papers = cited_papers(str(row["primary_reference"]))
+        numbers, censored, bitter, kind = _kuhfeld_value(str(row["printed_value"]))
+        # Each value goes to its own paper. A single value is the first cited paper's; a range
+        # printing one number per cited paper gives each number to its paper in order; a range
+        # from a single paper is summarised by the geometric mean of its ends; any other range
+        # stays out of the numeric labels and the row keeps only its bitter class.
+        attributed: list[tuple[float | None, str, str]]
+        if len(numbers) <= 1:
+            attributed = [(numbers[0] if numbers else None, papers[0] if papers else "", kind)]
+        elif len(papers) == len(numbers):
+            attributed = [
+                (value, paper, "one paper's value from a range across papers")
+                for value, paper in zip(numbers, papers, strict=True)
+            ]
+        elif len(papers) == 1:
+            mean = math.exp(sum(math.log(n) for n in numbers) / len(numbers))
+            attributed = [(mean, papers[0], "range from one paper, geometric mean of its ends")]
+        elif sequence in KNOWN_RANGE_ENDS:
+            micromolar, paper = KNOWN_RANGE_ENDS[sequence]
+            attributed = [(micromolar / 1000.0, paper, "that laboratory's own value")]
+        else:
+            attributed = [
+                (None, papers[0] if papers else "", "range across papers, unattributable")
+            ]
+        for position, (threshold, citation, value_kind) in enumerate(attributed):
+            reference, printed = resolve(citation) if citation else ("", "")
+            records.append(
+                {
+                    "peptide": sequence,
+                    "bitter": bitter,
+                    "log10_threshold_m": _log10_m(threshold) if threshold else None,
+                    "tested_up_to_log10_m": _log10_m(censored) if censored else None,
+                    "source": "kuhfeld2023",
+                    "reference": reference or "10.1080/10408398.2023.2220792",
+                    "food_source": "dairy",
+                    "licence_tier": "A",
+                    "record_id": f"kuhfeld2023:{index}" + (f":{position}" if position else ""),
+                    "reference_citation": printed,
+                    "reference_kind": "original" if reference else "compilation",
+                    "co_references": "",
+                    "value_kind": value_kind,
+                    "raw_value": str(row["printed_value"]),
+                    "other_taste_threshold_mmol_l": None,
+                    "food_detail": (
+                        f"cheese group {row['group']}, {row['source_of_peptides']}".strip(", ")
+                    ),
+                    "plant_source": False,
+                    "note": str(row["protein_origin"]),
+                }
+            )
     return records, exclusions
 
 
@@ -695,9 +798,11 @@ def measurements(records: pd.DataFrame) -> pd.DataFrame:
 def pool(records: pd.DataFrame) -> pd.DataFrame:
     """One row per peptide for modelling: independent measurements averaged, copies collapsed.
 
-    status is one of threshold (a numeric label), bitter (bitter, no number), censored (tested
-    and not bitter up to a stated concentration) and untested_concentration (not bitter, no
-    concentration on record). Only threshold rows carry log10_threshold_m.
+    status is one of threshold (a numeric label), bitter (bitter, no number), censored (no source
+    reports it bitter and one states a concentration tasted without bitterness) and
+    untested_concentration (not bitter, no concentration on record). Only threshold rows carry
+    log10_threshold_m. A peptide one source calls bitter is never censored, whatever another
+    source tasted it up to; no peptide is in that position today.
     """
     pooled = []
     per_reference = measurements(records)
@@ -709,7 +814,7 @@ def pool(records: pd.DataFrame) -> pd.DataFrame:
         censored = rows["tested_up_to_log10_m"].dropna()
         if len(chosen):
             status = "threshold"
-        elif len(censored):
+        elif len(censored) and not rows["bitter"].any():
             status = "censored"
         else:
             status = "bitter" if rows["bitter"].any() else "untested_concentration"
@@ -779,11 +884,14 @@ def _primary_reference(values: pd.DataFrame, rows: pd.DataFrame) -> str:
 
 SPREAD_COLUMNS = [
     "peptide",
+    "stratum",
     "n_laboratories",
     "sd_log10",
     "range_log10",
     "laboratories",
+    "values_log10",
     "references",
+    "unverified",
 ]
 
 
@@ -839,13 +947,22 @@ def noise(records: pd.DataFrame, *, drop_identical: bool = True) -> dict[str, ob
         values = group["log10_threshold_m"]
         n = len(group)
         variance = float(values.var(ddof=1))
+        cited = " ".join(sorted(group["references"]))
         row = {
             "peptide": peptide,
+            "stratum": predict.stratum(len(peptide)),
             "n_laboratories": n,
             "sd_log10": math.sqrt(variance),
             "range_log10": float(values.max() - values.min()),
             "laboratories": " ".join(sorted(group["laboratory"])),
-            "references": " ".join(sorted(group["references"])),
+            "values_log10": "; ".join(
+                f"{r.laboratory}={r.log10_threshold_m:.2f}"
+                for r in group.sort_values("laboratory").itertuples()
+            ),
+            "references": cited,
+            "unverified": "; ".join(
+                note for doi, note in UNVERIFIED_REFERENCES.items() if doi in cited
+            ),
         }
         if drop_identical and variance == 0.0:
             copies.append(row)
@@ -868,9 +985,48 @@ def noise(records: pd.DataFrame, *, drop_identical: bool = True) -> dict[str, ob
             len(set(" ".join(frame["laboratories"]).split())) if len(frame) else 0
         ),
         "peptides_with_identical_copies": len(copies),
+        "strata": frame["stratum"].value_counts().sort_index().to_dict() if len(frame) else {},
+        "unverified_pairs": sorted(frame.loc[frame["unverified"] != "", "peptide"]),
         "per_peptide": frame.sort_values("sd_log10", ascending=False).reset_index(drop=True),
         "identical_copies": pd.DataFrame(copies, columns=SPREAD_COLUMNS),
     }
+
+
+def _pooled_sd(frame: pd.DataFrame) -> dict[str, object]:
+    """Pooled SD and its chi-square interval over a set of per-peptide spreads."""
+    degrees = int((frame["n_laboratories"] - 1).sum())
+    weighted = float(((frame["n_laboratories"] - 1) * frame["sd_log10"] ** 2).sum())
+    pooled = math.sqrt(weighted / degrees) if degrees else float("nan")
+    return {
+        "pooled_sd_log10": round(pooled, 4),
+        "ci95_log10": [
+            round(pooled * _chi_factor(degrees, 0.975), 4) if degrees else float("nan"),
+            round(pooled * _chi_factor(degrees, 0.025), 4) if degrees else float("nan"),
+        ],
+        "peptides": len(frame),
+        "degrees_of_freedom": degrees,
+    }
+
+
+def noise_sensitivity(spread: dict[str, object], *, drop: int = 3) -> list[dict[str, object]]:
+    """The estimate again without the most discrepant peptides, one at a time and together.
+
+    The floor rests on few pairs, so a reader needs to see how far one peptide moves it.
+    """
+    frame = _frame(spread["per_peptide"])
+    worst = list(frame.sort_values("sd_log10", ascending=False)["peptide"].head(drop))
+    rows: list[dict[str, object]] = [{"left_out": "nothing", **_pooled_sd(frame)}]
+    for peptide in worst:
+        kept = frame[frame["peptide"] != peptide]
+        rows.append({"left_out": peptide, **_pooled_sd(kept)})
+    if worst:
+        kept = frame[~frame["peptide"].isin(worst)]
+        rows.append({"left_out": " ".join(worst), **_pooled_sd(kept)})
+    unverified = sorted(frame.loc[frame["unverified"] != "", "peptide"])
+    if unverified:
+        kept = frame[~frame["peptide"].isin(unverified)]
+        rows.append({"left_out": "unverified: " + " ".join(unverified), **_pooled_sd(kept)})
+    return rows
 
 
 def conflicts(records: pd.DataFrame, *, copy_tolerance: float = COPY_TOLERANCE) -> pd.DataFrame:
@@ -951,10 +1107,30 @@ def build() -> Labels:
     bps, excluded = bps_records()
     kuhfeld, kuhfeld_excluded = kuhfeld_records()
     records = pd.DataFrame(bps + xu_chung_records() + rohrl_records() + kuhfeld)
+    wrong = [
+        WRONG_ENTRIES.get((s, p), "")
+        for s, p in zip(records["source"], records["peptide"], strict=True)
+    ]
+    excluded_wrong = [
+        {"source": s, "entry": p, "reason": reason, "taste": "bitter" if b else "not bitter"}
+        for s, p, b, reason in zip(
+            records["source"], records["peptide"], records["bitter"], wrong, strict=True
+        )
+        if reason
+    ]
+    records = records[[not reason for reason in wrong]].copy()
+    # A value credited to the prediction paper has no known source: it stays a label but never
+    # counts as a measurement, and its record says so.
+    ney = records["reference"] == NEY_1971
+    numeric = records["log10_threshold_m"].notna()
+    records.loc[ney & numeric, "reference"] = UNKNOWN_SOURCE
+    records.loc[ney, "reference_kind"] = "compilation"
     records["length"] = records["peptide"].str.len()
     records["stratum"] = [predict.stratum(n) for n in records["length"]]
     records = records.sort_values(["peptide", "source", "record_id"]).reset_index(drop=True)
-    exclusions = pd.DataFrame(excluded + kuhfeld_excluded).sort_values(["source", "entry"])
+    exclusions = pd.DataFrame(excluded + kuhfeld_excluded + excluded_wrong).sort_values(
+        ["source", "entry", "reason"]
+    )
     schema.validate(records[[c.name for c in schema.LABELS.columns]], schema.LABELS)
     return Labels(records=records, exclusions=exclusions.reset_index(drop=True))
 
@@ -1070,6 +1246,17 @@ def counts(records: pd.DataFrame, pooled: pd.DataFrame) -> dict[str, Any]:
         "classification_conflicts": int(pooled["classification_conflict"].sum()),
         "bps_peptides_with_threshold": int(bps_numeric["peptide"].nunique()),
         "tier_a_peptides": int((pooled["licence_tier"] == "A").sum()),
+        # Values BPS credits to the Ney 1971 prediction paper: labels with no known source.
+        "peptides_whose_value_has_no_known_source": sorted(
+            set(records.loc[records["reference"] == UNKNOWN_SOURCE, "peptide"])
+        ),
+        # Cheese-table ranges printing fewer numbers than they cite papers: no numeric label.
+        "ranges_left_without_a_numeric_label": sorted(
+            f"{row.peptide} {row.raw_value}"
+            for row in records[
+                records["value_kind"] == "range across papers, unattributable"
+            ].itertuples()
+        ),
     }
 
 
@@ -1095,9 +1282,19 @@ def run() -> Path:
         ),
         "censoring_rule": (
             "a non-bitter record is right-censored only where the source states a concentration "
-            "tasted ('>x' or 'no or >x'); a plain number on a non-bitter row is that paper's "
-            "threshold for another taste quality and is not used as a censoring concentration"
+            "tasted ('>x' or 'no or >x'), read as the number after '>'; a plain number on a "
+            "non-bitter row is that paper's threshold for another taste quality and is not used "
+            "as a censoring concentration; a peptide any source reports bitter is never censored"
         ),
+        "range_rule": (
+            "the cheese table's ranges span sources and are not ordered low to high, so they are "
+            "never averaged across papers: a range printing one number per cited paper gives "
+            "each number to its paper as its own record, a range from one paper is summarised by "
+            "the geometric mean of its ends, and any other range leaves the row without a "
+            "numeric label"
+        ),
+        "dropped_values": {f"{p} {v}": reason for (p, v), reason in BAD_VALUES.items()},
+        "wrong_entries": {f"{s}:{p}": reason for (s, p), reason in WRONG_ENTRIES.items()},
         # Supervisor decisions of 2026-12-15 on the Phase 2 label foundation.
         "likelihood_rule": (
             "the regression likelihood takes the peptides with a numeric threshold plus the "
@@ -1169,6 +1366,10 @@ def run() -> Path:
         "exclusions": built.exclusions.groupby("reason").size().to_dict(),
         "noise": {
             "between_laboratory": _plain(spread),
+            "sensitivity_leaving_peptides_out": noise_sensitivity(spread),
+            "every_repeat_is_a_di_or_tripeptide": bool(
+                all(len(p) <= 3 for p in _frame(spread["per_peptide"])["peptide"])
+            ),
             "sensitivity_identical_values_kept": _plain(spread_with_identical_kept),
         },
         "measurements": {
