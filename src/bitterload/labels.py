@@ -301,9 +301,20 @@ def _log10_m(mmol_per_l: float) -> float:
     return math.log10(mmol_per_l / 1000.0)
 
 
+def canonical_form(sequence: str) -> str:
+    """A listed entry without BPS's alpha-linkage prefix and hydrochloride suffix.
+
+    BPS writes "\u03b1-EA" for the ordinary alpha-linked Glu-Ala, to set it apart from
+    "\u03b3-EA", and "LE\u2219HCl" for the salt of LE; both are canonical peptides.
+    """
+    text = sequence.strip()
+    text = re.sub("^(\u00ce\u00b1|\u03b1)-(?=E)", "", text)
+    return re.sub("(\u00e2\u02c6\u2122|\u2219|\\*)2?HCl$", "", text)
+
+
 def exclusion_reason(sequence: str) -> str:
     """Why a listed entry is not a canonical peptide; empty when it is one."""
-    text = sequence.strip()
+    text = canonical_form(sequence)
     if chem.is_canonical(text) and len(text) >= 2:
         return ""
     if len(text) == 1 and chem.is_canonical(text):
@@ -312,8 +323,6 @@ def exclusion_reason(sequence: str) -> str:
         return "cyclic peptide"
     if re.fullmatch(r"\([A-Z]+\)\d", text):
         return "repeat notation, not a written-out sequence"
-    if text.startswith(("Î±-", "\u03b1-")):
-        return "isopeptide: alpha-glutamyl residue"
     if "[phos]" in text:
         return "modified residue: phosphoserine"
     if "pyroGlu" in text:
@@ -374,13 +383,14 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
     records: list[dict[str, object]] = []
     exclusions: list[dict[str, str]] = []
     for index, row in rows.iterrows():
-        sequence = row["amino acid sequence"].strip()
-        reason = exclusion_reason(sequence)
+        listed = row["amino acid sequence"].strip()
+        sequence = canonical_form(listed)
+        reason = exclusion_reason(listed)
         if reason:
             exclusions.append(
                 {
                     "source": "bps-dump",
-                    "entry": sequence,
+                    "entry": listed,
                     "reason": reason,
                     "taste": row["taste quality (1)"].strip(),
                 }
@@ -564,13 +574,14 @@ def kuhfeld_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
     records: list[dict[str, object]] = []
     exclusions: list[dict[str, str]] = []
     for index, row in frame.iterrows():
-        sequence = str(row["sequence"]).strip()
-        reason = exclusion_reason(sequence)
+        listed = str(row["sequence"]).strip()
+        sequence = canonical_form(listed)
+        reason = exclusion_reason(listed)
         if reason:
             exclusions.append(
                 {
                     "source": "kuhfeld2023",
-                    "entry": sequence,
+                    "entry": listed,
                     "reason": reason,
                     "taste": f"group {row['group']}",
                 }
