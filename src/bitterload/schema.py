@@ -154,6 +154,114 @@ OUTCOMES = Table(
 )
 
 
+# Peptide release along a hydrolysis, transcribed from theses (data/curated/<dataset>/).
+# One row per hydrolysis sampling point.
+THESIS_CONDITIONS = Table(
+    "thesis_conditions",
+    (
+        Column("sample_id", "str"),
+        Column("series_id", "str"),  # one hydrolysis run sampled at several DH
+        Column("enzyme", "str"),
+        Column("enzyme_source", "str"),
+        Column("substrate", "str"),
+        Column("substrate_detail", "str", nullable=True),
+        Column("substrate_g_per_l", "float"),  # in the hydrolysis
+        Column("concentration_basis", "str", allowed=("powder", "protein")),
+        # Concentration of the analysed (injected) sample that the uM values refer to.
+        Column("analysed_g_per_l", "float", nullable=True),
+        # Molar concentration of the parent protein in the analysed sample.
+        Column("injected_c0_um", "float", nullable=True),
+        Column("e_s", "str"),
+        Column("ph", "float"),
+        Column("temperature_c", "float"),
+        Column("dh_percent", "float"),  # DH at the sampling point, by dh_method
+        Column("dh_method", "str"),
+        Column("h_tot_mmol_per_g", "float"),
+        Column("dh_detail", "str", nullable=True),
+        # False when the source tabulates only part of the peptides (see the file header).
+        Column("peptides_complete", "bool"),
+        Column("source", "str"),  # pages of the conditions
+    ),
+    key=("sample_id",),
+)
+
+# One row per peptide per sampling point, as tabulated.
+PEPTIDE_STATUS = ("quantified", "not_detected", "not_reported")
+THESIS_PEPTIDES = Table(
+    "thesis_peptides",
+    (
+        Column("sample_id", "str"),
+        Column("protein", "str"),
+        Column("accession", "str"),
+        Column("variant", "str", nullable=True),  # as the thesis marks it; empty when unmarked
+        Column("start", "int"),  # mature numbering, as the thesis numbers it
+        Column("end", "int"),
+        Column("label", "str"),  # as printed
+        Column("sequence", "str", peptide=True),
+        Column("concentration_um", "float", nullable=True),
+        # quantified: value printed | not_detected: marked as not found | not_reported: blank cell
+        Column("status", "str", allowed=PEPTIDE_STATUS),
+        Column("flags", "str", nullable=True),
+        Column("sequence_check", "str"),  # derived sequence against the thesis peptide list
+        Column("source", "str"),
+    ),
+    key=("sample_id", "protein", "start", "end", "variant"),
+)
+
+# Mature sequences the peptide positions refer to.
+THESIS_PROTEINS = Table(
+    "thesis_proteins",
+    (
+        Column("protein", "str"),
+        Column("accession", "str"),
+        Column("variant", "str"),
+        Column("default_variant", "bool"),  # used for peptides that name no variant
+        Column("uniprot_sequence_version", "int"),
+        Column("precursor_start", "int"),  # mature chain span in the UniProt precursor
+        Column("precursor_end", "int"),
+        Column("substitutions", "str", nullable=True),  # relative to the UniProt sequence
+        Column("sequence", "str", peptide=True),
+    ),
+    key=("protein", "variant"),
+)
+
+# One row per cleavage site per series per source table: selectivity and rate constants.
+THESIS_SITES = Table(
+    "thesis_sites",
+    (
+        Column("series_id", "str"),
+        Column("table", "str"),  # the thesis table the row comes from
+        Column("protein", "str"),
+        Column("accession", "str"),
+        Column("variant", "str", nullable=True),
+        Column("p1_position", "int"),  # mature residue N-terminal to the cleaved bond
+        Column("p1_residue", "str"),
+        Column("selectivity_percent", "float", nullable=True),
+        Column("selectivity_se", "float", nullable=True),
+        Column("rate_constant", "float", nullable=True),
+        Column("rate_constant_se", "float", nullable=True),
+        Column("rate_unit", "str", nullable=True),
+        Column("category", "str", nullable=True),
+        Column("source", "str"),
+    ),
+    key=("series_id", "table", "protein", "variant", "p1_position"),
+)
+
+# Scalar results per sample or series: intact protein, coverages, DH from peptides, fits.
+THESIS_QUALITY = Table(
+    "thesis_quality",
+    (
+        Column("scope", "str"),  # sample_id, series_id or a named group
+        Column("quantity", "str"),
+        Column("value", "float"),
+        Column("se", "float", nullable=True),
+        Column("unit", "str"),
+        Column("source", "str"),
+    ),
+    key=("scope", "quantity"),
+)
+
+
 def problems(frame: pd.DataFrame, table: Table) -> list[str]:
     """Every way a frame breaks its contract; empty when it conforms."""
     found = []

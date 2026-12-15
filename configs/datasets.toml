@@ -112,11 +112,14 @@ files = [
     { name = "Substrate_search.txt", url = "https://ftp.ebi.ac.uk/pub/databases/merops/current_release/database_files/Substrate_search.txt", sha256 = "a42b67a58666b5a61c94bfeb92dd66dc89116ea4d7926b3131280771ac640ec2" },
 ]
 
+# Not transcribed: Annex 3.4 (bovine trypsin on all three proteins) is the planned calibration
+# set; Annex 4.5 and 4.6 (porcine and human trypsin on alpha-lactalbumin and beta-casein) are
+# held out. The tables are not in this repository.
 [datasets.deng2018]
-title = "Trypsin on alpha-lactalbumin, beta-casein and beta-lactoglobulin: peptide concentrations in uM at five DH points"
+title = "Trypsin on alpha-lactalbumin, beta-casein and beta-lactoglobulin: peptide concentrations in uM (not transcribed)"
 access = "curated"
 licence = "Thesis, copyright retained: transcribe for analysis, do not redistribute"
-source = "Deng, Towards predicting enzymatic protein hydrolysis (2018), Annex 3.4, 4.5, 4.6, https://edepot.wur.nl/429305"
+source = "Deng, Towards predicting enzymatic protein hydrolysis (2018), https://edepot.wur.nl/429305; Annex 3.4 bovine trypsin on alpha-lactalbumin, beta-casein and beta-lactoglobulin (calibration); Annex 4.5 and 4.6 porcine and human trypsin on alpha-lactalbumin and beta-casein (held out)"
 used_in = ["phase-3"]
 
 [datasets.butre2014]
@@ -125,3 +128,10 @@ access = "curated"
 licence = "Thesis, copyright retained: transcribe for analysis, do not redistribute"
 source = "Butre, Introducing enzyme selectivity as a quantitative parameter (2014), Annex 3 and 4, https://edepot.wur.nl/311399"
 used_in = ["phase-3"]
+files = [
+    { name = "conditions.csv" },
+    { name = "peptides.csv" },
+    { name = "proteins.csv" },
+    { name = "sites.csv" },
+    { name = "quality.csv" },
+]

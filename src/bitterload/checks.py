@@ -9,7 +9,17 @@ import tomllib
 
 import pandas as pd
 
-from bitterload import corpus, enzymes, objective, paths, prereg, registry, schema, substrate
+from bitterload import (
+    corpus,
+    enzymes,
+    objective,
+    paths,
+    prereg,
+    registry,
+    schema,
+    substrate,
+    thesis,
+)
 
 
 def _datasets() -> list[str]:
@@ -105,9 +115,22 @@ def _skeleton() -> list[str]:
     return found
 
 
+def _theses() -> list[str]:
+    found = []
+    datasets = registry.load_manifest()
+    for name in thesis.DATASETS:
+        registered = {f.name for f in datasets[name].files}
+        missing = sorted({f"{t}.csv" for t in thesis.TABLES} - registered)
+        if missing:
+            found.append(f"datasets.{name}: files {missing} not registered")
+        else:
+            found += thesis.problems(name)
+    return found
+
+
 def run_all() -> list[str]:
     found = []
-    for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton):
+    for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton, _theses):
         found.extend(check())
     found.extend(enzymes.problems(enzymes.load()))
     for directory in (paths.CONFIGS, paths.CURATED, paths.PREREG):
