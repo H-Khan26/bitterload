@@ -1,0 +1,55 @@
+# Whey protein concentrate (WPC 80) from sweet cheese whey as a set of mature chains, for corpus
+# treatments that name a concentrate rather than an ion-exchange isolate.
+#
+# Mass shares of the whey proteins are the midpoints of the bovine ranges in Table 2 of
+# Pires et al., Foods 2021, 10(5):1067 (doi 10.3390/foods10051067, CC BY): beta-lactoglobulin
+# 53.3-66.0% (midpoint 59.65), alpha-lactalbumin 15.0-20.0% (17.5), serum albumin 6.0-7.0% (6.5),
+# immunoglobulins 11.0-13.3% (12.15), lactoferrin 0.7-3.3% (2.0). Immunoglobulins are NOT
+# represented (their variable regions have no single sequence), and their share is dropped rather
+# than redistributed.
+# Caseinomacropeptide is not in that table. Chymosin releases kappa-casein f(106-169) into sweet
+# whey, so a cheese-whey concentrate carries it as a free peptide; its share here, 12% of whey
+# protein, is ASSUMED. It enters as a native peptide: it is already free before any protease acts
+# and is not digested by the rule-level engine.
+# The threonine-linked glycans of caseinomacropeptide are not modelled, so its mass is the
+# unmodified peptide mass.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "whey-wpc80"
+organism = "Bos taurus"
+taxon = 9913
+mass_share_source = "Pires et al. 2021 Foods 10:1067 Table 2 (bovine midpoints) for the whey proteins, immunoglobulins left out; caseinomacropeptide share assumed at 12% of whey protein"
+mass_share_assumed = true
+
+[[proteins]]
+accession = "P02754"  # Beta-lactoglobulin (canonical variant B)
+class = "beta-lactoglobulin"
+sequence_md5 = "53418D25489EEF6015DCD5078C66BE35"
+mass_share = 0.610855
+
+[[proteins]]
+accession = "P00711"  # Alpha-lactalbumin
+class = "alpha-lactalbumin"
+sequence_md5 = "E5F02283A0374D5F338F1EF64BF563F2"
+mass_share = 0.179211
+
+[[proteins]]
+accession = "P02769"  # Bovine serum albumin
+class = "serum-albumin"
+sequence_md5 = "432779D395A52BFC9F6574BC3E98AFCD"
+mass_share = 0.066564
+
+[[proteins]]
+accession = "P24627"  # Lactotransferrin: signal 1-19, mature chain 20-708
+class = "lactoferrin"
+sequence_md5 = "5BD2F1AB233029725BC96E2F289FFE25"
+mass_share = 0.020481
+
+# Kappa-casein: only the C-terminal glycomacropeptide passes into sweet whey; para-kappa-casein
+# f(1-105) stays in the curd. Precursor positions 127-190 are mature kappa-casein f(106-169).
+[[proteins]]
+accession = "P02668"
+class = "glycomacropeptide"
+sequence_md5 = "24C60CEEA6526AB22047343FEFA92F51"
+mass_share = 0.122888
+native_peptides = ["Glycomacropeptide (kappa-casein f106-169)"]
+chains = [{ name = "Glycomacropeptide (kappa-casein f106-169)", start = 127, end = 190 }]

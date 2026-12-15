@@ -17,6 +17,7 @@ from bitterload import (
     merops,
     mixture,
     parameters,
+    peptidome,
     prereg,
     registry,
     ruledigest,
@@ -60,7 +61,64 @@ def _substrate_build(args: argparse.Namespace) -> int:
         chains = substrate.build(name, refresh=args.refresh)
         directory = substrate.write(name, chains)
         residues = sum(chain.length for chain in chains)
-        print(f"{name}: {len(chains)} mature chains, {residues} residues -> {directory}")
+        shares = mixture.normalised(
+            substrate.mass_shares(name) or mixture.equal_shares(chains), chains
+        )
+        h_tot = mixture.h_tot_mmol_per_g(chains, shares)
+        print(
+            f"{name}: {len(chains)} mature chains, {residues} residues, "
+            f"h_tot {h_tot:.3f} mmol/g -> {directory}"
+        )
+    return 0
+
+
+def _peptidome_build(args: argparse.Namespace) -> int:
+    for name in args.names or peptidome.names():
+        frame = peptidome.build(name)
+        limits = peptidome.detectable(peptidome.load_config(name))
+        problems = peptidome.range_problems(frame, limits)
+        directory = peptidome.write(name, frame)
+        observed = peptidome.observed_range(frame)
+        print(
+            f"{name}: {len(frame)} rows, {frame['peptide'].nunique()} peptides, "
+            f"{frame['sample'].nunique()} samples, lengths {observed.min_length}-"
+            f"{observed.max_length}, mass {observed.min_mass_da:.4f}-{observed.max_mass_da:.4f} Da"
+            f" -> {directory}"
+        )
+        for problem in problems:
+            print(f"error: detectable range in the config does not match the data: {problem}")
+        if problems:
+            return 1
+    return 0
+
+
+def _peptidome_summary(args: argparse.Namespace) -> int:
+    for name in args.names or peptidome.names():
+        config = peptidome.load_config(name)
+        frame = peptidome.read(name)
+        tables = peptidome.summarise(name, frame)
+        run = runs.start_run("phase3/peptidomes", {"peptidome": name, "config": config}, seed=0)
+        for file_key in ("peptides_file", "sdrf_file", "parameters_file"):
+            if config.get(file_key):
+                run.use(config["raw_dataset"], config[file_key])
+        run.use_frame(f"peptidome/{name}", frame)
+        if config.get("substrate"):
+            for path in substrate.source_files(config["substrate"]):
+                run.use_file(path)
+        for table_name, table in tables.items():
+            table.to_csv(run.directory / f"{table_name}.csv", index=False)
+        run.write_record()
+        samples = tables["samples"]
+        headline = samples[samples["rows"] == "all rows"]
+        matched = 1.0 - samples.loc[samples["rows"] == "MS/MS rows", "peptides"].sum() / len(frame)
+        print(
+            f"{name}: {len(headline)} samples, "
+            f"{int(headline['peptides'].min())}-{int(headline['peptides'].max())} peptides each, "
+            f"{matched:.1%} of rows quantified by matching, "
+            f"top-100 intensity share {headline['top100_intensity_share'].min():.2f}-"
+            f"{headline['top100_intensity_share'].max():.2f}"
+        )
+        print(f"-> {run.directory}")
     return 0
 
 
@@ -137,7 +195,10 @@ def _digest(args: argparse.Namespace) -> int:
     )
     try:
         shares = mixture.normalised(
-            _parse_shares(args.share) or mixture.equal_shares(chains), chains
+            _parse_shares(args.share)
+            or substrate.mass_shares(args.substrate)
+            or mixture.equal_shares(chains),
+            chains,
         )
         params = _engine_params(args)
         digester: ruledigest.RuleDigester | engine.Engine
@@ -155,7 +216,15 @@ def _digest(args: argparse.Namespace) -> int:
         "method": digester.method,
         "spec": asdict(spec),
         "mass_shares": shares,
-        "mass_shares_source": "--share" if args.share else "equal per parent protein",
+        "mass_shares_source": (
+            "--share"
+            if args.share
+            else (
+                "substrate config"
+                if substrate.mass_shares(args.substrate)
+                else "equal per parent protein"
+            )
+        ),
         "chains": [chain.chain_id for chain in chains],
     }
     run = runs.start_run("digest", config, seed=spec.seed)
@@ -254,6 +323,16 @@ def main(argv: list[str] | None = None) -> int:
     build.add_argument("names", nargs="+", help="substrate config names, such as pea soy")
     build.add_argument("--refresh", action="store_true", help="download the entries again")
     build.set_defaults(run=_substrate_build)
+
+    pep = groups.add_parser("peptidome", help="measured peptidomes").add_subparsers(
+        dest="command", required=True
+    )
+    pep_build = pep.add_parser("build", help="build measured peptidome tables from pinned raw data")
+    pep_build.add_argument("names", nargs="*", help="peptidome config names; default is all")
+    pep_build.set_defaults(run=_peptidome_build)
+    pep_summary = pep.add_parser("summary", help="descriptive summary run under results/phase3")
+    pep_summary.add_argument("names", nargs="*", help="peptidome config names; default is all")
+    pep_summary.set_defaults(run=_peptidome_summary)
 
     enz = groups.add_parser("enzymes", help="enzyme preparations").add_subparsers(
         dest="command", required=True

@@ -1,0 +1,215 @@
+# Potato (Solanum tuberosum) protein isolate as a set of mature chains: the substrate of
+# PXD034139 (KMC AmbA cold-extracted native potato protein isolate, 87% protein by Kjeldahl-N and
+# Dumas, heat denatured at 90 C for 30 min before hydrolysis; Gregersen Echers et al. 2023,
+# Food Hydrocolloids 137:108299, section 2 and 2.2).
+#
+# Accessions are the leading razor proteins that carry most of the identified MS1 intensity in
+# PXD034139, restricted to entries that are not sequence fragments and whose mature chain is
+# annotated. Fragment entries with high intensity (Q8RX93, P33191, A0A097H164, Q8W147) are left
+# out: substrate.py rejects fragments because their termini are not real. Q9SC16 (lipoxygenase,
+# 3.0% of intensity) has no CHAIN feature and is replaced by the two reviewed potato lipoxygenase
+# entries. Q3S485 (proteinase inhibitor II) has neither SIGNAL nor CHAIN and is replaced by
+# Q3S493. Non-storage proteins (starch phosphorylase, enolase, PR10, aldolase and the rest of the
+# "other" class, 9% of relative molar abundance, plus 8% "uncharacterized") are not represented.
+#
+# mass_share is a mass fraction of substrate protein. Class shares come from the SDS-PAGE
+# apparent weight distribution of the same isolate (KMC-Food) in Garcia-Moreno et al. 2020,
+# Sci. Rep. 10:690, Table 3: patatin 35%, Kunitz-type inhibitors 42%, PIN-type 15%, MCPI 1.7%,
+# lipoxygenase 3.9% (sum 97.6%, renormalised to 1 here). That table notes the SDS-PAGE classes
+# are molecular-weight ranges that may hold other proteins; its LC-MS/MS column (riBAQ, molar)
+# for the same isolate reads patatin 29%, KTIs 51%, PINs 1.7%, MCPI 0%, lipoxygenase 1.4%, so
+# the PIN-type share in particular is uncertain. The split inside a class is equal per
+# accession and is ASSUMED: no source gives isoform-level mass shares. Cysteine (PCPI), aspartic
+# (API) and serine (PI-7/PI-6) protease inhibitors are counted in the Kunitz-type class, which is
+# how that paper groups them.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "potato"
+organism = "Solanum tuberosum"
+taxon = 4113
+mass_share_source = "Garcia-Moreno et al. 2020 Sci. Rep. 10:690 Table 3 (SDS-PAGE weight distribution of KMC-Food) for the class shares; equal split within a class assumed"
+mass_share_assumed = true
+
+# ---- Patatin, class share 35% over 8 isoforms ------------------------------------------------
+
+[[proteins]]
+accession = "Q3YJT3"  # Patatin-2-Kuras 1; 24% of identified intensity in PXD034139
+class = "patatin"
+sequence_md5 = "12ED903CF47406A5EE2AF51591078A53"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q2MY44"  # Patatin-07
+class = "patatin"
+sequence_md5 = "B49F299D60CDD75F83281A12E632DFDD"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q3YJS9"  # Probable inactive patatin-3-Kuras 1
+class = "patatin"
+sequence_md5 = "E39D52FB1542BFAFE4E5F1CC8D95548C"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q2MY54"  # Patatin group J-1
+class = "patatin"
+sequence_md5 = "8CE6630DFA28880FDF7242879CBF9578"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q2MY50"  # Patatin-01
+class = "patatin"
+sequence_md5 = "CD0415F4DE830DE385B2D09F489A69DA"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q2MY36"  # Patatin-15
+class = "patatin"
+sequence_md5 = "DDC603ECE93471EE04AC70BB18C04BC6"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q42502"  # Patatin-2-Kuras 3
+class = "patatin"
+sequence_md5 = "66939880960EFD5FB4F8BA2D746E72E8"
+mass_share = 0.044826
+
+[[proteins]]
+accession = "Q3YJT2"  # Patatin-2-Kuras 2
+class = "patatin"
+sequence_md5 = "59FD298CBD00DA6E336DC7B45BEB3E6F"
+mass_share = 0.044826
+
+# ---- Kunitz-type inhibitors, class share 42% over 16 accessions ------------------------------
+
+[[proteins]]
+accession = "A0A097H141"  # KTI-B; 10% of identified intensity in PXD034139
+class = "kunitz"
+sequence_md5 = "D4404B5CBF79E9399BFF81BD8EEC7E6C"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "A0A097H127"  # KTI-B
+class = "kunitz"
+sequence_md5 = "B5DE0048B7BCD90D0A1B81C2D6C625E9"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "A0A097H120"  # Kunitz-type inhibitor A/B (clone PI8311)
+class = "kunitz"
+sequence_md5 = "DCA8459A11CC02DD7454832914E07F5D"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "A0A097H158"  # KTI-C
+class = "kunitz"
+sequence_md5 = "EC586910E009D69DDA2603E719B3D3CA"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "Q3S479"  # Kunitz-type protease inhibitor
+class = "kunitz"
+sequence_md5 = "B6C4864026D1E1B3B2F97F150E3E6CE8"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "Q6PMR6"  # Putative Kunitz-type tuber invertase inhibitor
+class = "kunitz"
+sequence_md5 = "82D8B82C378BE8B19184D7CA5BB565C8"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "Q3S474"  # Kunitz-type inhibitor B
+class = "kunitz"
+sequence_md5 = "E8EAF80C41DD727515B0436E6F251C96"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "Q2XPY0"  # Kunitz-type protease inhibitor-like protein
+class = "kunitz"
+sequence_md5 = "3D845F760107F832ECB67A8D228CA261"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "M1AMZ1"  # Kunitz-type enzyme inhibitor S9C11
+class = "kunitz"
+sequence_md5 = "6571054A3A2F307FAF9CD715DFF45301"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "M1AN26"  # Miraculin (Kunitz-type)
+class = "kunitz"
+sequence_md5 = "72944DD7162EE2B5AD9D71A43C899207"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "Q00652"  # Cysteine protease inhibitor 9 (PCPI); 3.8% of identified intensity
+class = "kunitz"
+sequence_md5 = "9F3B382C94EE8127437C2841ADFC4F4E"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "P20347"  # Cysteine protease inhibitor 1 (PCPI 8.3)
+class = "kunitz"
+sequence_md5 = "DA5E6AA483E1F90D4E035986BEFDE6D8"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "M1AMY4"  # Cysteine protease inhibitor 1
+class = "kunitz"
+sequence_md5 = "2C1E062F0DB669342DE8C5211F3DE502"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "P17979"  # Aspartic protease inhibitor 8
+class = "kunitz"
+sequence_md5 = "279C74DAFFA704BC219BD923775E0C20"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "Q41433"  # Probable serine protease inhibitor 6
+class = "kunitz"
+sequence_md5 = "43E9CE6C0081A6CDD9D1DFF40FDAF542"
+mass_share = 0.026895
+
+[[proteins]]
+accession = "P30941"  # Serine protease inhibitor 7
+class = "kunitz"
+sequence_md5 = "41726A6FEDB0C09EF0F237F1F84A2E87"
+mass_share = 0.026895
+
+# ---- PIN-type inhibitors, class share 15% over 2 accessions ----------------------------------
+
+[[proteins]]
+accession = "Q43648"  # Proteinase inhibitor I
+class = "pin"
+sequence_md5 = "2E67B9F255F5DFD589DB052F97A0AF33"
+mass_share = 0.076844
+
+[[proteins]]
+accession = "Q3S493"  # Proteinase inhibitor II
+class = "pin"
+sequence_md5 = "482DB13A8433E2CFF278049292787A64"
+mass_share = 0.076844
+
+# ---- Metallocarboxypeptidase inhibitor, class share 1.7% -------------------------------------
+
+# 39 residues, no signal peptide annotated: the entry is the mature inhibitor.
+[[proteins]]
+accession = "P01075"
+class = "mcpi"
+sequence_md5 = "42573565824EA6832AA03063BA015EB7"
+mass_share = 0.017418
+
+# ---- Lipoxygenase, class share 3.9% over 2 accessions ----------------------------------------
+
+[[proteins]]
+accession = "P37831"  # Linoleate 9S-lipoxygenase 1
+class = "lipoxygenase"
+sequence_md5 = "372D6ACF1C0845E6F36F2B3A64B806DB"
+mass_share = 0.019980
+
+[[proteins]]
+accession = "O24379"  # Linoleate 9S-lipoxygenase 2
+class = "lipoxygenase"
+sequence_md5 = "2E27E7BE56F0A81569477BFC12837B26"
+mass_share = 0.019980

@@ -15,6 +15,7 @@ from bitterload import (
     objective,
     parameters,
     paths,
+    peptidome,
     prereg,
     registry,
     schema,
@@ -32,6 +33,10 @@ def _datasets() -> list[str]:
         for data_file in dataset.files:
             if dataset.access == "open" and not data_file.url:
                 found.append(f"datasets.{dataset.name}/{data_file.name}: no url")
+            if dataset.access == "open" and not data_file.sha256 and not dataset.pinned_by:
+                found.append(
+                    f"datasets.{dataset.name}/{data_file.name}: no sha256 and no pinned_by"
+                )
             if dataset.access == "curated" and not dataset.path(data_file.name).exists():
                 found.append(f"datasets.{dataset.name}/{data_file.name}: curated file missing")
     return found
@@ -47,6 +52,53 @@ def _substrates() -> list[str]:
         for protein in config["proteins"]:
             if len(protein.get("sequence_md5", "")) != 32:
                 found.append(f"substrates.{path.stem}.{protein['accession']}: no sequence_md5 pin")
+        shared = [p for p in config["proteins"] if "mass_share" in p]
+        if shared and len(shared) != len(config["proteins"]):
+            found.append(f"substrates.{path.stem}: mass_share is given for some proteins only")
+        if shared:
+            total = sum(float(p["mass_share"]) for p in shared)
+            if abs(total - 1.0) > 1e-3:
+                found.append(f"substrates.{path.stem}: mass shares sum to {total:.4f}, not 1")
+            if any(float(p["mass_share"]) <= 0 for p in shared):
+                found.append(f"substrates.{path.stem}: a mass share is not positive")
+            # A single-protein substrate needs no source: its share is one by construction.
+            if len(shared) > 1 and "mass_share_source" not in config:
+                found.append(f"substrates.{path.stem}: mass shares without mass_share_source")
+    return found
+
+
+def _peptidomes() -> list[str]:
+    """Peptidome configs: a known substrate and enzyme per sample, and one row per sample name."""
+    found = []
+    preparations = enzymes.load()
+    for path in sorted(peptidome.CONFIG_DIR.glob("*.toml")):
+        config = tomllib.loads(path.read_text())
+        where = f"peptidomes.{path.stem}"
+        if config["raw_dataset"] not in registry.load_manifest():
+            found.append(f"{where}: raw_dataset '{config['raw_dataset']}' is not registered")
+        if (
+            config.get("substrate")
+            and not (substrate.CONFIG_DIR / f"{config['substrate']}.toml").exists()
+        ):
+            found.append(f"{where}: substrate '{config['substrate']}' has no config")
+        try:
+            samples = peptidome.samples(config)
+        except TypeError as error:
+            found.append(f"{where}: sample entries do not match the Sample fields ({error})")
+            continue
+        names = [sample.sample for sample in samples]
+        if len(set(names)) != len(names):
+            found.append(f"{where}: duplicate sample name")
+        for sample in samples:
+            if sample.enzyme not in preparations:
+                found.append(f"{where}.{sample.sample}: unknown enzyme '{sample.enzyme}'")
+            if not 0.0 < sample.dh_percent <= 100.0:
+                found.append(f"{where}.{sample.sample}: DH {sample.dh_percent} is outside (0, 100]")
+        limits = peptidome.detectable(config)
+        if not 0 < limits.min_length <= limits.max_length:
+            found.append(f"{where}: detectable length range is not ordered")
+        if not 0.0 < limits.min_mass_da <= limits.max_mass_da:
+            found.append(f"{where}: detectable mass range is not ordered")
     return found
 
 
@@ -161,6 +213,7 @@ def run_all() -> list[str]:
     for check in (
         _datasets,
         _substrates,
+        _peptidomes,
         _corpus,
         _analysis_plan,
         _skeleton,

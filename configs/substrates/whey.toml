@@ -1,0 +1,37 @@
+# Whey protein isolate as a set of mature chains: Bipro (Davisco), the isolate hydrolysed in
+# Butre (2014), whose quantified peptide tables are a Phase 3 calibration set.
+#
+# Mass shares are the composition of Bipro as that thesis states it (chapter 2, Table 1 and
+# chapter 3, Table 1, citing Butre et al. 2012): beta-lactoglobulin 74%, alpha-lactalbumin 12.5%,
+# bovine serum albumin 5.5%, IgG1 5.5% (w/w of protein). IgG1 is NOT represented here: the
+# thesis itself had no sequence for it and modelled it by average residue mass. The other three
+# are renormalised over 92% of the protein, which assumes the immunoglobulin fraction hydrolyses
+# like the rest; the peptides it would contribute are missing from any simulation.
+# Ion-exchange isolates such as Bipro carry no caseinomacropeptide; a cheese-whey concentrate
+# does, and configs/substrates/whey-wpc80.toml covers that case.
+# Beta-lactoglobulin variants A and B are 60:40 of total beta-lactoglobulin in Bipro; only the
+# canonical variant B is built (see configs/substrates/beta-lactoglobulin.toml).
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "whey"
+organism = "Bos taurus"
+taxon = 9913
+mass_share_source = "Butre, Introducing enzyme selectivity as a quantitative parameter (2014), chapter 2 Table 1 and chapter 3 Table 1 (composition of Bipro); IgG1 5.5% left out and the rest renormalised"
+mass_share_assumed = false
+
+[[proteins]]
+accession = "P02754"  # Beta-lactoglobulin: 74% of the powder -> 0.804 of the three
+class = "beta-lactoglobulin"
+sequence_md5 = "53418D25489EEF6015DCD5078C66BE35"
+mass_share = 0.804348
+
+[[proteins]]
+accession = "P00711"  # Alpha-lactalbumin: 12.5% of the powder
+class = "alpha-lactalbumin"
+sequence_md5 = "E5F02283A0374D5F338F1EF64BF563F2"
+mass_share = 0.135870
+
+[[proteins]]
+accession = "P02769"  # Bovine serum albumin: 5.5%; signal 1-18, propeptide 19-24, chain 25-607
+class = "serum-albumin"
+sequence_md5 = "432779D395A52BFC9F6574BC3E98AFCD"
+mass_share = 0.059783

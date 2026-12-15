@@ -43,6 +43,10 @@ class Dataset:
     licence: str
     source: str
     used_in: tuple[str, ...] = ()
+    # Why files of this dataset carry no sha256, when something else pins them. A live API that
+    # rewrites its payload on every release cannot be pinned by bytes; naming the real guard here
+    # keeps `data status` honest instead of reporting every file as unpinned forever.
+    pinned_by: str = ""
     files: tuple[DataFile, ...] = field(default_factory=tuple)
 
     @property
@@ -74,6 +78,7 @@ def load_manifest(manifest: Path = MANIFEST) -> dict[str, Dataset]:
             licence=entry["licence"],
             source=entry["source"],
             used_in=tuple(entry.get("used_in", ())),
+            pinned_by=entry.get("pinned_by", ""),
             files=tuple(DataFile(**f) for f in entry.get("files", ())),
         )
     return datasets
@@ -85,8 +90,8 @@ def file_state(dataset: Dataset, data_file: DataFile) -> str:
     if not path.exists():
         return "missing"
     if not data_file.sha256:
-        # Curated files are committed, so git already pins them.
-        return "ok" if dataset.access == "curated" else "unpinned"
+        # Curated files are committed, so git already pins them; pinned_by names any other guard.
+        return "ok" if dataset.access == "curated" or dataset.pinned_by else "unpinned"
     return "ok" if sha256_of(path) == data_file.sha256 else "mismatch"
 
 

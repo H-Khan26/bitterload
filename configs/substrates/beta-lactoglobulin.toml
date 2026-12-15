@@ -1,0 +1,20 @@
+# Bovine beta-lactoglobulin as a single-protein substrate: the mature chain, signal peptide
+# (residues 1-16 of the precursor) removed.
+#
+# Genetic variants: the UniProt canonical sequence is variant B. Variant A differs at two
+# positions of the precursor, 80 (Gly in B, Asp in A) and 134 (Ala in B, Val in A), both inside
+# the mature chain. Bipro, the whey protein isolate of Butre (2014), holds the two variants at
+# 60% A and 40% B of total beta-lactoglobulin (chapter 4, materials and methods); the quantified
+# peptide tables of Deng (2018) and Butre (2014) do not separate them. This substrate uses
+# variant B only, which is ASSUMED; a peptide spanning position 80 or 134 of the precursor is
+# therefore a variant-B peptide.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "beta-lactoglobulin"
+organism = "Bos taurus"
+taxon = 9913
+
+[[proteins]]
+accession = "P02754"  # Beta-lactoglobulin: signal 1-16, mature chain 17-178
+class = "beta-lactoglobulin"
+sequence_md5 = "53418D25489EEF6015DCD5078C66BE35"
+mass_share = 1.0

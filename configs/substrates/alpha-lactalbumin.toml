@@ -1,0 +1,17 @@
+# Bovine alpha-lactalbumin as a single-protein substrate: the mature chain, signal peptide
+# (residues 1-19 of the precursor) removed.
+#
+# Genetic variants: the UniProt canonical sequence is variant B, the variant of western cattle
+# breeds and of the commercial preparations used in the calibration theses (Deng 2018,
+# Butre 2014). The entry's only natural variant is Arg29Gln of the precursor, reported in an
+# allele of Droughtmaster cattle. Using variant B is ASSUMED: neither thesis names a variant.
+# sequence_md5 pins the UniProt sequence; a changed entry fails the build.
+name = "alpha-lactalbumin"
+organism = "Bos taurus"
+taxon = 9913
+
+[[proteins]]
+accession = "P00711"  # Alpha-lactalbumin: signal 1-19, mature chain 20-142
+class = "alpha-lactalbumin"
+sequence_md5 = "E5F02283A0374D5F338F1EF64BF563F2"
+mass_share = 1.0

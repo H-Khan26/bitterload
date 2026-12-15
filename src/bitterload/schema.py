@@ -69,6 +69,48 @@ PEPTIDOME = Table(
     key=("substrate", "enzyme", "dh_percent", "peptide", "origin"),
 )
 
+# One row per peptide per measured sample. Mass spectrometry gives relative abundance, so this
+# table carries intensity and its share of the sample, never umol_per_g_protein.
+MEASURED_PEPTIDOME = Table(
+    "measured_peptidome",
+    (
+        Column("dataset", "str"),
+        Column("sample", "str"),
+        Column("enzyme", "str"),
+        Column("dose_percent", "float"),
+        Column("dh_percent", "float"),
+        # Freeze-dried supernatant as a share of substrate mass: these peptides are the soluble
+        # fraction of the hydrolysate, not all of it.
+        Column("yield_percent", "float"),
+        Column("peptide", "str", peptide=True),
+        Column("length", "int"),
+        Column("mass_da", "float"),  # monoisotopic, carbamidomethyl C, as MaxQuant reports
+        # Match between runs is on: a quantified peptide may have been identified in another run.
+        Column("identification_type", "str", allowed=("by MS/MS", "by matching")),
+        Column("leading_protein", "str"),  # MaxQuant leading razor protein
+        Column("protein_count", "int"),  # proteins the peptide maps to
+        Column("leading_protein_in_substrate", "bool"),
+        Column("start", "int"),  # 1-based position in the leading protein's precursor
+        Column("end", "int"),
+        # The residues around each cut. At a protein terminus the outer residue does not exist:
+        # it is empty and the terminus is flagged instead.
+        Column("n_term_p1", "str", nullable=True),  # residue before the peptide
+        Column("n_term_p1_prime", "str"),  # first residue of the peptide
+        Column("c_term_p1", "str"),  # last residue of the peptide
+        Column("c_term_p1_prime", "str", nullable=True),  # residue after the peptide
+        Column("n_term_is_protein_terminus", "bool"),
+        Column("c_term_is_protein_terminus", "bool"),
+        # An end at a mature terminus (after a signal peptide or propeptide, or after an initiator
+        # methionine) came from processing, not from the hydrolysis enzyme. Only knowable for
+        # proteins in the substrate config: false elsewhere, which does not mean "enzyme cut".
+        Column("n_term_is_processing_site", "bool"),
+        Column("c_term_is_processing_site", "bool"),
+        Column("intensity", "float"),
+        Column("intensity_share", "float"),  # of the sample's total intensity
+    ),
+    key=("dataset", "sample", "peptide"),
+)
+
 # One row per chain per digestion condition: how reachable the DH was by specific cleavage.
 DIGEST_DIAGNOSTICS = Table(
     "digest_diagnostics",

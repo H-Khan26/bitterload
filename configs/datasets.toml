@@ -100,6 +100,93 @@ used_in = ["phase-3"]
 files = [
     { name = "peptides.txt", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/peptides.txt", sha256 = "223f6afc33ab98ead3840aeb90232b4a34bf026e20b4d223999b3a672a3c6ae8" },
     { name = "sdrf.tsv", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/PXD034139_community_annotated.sdrf.tsv", sha256 = "7aec4dd3f12a3b27fd36d4fee0c3cd7d63d7dcaa10d2b0c6392056f73ac17673" },
+    { name = "parameters.txt", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/parameters.txt", sha256 = "9ed1365ff2d5bb47439102f59f731286ad96188c45ab18a000dda72953897742" },
+]
+
+[datasets.uniprot]
+title = "UniProt entries behind every substrate: alpha-lactalbumin, beta-casein, beta-lactoglobulin, lupin, patatin, pea, potato, soy, whey-wpc80, whey"
+access = "open"
+licence = "CC BY 4.0 (UniProt)"
+source = "UniProtKB REST API; substrate.py caches each entry under data/raw/uniprot/ and the substrate configs pin the sequence by md5"
+used_in = ["phase-1", "phase-3"]
+# No sha256: UniProt rewrites an entry's JSON on every release, so a byte pin goes stale on its
+# own and would make `bitterload data fetch` retry a file that is in fact current. The guard is
+# sequence_md5 in each configs/substrates/*.toml entry, which substrate.mature_chains checks on
+# every build and which fails loudly when a sequence changes; annotation changes that leave the
+# sequence alone are picked up by rebuilding. pinned_by records this so `data status` reads "ok"
+# rather than "unpinned".
+pinned_by = "sequence_md5 in configs/substrates/*.toml, checked by substrate.mature_chains"
+files = [
+    { name = "A0A097H120.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H120.json" },
+    { name = "A0A097H127.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H127.json" },
+    { name = "A0A097H141.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H141.json" },
+    { name = "A0A097H158.json", url = "https://rest.uniprot.org/uniprotkb/A0A097H158.json" },
+    { name = "A0A9D5GVC2.json", url = "https://rest.uniprot.org/uniprotkb/A0A9D5GVC2.json" },
+    { name = "F5B8V6.json", url = "https://rest.uniprot.org/uniprotkb/F5B8V6.json" },
+    { name = "F5B8V7.json", url = "https://rest.uniprot.org/uniprotkb/F5B8V7.json" },
+    { name = "F5B8V8.json", url = "https://rest.uniprot.org/uniprotkb/F5B8V8.json" },
+    { name = "F5B8V9.json", url = "https://rest.uniprot.org/uniprotkb/F5B8V9.json" },
+    { name = "F5B8W0.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W0.json" },
+    { name = "F5B8W1.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W1.json" },
+    { name = "F5B8W2.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W2.json" },
+    { name = "F5B8W3.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W3.json" },
+    { name = "F5B8W4.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W4.json" },
+    { name = "F5B8W5.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W5.json" },
+    { name = "F5B8W7.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W7.json" },
+    { name = "F5B8W8.json", url = "https://rest.uniprot.org/uniprotkb/F5B8W8.json" },
+    { name = "F5B8X0.json", url = "https://rest.uniprot.org/uniprotkb/F5B8X0.json" },
+    { name = "F5B8X1.json", url = "https://rest.uniprot.org/uniprotkb/F5B8X1.json" },
+    { name = "F7J077.json", url = "https://rest.uniprot.org/uniprotkb/F7J077.json" },
+    { name = "M1AMY4.json", url = "https://rest.uniprot.org/uniprotkb/M1AMY4.json" },
+    { name = "M1AMZ1.json", url = "https://rest.uniprot.org/uniprotkb/M1AMZ1.json" },
+    { name = "M1AN26.json", url = "https://rest.uniprot.org/uniprotkb/M1AN26.json" },
+    { name = "O24379.json", url = "https://rest.uniprot.org/uniprotkb/O24379.json" },
+    { name = "P00711.json", url = "https://rest.uniprot.org/uniprotkb/P00711.json" },
+    { name = "P01070.json", url = "https://rest.uniprot.org/uniprotkb/P01070.json" },
+    { name = "P01075.json", url = "https://rest.uniprot.org/uniprotkb/P01075.json" },
+    { name = "P02666.json", url = "https://rest.uniprot.org/uniprotkb/P02666.json" },
+    { name = "P02668.json", url = "https://rest.uniprot.org/uniprotkb/P02668.json" },
+    { name = "P02754.json", url = "https://rest.uniprot.org/uniprotkb/P02754.json" },
+    { name = "P02769.json", url = "https://rest.uniprot.org/uniprotkb/P02769.json" },
+    { name = "P02857.json", url = "https://rest.uniprot.org/uniprotkb/P02857.json" },
+    { name = "P02858.json", url = "https://rest.uniprot.org/uniprotkb/P02858.json" },
+    { name = "P04347.json", url = "https://rest.uniprot.org/uniprotkb/P04347.json" },
+    { name = "P04405.json", url = "https://rest.uniprot.org/uniprotkb/P04405.json" },
+    { name = "P04776.json", url = "https://rest.uniprot.org/uniprotkb/P04776.json" },
+    { name = "P05692.json", url = "https://rest.uniprot.org/uniprotkb/P05692.json" },
+    { name = "P08688.json", url = "https://rest.uniprot.org/uniprotkb/P08688.json" },
+    { name = "P0DO16.json", url = "https://rest.uniprot.org/uniprotkb/P0DO16.json" },
+    { name = "P11827.json", url = "https://rest.uniprot.org/uniprotkb/P11827.json" },
+    { name = "P11828.json", url = "https://rest.uniprot.org/uniprotkb/P11828.json" },
+    { name = "P13915.json", url = "https://rest.uniprot.org/uniprotkb/P13915.json" },
+    { name = "P13918.json", url = "https://rest.uniprot.org/uniprotkb/P13918.json" },
+    { name = "P15838.json", url = "https://rest.uniprot.org/uniprotkb/P15838.json" },
+    { name = "P17979.json", url = "https://rest.uniprot.org/uniprotkb/P17979.json" },
+    { name = "P19594.json", url = "https://rest.uniprot.org/uniprotkb/P19594.json" },
+    { name = "P20347.json", url = "https://rest.uniprot.org/uniprotkb/P20347.json" },
+    { name = "P24627.json", url = "https://rest.uniprot.org/uniprotkb/P24627.json" },
+    { name = "P25974.json", url = "https://rest.uniprot.org/uniprotkb/P25974.json" },
+    { name = "P30941.json", url = "https://rest.uniprot.org/uniprotkb/P30941.json" },
+    { name = "P37831.json", url = "https://rest.uniprot.org/uniprotkb/P37831.json" },
+    { name = "Q00652.json", url = "https://rest.uniprot.org/uniprotkb/Q00652.json" },
+    { name = "Q2MY36.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY36.json" },
+    { name = "Q2MY44.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY44.json" },
+    { name = "Q2MY50.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY50.json" },
+    { name = "Q2MY54.json", url = "https://rest.uniprot.org/uniprotkb/Q2MY54.json" },
+    { name = "Q2XPY0.json", url = "https://rest.uniprot.org/uniprotkb/Q2XPY0.json" },
+    { name = "Q39837.json", url = "https://rest.uniprot.org/uniprotkb/Q39837.json" },
+    { name = "Q3S474.json", url = "https://rest.uniprot.org/uniprotkb/Q3S474.json" },
+    { name = "Q3S479.json", url = "https://rest.uniprot.org/uniprotkb/Q3S479.json" },
+    { name = "Q3S493.json", url = "https://rest.uniprot.org/uniprotkb/Q3S493.json" },
+    { name = "Q3YJS9.json", url = "https://rest.uniprot.org/uniprotkb/Q3YJS9.json" },
+    { name = "Q3YJT2.json", url = "https://rest.uniprot.org/uniprotkb/Q3YJT2.json" },
+    { name = "Q3YJT3.json", url = "https://rest.uniprot.org/uniprotkb/Q3YJT3.json" },
+    { name = "Q41433.json", url = "https://rest.uniprot.org/uniprotkb/Q41433.json" },
+    { name = "Q42369.json", url = "https://rest.uniprot.org/uniprotkb/Q42369.json" },
+    { name = "Q42502.json", url = "https://rest.uniprot.org/uniprotkb/Q42502.json" },
+    { name = "Q43648.json", url = "https://rest.uniprot.org/uniprotkb/Q43648.json" },
+    { name = "Q6PMR6.json", url = "https://rest.uniprot.org/uniprotkb/Q6PMR6.json" },
+    { name = "Q99235.json", url = "https://rest.uniprot.org/uniprotkb/Q99235.json" },
 ]
 
 [datasets.merops]
