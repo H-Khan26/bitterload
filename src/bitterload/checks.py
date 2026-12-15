@@ -9,7 +9,19 @@ import tomllib
 
 import pandas as pd
 
-from bitterload import corpus, enzymes, objective, paths, prereg, registry, schema, substrate
+from bitterload import (
+    chem,
+    corpus,
+    enzymes,
+    labels,
+    objective,
+    paths,
+    prereg,
+    registry,
+    schema,
+    splits,
+    substrate,
+)
 
 
 def _datasets() -> list[str]:
@@ -105,9 +117,124 @@ def _skeleton() -> list[str]:
     return found
 
 
+CHEESE_GROUP_SIZES = {"I": 38, "II": 70, "III": 26, "IV": 75, "V": 26}  # as the compilation states
+
+
+def _threshold_tables() -> list[str]:
+    """The committed threshold tables: shape, units and sequences, without any fetched data."""
+    found = []
+    cheese = pd.read_csv(paths.CURATED / "kuhfeld2023" / "thresholds.csv", comment="#").fillna("")
+    sizes = cheese.groupby("group").size().to_dict()
+    if sizes != CHEESE_GROUP_SIZES:
+        found.append(f"kuhfeld2023: group sizes {sizes} are not {CHEESE_GROUP_SIZES}")
+    for row in cheese.itertuples():
+        sequence = str(row.sequence)
+        if not chem.is_canonical(sequence):
+            if labels.exclusion_reason(sequence) == "":
+                found.append(f"kuhfeld2023: {sequence} is neither canonical nor excludable")
+            continue
+        # Table 2.6 prints VYP with LPPL's length and weight; that one row is known.
+        printed = int(str(row.length_aa)) if row.length_aa else len(sequence)
+        if printed != len(sequence) and sequence != "VYP":
+            found.append(
+                f"kuhfeld2023: {sequence} has {len(sequence)} residues, table says {printed}"
+            )
+
+    xu_chung = pd.read_csv(paths.CURATED / "xu-chung2019" / "thresholds.csv", comment="#")
+    stated = 1000.0 * 10.0 ** -xu_chung["log_inv_T_M"]
+    if not ((stated - xu_chung["threshold_mM"]).abs() < 1e-3).all():
+        found.append("xu-chung2019: threshold_mM does not follow from log_inv_T_M")
+
+    rohrl = pd.read_csv(paths.CURATED / "rohrl2026" / "thresholds.csv", comment="#")
+    for name, frame, column in (
+        ("xu-chung2019", xu_chung, "seq"),
+        ("rohrl2026", rohrl, "sequence"),
+    ):
+        bad = sorted({s for s in frame[column] if not chem.is_canonical(str(s))})
+        if bad:
+            found.append(f"{name}: non-canonical sequences {bad[:5]}")
+
+    # Every citation the label table resolves must give a DOI-shaped or clearly marked id.
+    for citation, identifier in labels.DOI_BY_CITATION.items():
+        if labels.reference_key(citation.title()) == "" and not citation[0].isalpha():
+            found.append(f"labels: citation key '{citation}' does not parse")
+        if not (
+            identifier.startswith("10.")
+            or identifier.startswith(("mediatum", "rnd.", "in-house", "patent"))
+        ):
+            found.append(f"labels: reference id '{identifier}' is not a DOI or a marked stand-in")
+    shaped = [
+        reference
+        for reference in labels.LAB_BY_REFERENCE
+        if not (
+            reference.startswith("10.")
+            or reference.startswith(("mediatum", "rnd.", "in-house", "patent"))
+        )
+    ]
+    if shaped:
+        found.append(f"labels: laboratory keys that are not reference ids: {shaped[:3]}")
+    both = sorted(set(labels.COMPILATIONS) & {"10.1021/jm00393a031"})
+    if both and labels.laboratory("10.1021/jm00393a031") != "fujita":
+        found.append("labels: the QSAR compilation lost its laboratory")
+    return found
+
+
+def _splits() -> list[str]:
+    """Split invariants on the committed curated peptides: one fold each, components closed."""
+    peptides = sorted(
+        {
+            str(s)
+            for s in pd.read_csv(paths.CURATED / "xu-chung2019" / "thresholds.csv", comment="#")[
+                "seq"
+            ]
+        }
+        | {
+            str(s)
+            for s in pd.read_csv(paths.CURATED / "rohrl2026" / "thresholds.csv", comment="#")[
+                "sequence"
+            ]
+        }
+    )
+    found = []
+    components = splits.kmer_components(peptides)
+    if set(components) != set(peptides):
+        found.append(
+            "splits: kmer_components does not place every peptide in exactly one component"
+        )
+    owners: dict[str, str] = {}
+    for peptide in peptides:
+        for start in range(len(peptide) - splits.KMER + 1):
+            stretch = peptide[start : start + splits.KMER]
+            other = owners.setdefault(stretch, components[peptide])
+            if other != components[peptide]:
+                found.append(
+                    f"splits: '{stretch}' spans two components ({other}, {components[peptide]})"
+                )
+    clusters = splits.identity_clusters(peptides)
+    if set(clusters) != set(peptides):
+        found.append(
+            "splits: identity_clusters does not place every peptide in exactly one cluster"
+        )
+    for peptide, representative in clusters.items():
+        if (
+            peptide != representative
+            and splits._identity(peptide, representative) < splits.IDENTITY
+        ):
+            found.append(f"splits: {peptide} sits in {representative} below the identity threshold")
+    return found
+
+
 def run_all() -> list[str]:
     found = []
-    for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton):
+    for check in (
+        _datasets,
+        _substrates,
+        _corpus,
+        _analysis_plan,
+        _skeleton,
+        _threshold_tables,
+        _splits,
+    ):
         found.extend(check())
     found.extend(enzymes.problems(enzymes.load()))
     for directory in (paths.CONFIGS, paths.CURATED, paths.PREREG):

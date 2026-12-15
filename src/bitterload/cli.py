@@ -12,6 +12,7 @@ from bitterload import (
     checks,
     digest,
     enzymes,
+    labels,
     mixture,
     prereg,
     registry,
@@ -180,6 +181,11 @@ def _skeleton(_: argparse.Namespace) -> int:
     return 0
 
 
+def _labels_build(_: argparse.Namespace) -> int:
+    labels.run()
+    return 0
+
+
 def _prereg_status(_: argparse.Namespace) -> int:
     print(prereg.state())
     return 0
@@ -253,6 +259,13 @@ def main(argv: list[str] | None = None) -> int:
     groups.add_parser(
         "skeleton", help="exploratory Phase 1 run: every treatment to baselines, scored"
     ).set_defaults(run=_skeleton)
+
+    lab = groups.add_parser("labels", help="bitter-threshold labels").add_subparsers(
+        dest="command", required=True
+    )
+    lab.add_parser(
+        "build", help="build the label table, the modelling table and the held-out splits"
+    ).set_defaults(run=_labels_build)
 
     pre = groups.add_parser("prereg", help="prediction lock").add_subparsers(
         dest="command", required=True
