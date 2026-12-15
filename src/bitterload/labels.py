@@ -27,6 +27,8 @@ from bitterload import chem, paths, predict, registry, runs, schema, splits
 BPS = ("bps-dump", "BPS_20AUG_all.csv")
 CURATED_SOURCES = ("xu-chung2019", "rohrl2026", "kuhfeld2023")
 LICENCE_TIER = {"bps-dump": "B", "xu-chung2019": "A", "rohrl2026": "A", "kuhfeld2023": "A"}
+COPY_TOLERANCE = 0.3  # log10 units two copies of one measurement may differ by before it counts
+MAX_TASTED_MMOL = 100.0  # above this a "tasted up to" figure is not a concentration in mmol/L
 
 # BPS names a food in three free-text columns; this maps the finest one to the schema vocabulary.
 FOOD_SOURCE = {
@@ -332,6 +334,15 @@ def exclusion_reason(sequence: str) -> str:
     return "non-canonical residues"
 
 
+def _bps_value_kind(threshold: float | None, censored: float | None, micromolar: bool) -> str:
+    """What a BPS row states about its peptide."""
+    if threshold:
+        return "exact"
+    if censored:
+        return "censored, read as umol/L" if micromolar else "censored"
+    return "class only"
+
+
 def _bps_rows() -> pd.DataFrame:
     frame = pd.read_csv(registry.require(*BPS), encoding="utf-8-sig", dtype=str).fillna("")
     frame.columns = [c.replace("ï»¿", "") for c in frame.columns]
@@ -391,6 +402,12 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
         threshold = _number(row["BTT [mmol/L]"])
         tasted = row["Taste threshold [mmol/L]"].strip()
         censored = _number(tasted) if ">" in tasted else None
+        # BPS heads this column mmol/L but copies the cheese studies' umol/L figures into it:
+        # ">1960" for NYYQQKPVA is the 1960 umol/L the compilation prints. Nothing in these
+        # studies was tasted above MAX_TASTED_MMOL, so a larger figure is read as umol/L.
+        read_as_micromolar = censored is not None and censored > MAX_TASTED_MMOL
+        if censored is not None and read_as_micromolar:
+            censored /= 1000.0
         other_taste = _number(tasted) if (">" not in tasted and quality == "not bitter") else None
         base = {
             "peptide": sequence,
@@ -407,12 +424,21 @@ def bps_records() -> tuple[list[dict[str, object]], list[dict[str, str]]]:
             "reference_citation": re.sub(r"\s+", " ", row["References (red=not found)"]).strip(),
             "reference_kind": "original" if reference else "unattributed",
             "co_references": " ".join(dois[1:]),
-            "value_kind": "exact" if threshold else ("censored" if censored else "class only"),
+            "value_kind": _bps_value_kind(threshold, censored, read_as_micromolar),
             "raw_value": row["BTT [mmol/L]"].strip() or tasted,
             "other_taste_threshold_mmol_l": other_taste,
             "food_detail": detail,
             "plant_source": plant,
-            "note": row["Comment to sensory test or"].strip(),
+            "note": "; ".join(
+                part
+                for part in (
+                    row["Comment to sensory test or"].strip(),
+                    "assumed: stated in a mmol/L column, read as umol/L"
+                    if read_as_micromolar
+                    else "",
+                )
+                if part
+            ),
         }
         records.append(base)
         # A bracketed number beside a citation is that paper's own value for the same peptide.
@@ -584,8 +610,22 @@ def measurements(records: pd.DataFrame) -> pd.DataFrame:
 
     A compilation that reports a value without naming whose measurement it is cannot be told
     apart from a copy, so it stays out of the independent set and is marked as a compilation.
+
+    Where two sources copy one measurement with values more than COPY_TOLERANCE apart, one of
+    them has mistranscribed it; the transcription this project made from the CC BY article
+    (tier A) is kept and the other is left out of the value, not averaged into it.
     """
     numeric = records[records["log10_threshold_m"].notna()].copy()
+    numeric["kept"] = True
+    for _, group in numeric.groupby(["peptide", "reference"]):
+        values = group["log10_threshold_m"]
+        if float(values.max() - values.min()) <= COPY_TOLERANCE:
+            continue
+        if group["licence_tier"].nunique() < 2:
+            continue
+        numeric.loc[group.index[group["licence_tier"] != "A"], "kept"] = False
+    superseded = numeric[~numeric["kept"]]
+    numeric = numeric[numeric["kept"]]
     grouped = numeric.groupby(["peptide", "reference"], as_index=False).agg(
         log10_threshold_m=("log10_threshold_m", "mean"),
         spread_within_reference=("log10_threshold_m", lambda s: float(s.max() - s.min())),
@@ -598,6 +638,11 @@ def measurements(records: pd.DataFrame) -> pd.DataFrame:
     original = grouped["reference_kind"] == "original"
     grouped["independent"] = original & ~grouped["reference"].isin(COMPILATIONS)
     grouped["laboratory"] = [laboratory(r) for r in grouped["reference"]]
+    dropped = set(zip(superseded["peptide"], superseded["reference"], strict=True))
+    grouped["superseded_copies"] = [
+        int((peptide, reference) in dropped)
+        for peptide, reference in zip(grouped["peptide"], grouped["reference"], strict=True)
+    ]
     return grouped.sort_values(["peptide", "reference"]).reset_index(drop=True)
 
 
@@ -770,7 +815,7 @@ def noise(records: pd.DataFrame, *, drop_identical: bool = True) -> dict[str, ob
     }
 
 
-def conflicts(records: pd.DataFrame, *, copy_tolerance: float = 0.3) -> pd.DataFrame:
+def conflicts(records: pd.DataFrame, *, copy_tolerance: float = COPY_TOLERANCE) -> pd.DataFrame:
     """Unit and transcription conflicts: the same measurement copied with different values.
 
     Two records that name the same peptide and the same original reference describe one
@@ -976,6 +1021,9 @@ def run() -> Path:
             "peptide_reference_pairs": len(per_reference),
             "independent_pairs": int(per_reference["independent"].sum()),
             "pairs_copied_by_more_than_one_source": int((per_reference["n_sources"] > 1).sum()),
+            "pairs_whose_copies_disagree_and_were_resolved_to_tier_a": int(
+                per_reference["superseded_copies"].sum()
+            ),
             "laboratories": int(
                 per_reference.loc[per_reference["independent"], "laboratory"].nunique()
             ),
