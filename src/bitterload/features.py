@@ -340,25 +340,27 @@ for _model in embed.LANGUAGE_MODELS.values():
 
 # Cache files decompress slowly and an inner loop re-reads the same one many times, so a loaded
 # table is kept in memory and reused while the file on disk has not changed under it.
-_MEMO: dict[Path, tuple[float, int, dict[str, np.ndarray]]] = {}
+_MEMO: dict[Path, tuple[float, int, dict[str, np.ndarray], tuple[str, ...]]] = {}
 
 
-def _read_cache(path: Path) -> dict[str, np.ndarray]:
+def _read_cache(path: Path) -> tuple[dict[str, np.ndarray], tuple[str, ...]]:
+    """Cached rows and the column names they were written under."""
     if not path.exists():
-        return {}
+        return {}, ()
     stat = path.stat()
     remembered = _MEMO.get(path)
     if remembered is not None and remembered[:2] == (stat.st_mtime, stat.st_size):
-        return dict(remembered[2])
+        return dict(remembered[2]), remembered[3]
     with np.load(path, allow_pickle=False) as stored:
         peptides = [str(p) for p in stored["peptides"]]
         values = stored["values"]
+        columns = tuple(str(c) for c in stored["columns"]) if "columns" in stored else ()
     rows = dict(zip(peptides, values, strict=True))
-    _MEMO[path] = (stat.st_mtime, stat.st_size, dict(rows))
-    return rows
+    _MEMO[path] = (stat.st_mtime, stat.st_size, dict(rows), columns)
+    return rows, columns
 
 
-def _write_cache(path: Path, rows: dict[str, np.ndarray]) -> None:
+def _write_cache(path: Path, rows: dict[str, np.ndarray], columns: tuple[str, ...]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     keys = sorted(rows)
     # A unique temporary name, so two processes writing the same cache cannot collide on it.
@@ -367,10 +369,11 @@ def _write_cache(path: Path, rows: dict[str, np.ndarray]) -> None:
         temporary,
         peptides=np.array(keys, dtype=np.str_),
         values=np.array([rows[key] for key in keys]),
+        columns=np.array(columns, dtype=np.str_),
     )
     temporary.replace(path)
     stat = path.stat()
-    _MEMO[path] = (stat.st_mtime, stat.st_size, dict(rows))
+    _MEMO[path] = (stat.st_mtime, stat.st_size, dict(rows), columns)
 
 
 def featurise(
@@ -385,15 +388,21 @@ def featurise(
     check_peptides(peptides)
     wanted = sorted(set(peptides))
     path = featuriser.cache_path(cache_dir)
-    stored = _read_cache(path) if cache else {}
+    stored, stored_columns = _read_cache(path) if cache else ({}, ())
     # A cache file is keyed by version alone, so a featuriser whose columns changed without its
-    # version being bumped would otherwise hand back rows of the wrong width. Every row in one
-    # file has the same width, so the first says it for all of them.
+    # version being bumped would otherwise hand back rows that no longer mean what the column
+    # names say. Comparing the stored names catches a rename or a reorder; a width change is
+    # caught even in a file written before the names were recorded.
     if stored:
         width = next(iter(stored.values())).shape
         if width != (featuriser.dimension,):
             raise ValueError(
                 f"{name}: cached rows are {width}, expected {(featuriser.dimension,)}; "
+                f"delete {path} or bump the featuriser version"
+            )
+        if stored_columns and stored_columns != featuriser.columns:
+            raise ValueError(
+                f"{name}: cached columns no longer match the featuriser's; "
                 f"delete {path} or bump the featuriser version"
             )
     missing = [peptide for peptide in wanted if peptide not in stored]
@@ -406,7 +415,7 @@ def featurise(
             )
         stored.update(zip(missing, computed, strict=True))
         if cache:
-            _write_cache(path, stored)
+            _write_cache(path, stored, featuriser.columns)
     # reshape keeps an empty request two-dimensional rather than collapsing it to shape (0,).
     values = np.array([stored[peptide] for peptide in peptides]).reshape(
         len(peptides), featuriser.dimension
@@ -448,7 +457,7 @@ def cache_state(cache_dir: Path = CACHE_DIR) -> dict[str, int]:
     state = {}
     for name, featuriser in REGISTRY.items():
         path = featuriser.cache_path(cache_dir)
-        state[name] = len(_read_cache(path)) if path.exists() else 0
+        state[name] = len(_read_cache(path)[0]) if path.exists() else 0
     return state
 
 
