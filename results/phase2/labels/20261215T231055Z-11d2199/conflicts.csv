@@ -1,0 +1,7 @@
+peptide,reference,kind,spread_log10,values
+PA,10.1021/jm00393a031,transcription difference,1.2486361520702325,"bps-dump=2,7 (-2.57); kuhfeld2023=47863 (-1.32)"
+DL,10.1271/bbb1961.51.3309 10.1271/bbb1961.52.871,"bitter in one source, not bitter in another",,bps-dump:bitter; bps-dump:not bitter
+EL,10.1002/jsfa.7058 10.1271/bbb1961.51.2389,"bitter in one source, not bitter in another",,bps-dump:bitter; bps-dump:not bitter
+LD,10.1271/bbb1961.51.2389 10.1271/bbb1961.52.871,"bitter in one source, not bitter in another",,bps-dump:bitter; bps-dump:not bitter; kuhfeld2023:bitter
+LE,10.1002/jsfa.7058 10.1271/bbb1961.51.2389 10.1271/bbb1961.52.871,"bitter in one source, not bitter in another",,bps-dump:bitter; bps-dump:bitter; bps-dump:not bitter; kuhfeld2023:bitter
+QDKIHPFAQTQSLVYPFPGPIPNSLPQNIPPLTQTPVVV,10.1080/00021369.1974.10861162,"bitter in one source, not bitter in another",,bps-dump:bitter; kuhfeld2023:not bitter

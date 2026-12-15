@@ -1,0 +1,82 @@
+{
+  "experiment": "phase2/labels",
+  "started_utc": "20261215T231055Z",
+  "git_sha": "11d219977230eb7ccdcd7e2e4eb406f74f7bc1fc",
+  "git_dirty": true,
+  "config": {
+    "sources": {
+      "bps-dump": "B",
+      "xu-chung2019": "A",
+      "rohrl2026": "A",
+      "kuhfeld2023": "A"
+    },
+    "pooling_rule": "one row per peptide; one value per original reference (copies of a reference averaged), then the mean over independent references; a peptide with no attributed original measurement keeps the mean of what the compilations state",
+    "censoring_rule": "a non-bitter record is right-censored only where the source states a concentration tasted ('>x' or 'no or >x'), read as the number after '>'; a plain number on a non-bitter row is that paper's threshold for another taste quality and is not used as a censoring concentration; a peptide any source reports bitter is never censored",
+    "range_rule": "the cheese table's ranges span sources and are not ordered low to high, so they are never averaged across papers: in table 2.5, whose ranges are known to run in the order of their cited papers, a range printing one number per cited paper gives each number to its paper as its own record; a range from one paper is summarised by the geometric mean of its ends; any other range leaves the row without a numeric label, unless that laboratory's own value is known from its paper",
+    "dropped_values": {
+      "FY 102,000": "bad value: 102 mmol/L is 1000x WF's 0,102; Wieser 1976 via two compilations gives 0.74 mM",
+      "GE 403,000": "bad value: 403 mmol/L is 1000x WL's 0,403; Ohyama 1988 Table I gives 1.5 mM",
+      "GF 519,000": "bad value: 519 mmol/L is 1000x WP's 0,519; Otagiri 1985 and Ishibashi 1987b give 1.2 mM, Wieser 1976 15-17 mM"
+    },
+    "wrong_entries": {
+      "kuhfeld2023:DLL": "branched Asp(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+      "kuhfeld2023:ELL": "branched Glu(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+      "xu-chung2019:DLL": "branched Asp(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+      "xu-chung2019:ELL": "branched Glu(Leu)2 of Ohyama 1988 Table I, not the linear tripeptide",
+      "kuhfeld2023:PPFL": "25 umol/L is not in its cited Shinoda 1986b, whose only 0.025 mM value is RGPPFI's; it sits 2 log below similar tetrapeptides"
+    },
+    "likelihood_rule": "the regression likelihood takes the peptides with a numeric threshold plus the right-censored peptides that state a tested concentration; peptides not bitter with no concentration on record stay out of it as an unused class and remain available to the bitter / not-bitter classification task; no bound is imputed",
+    "gate2_rule": "out-of-fold predictions are pooled over all folds within a length stratum and the bootstrap resamples reference groups, so the minimum of 30 peptides applies to the pooled count per stratum, not to a single fold",
+    "primary_design": "leave_study_out",
+    "sensitivity_designs": [
+      "leave_laboratory_out",
+      "kmer",
+      "plant_holdout_strict"
+    ],
+    "laboratory_rule": "leave_laboratory_out sends a peptide to the laboratory behind its primary reference, which is the alphabetically first of its original references, so a peptide several laboratories measured sits in exactly one fold",
+    "plant_holdout_rule": "plant_holdout holds out every peptide a source attributes to a plant food; plant_holdout_strict drops those another food also claims and carries no stratum statement, only one pooled number",
+    "leakage_flag_rule": "leak_<design> marks a peptide that shares a 4-residue stretch, or its unordered composition below four residues, with a peptide in another fold of that design",
+    "free_amino_acids": "single residues are not peptides: they are written to free_amino_acids.csv for the objective's exopeptidase term and kept out of the peptide modelling table",
+    "noise_floor_log10": 0.323,
+    "noise_floor_ci95_log10": [
+      0.244,
+      0.477
+    ],
+    "noise_floor_limit": "no independent repeat exists above three residues",
+    "compilations_not_counted_as_measurements": [
+      "10.1051/lait:1992426",
+      "10.3390/molecules24152846",
+      "10.1080/10408398.2023.2220792",
+      "10.1021/jm00393a031",
+      "10.1007/BF01879606",
+      "unknown: credited to Ney 1971, a prediction paper"
+    ],
+    "designs": [
+      "leave_study_out",
+      "leave_laboratory_out",
+      "plant_holdout",
+      "plant_holdout_strict",
+      "kmer",
+      "identity_cluster"
+    ],
+    "kmer": 4,
+    "identity_threshold": 0.8,
+    "gate2_minimum_pooled_peptides": 30
+  },
+  "config_sha256": "9e69da1dc73a67368c4307cd28151eab52b989fa13434f19d1997b467abf4a2a",
+  "seed": 0,
+  "datasets": {
+    "bps-dump/BPS_20AUG_all.csv": "b02047ea5b045ae3c27c5ec108bb3e2f0a118df984a4769e2515bb909c85aa0f",
+    "xu-chung2019/thresholds.csv": "bcd5c8599ee6245b9675c96ff35b20ec51971d8d82970bcbd0f88b62409fd1f1",
+    "rohrl2026/thresholds.csv": "221c532c8cbec61a29c88aa57dea97e54e8b6b8350353f3f6d2e90db8bfa03bc",
+    "kuhfeld2023/thresholds.csv": "356c863bbf7c2f813dfe0808cd9695b1a02608e331902dcb48ef013a25d68560"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}

@@ -48,11 +48,12 @@ files = [
 ]
 
 [datasets.kuhfeld2023]
-title = "Cheese-derived bitter peptides: 226 peptides, 70 with thresholds"
-access = "restricted"
-licence = "Article CC BY 4.0; the supplement needs a manual browser download"
-source = "Kuhfeld et al., Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792"
+title = "Cheese-derived bitter peptides: 235 rows over five groups (226 peptides), 70 with quantitative thresholds"
+access = "curated"
+licence = "CC BY 4.0 (article); transcribed from the open thesis version of the same chapter"
+source = "Kuhfeld et al., Crit. Rev. Food Sci. Nutr. 2023, doi 10.1080/10408398.2023.2220792; thesis https://ir.library.oregonstate.edu/downloads/ht24ws693 (open, no login), pages 30-36, Tables 2.2-2.6"
 used_in = ["phase-2"]
+files = [{ name = "thresholds.csv" }]
 
 [datasets.kuhfeld2023-length]
 title = "Mean human bitter thresholds by peptide length (2, 3 and 4-25 residues) from the cheese bitter-peptide compilation"
