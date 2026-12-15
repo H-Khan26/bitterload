@@ -524,6 +524,11 @@ class Engine:
         for r in exo:
             split = r.stage.split_dipeptides
             rates = {w.chain.chain_id: self._rates(w, r) for w in active}
+            if split and any(np.any((a > 0) & (d > 0)) for a, d in rates.values()):
+                raise ValueError(
+                    "split_dipeptides needs the aminopeptidase and dipeptidyl rates never both "
+                    "nonzero at one position (ladder.py closed form)"
+                )
             arrays = {w.chain.chain_id: _arrays(populations[w.chain.chain_id]) for w in active}
 
             def stage_cuts(cid: str, tau: float) -> float:

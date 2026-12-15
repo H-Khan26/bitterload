@@ -29,6 +29,10 @@ from r was taken, V(x) = pi(x) + A(x) + D(x) the probability that x was reached,
 
 A dipeptidyl step from e - 2 leaves the dipeptide (e - 2, e) unchanged and is no cut; every other
 step counted above is one cut (one free amino group, one water).
+
+With split_dipeptides the fragment allows only the aminopeptidase step from e - 2, while the
+unbounded chain also races the dipeptidyl step there, so the table above holds only where a and d
+are never both nonzero at one position (engine.py raises otherwise).
 """
 
 from __future__ import annotations
