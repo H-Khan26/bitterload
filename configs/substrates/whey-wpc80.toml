@@ -2,7 +2,7 @@
 # treatments that name a concentrate rather than an ion-exchange isolate.
 #
 # Mass shares of the whey proteins are the midpoints of the bovine ranges in Table 2 of
-# Zandona et al., Foods 2021, 10(5):1067 (doi 10.3390/foods10051067, CC BY): beta-lactoglobulin
+# Pires et al., Foods 2021, 10(5):1067 (doi 10.3390/foods10051067, CC BY): beta-lactoglobulin
 # 53.3-66.0% (midpoint 59.65), alpha-lactalbumin 15.0-20.0% (17.5), serum albumin 6.0-7.0% (6.5),
 # immunoglobulins 11.0-13.3% (12.15), lactoferrin 0.7-3.3% (2.0). Immunoglobulins are NOT
 # represented (their variable regions have no single sequence), and their share is dropped rather
@@ -17,7 +17,7 @@
 name = "whey-wpc80"
 organism = "Bos taurus"
 taxon = 9913
-mass_share_source = "Zandona et al. 2021 Foods 10:1067 Table 2 (bovine midpoints) for the whey proteins, immunoglobulins left out; caseinomacropeptide share assumed at 12% of whey protein"
+mass_share_source = "Pires et al. 2021 Foods 10:1067 Table 2 (bovine midpoints) for the whey proteins, immunoglobulins left out; caseinomacropeptide share assumed at 12% of whey protein"
 mass_share_assumed = true
 
 [[proteins]]
