@@ -80,7 +80,7 @@ MEASURED_PEPTIDOME = Table(
         Column("dh_percent", "float"),
         Column("peptide", "str", peptide=True),
         Column("length", "int"),
-        Column("mass_da", "float"),  # monoisotopic, as MaxQuant reports it
+        Column("mass_da", "float"),  # monoisotopic, carbamidomethyl C, as MaxQuant reports
         Column("leading_protein", "str"),  # MaxQuant leading razor protein
         Column("protein_count", "int"),  # proteins the peptide maps to
         Column("start", "int"),  # 1-based position in the leading protein's precursor

@@ -38,6 +38,7 @@ CONFIG_DIR = paths.CONFIGS / "peptidomes"
 OUTPUT_DIR = paths.PROCESSED / "peptidomes"
 INTENSITY_PREFIX = "Intensity "
 CANONICAL = frozenset(chem.AMINO_ACIDS)
+CARBAMIDOMETHYL_DA = 57.021464  # fixed cysteine modification in the search
 
 RAW_COLUMNS = (
     "Sequence",
@@ -196,11 +197,12 @@ def filter_detectable(peptidome: pd.DataFrame, limits: Detectable) -> pd.DataFra
     """Keep the rows of a simulated peptidome that fall in the measured detectable range.
 
     Takes any table with a `peptide` column (schema.PEPTIDOME included) and compares monoisotopic
-    masses, the masses MaxQuant reports.
+    masses with every cysteine carbamidomethylated, the masses MaxQuant reports.
     """
     peptides = peptidome["peptide"].astype(str)
     length = peptides.str.len().to_numpy()
     mass = chem.peptide_masses(peptides, monoisotopic=True)
+    mass += peptides.str.count("C").to_numpy(dtype=float) * CARBAMIDOMETHYL_DA
     keep = (
         (length >= limits.min_length)
         & (length <= limits.max_length)
