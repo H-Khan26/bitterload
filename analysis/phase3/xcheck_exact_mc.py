@@ -10,6 +10,12 @@ molecules is binomial and z = (mean - y) / sqrt(y (1 - y) / R) should look stand
 spans expected at least FLOOR times per molecule. Spans the exact form gives zero yield must
 never be sampled. Cuts per molecule are compared with their standard error.
 
+Cases beyond the presets: aminopeptidase and dipeptidyl rates both nonzero at one position
+(no-split mode; split mode must refuse it), residue-dependent aminopeptidase factors, three
+endo stages with phi in the middle one, and component shares on a substrate where one component
+has no site on one chain (a 50-residue window of glycinin P04405 without D or E, so the
+glutamyl endopeptidase of Alcalase cannot cut it). The largest |z| of each case is listed last.
+
     uv run python analysis/phase3/xcheck_exact_mc.py
 """
 
@@ -23,6 +29,8 @@ from bitterload import digest, enzymes, nulls, parameters, substrate
 from bitterload.engine import Engine
 from bitterload.parameters import Stage
 from bitterload.ruledigest import chain_rng
+from bitterload.specificity import LadderModel
+from bitterload.substrate import Chain
 
 FLOOR = 0.01
 H_TOT = 7.8
@@ -61,6 +69,71 @@ flavour_heavy = replace(
     },
 )
 SOY3 = ["P04776:20-306", "P02858:121-378", "P19594:82-158"]
+
+# Aminopeptidase unblocked, so at every X-P-Y it races the dipeptidyl peptidase.
+overlap = replace(
+    p3,
+    allocation="per-chain",
+    models={
+        **p3.models,
+        "flavourzyme/leucine aminopeptidase": LadderModel(blocked_p1="", blocked_p1_prime=""),
+        "flavourzyme/dipeptidyl peptidase IV": LadderModel(rate=0.7),
+    },
+)
+overlap_split = replace(
+    overlap,
+    plans={
+        **p3.plans,
+        "flavourzyme": (
+            Stage(kind="endo", dh_share=0.6),
+            Stage(kind="exo", dh_share=0.4, split_dipeptides=True),
+        ),
+    },
+)
+residue_rates = replace(
+    flavour_split,
+    models={
+        **p3.models,
+        "flavourzyme/leucine aminopeptidase": LadderModel(
+            residue_factors={
+                "L": 4.0,
+                "F": 2.0,
+                "M": 2.0,
+                "A": 0.5,
+                "S": 0.3,
+                "G": 0.2,
+                "E": 0.1,
+                "D": 0.1,
+            },
+            blocked_p1="P",
+            blocked_p1_prime="P",
+        ),
+    },
+)
+three_stage = replace(
+    p3,
+    plans={
+        **p3.plans,
+        "alcalase": (
+            replace(p3.plans["alcalase"][0], dh_share=0.4),
+            Stage(kind="endo", preparation="trypsin", dh_share=0.3, intact_fraction=0.3),
+            Stage(kind="endo", preparation="chymotrypsin", dh_share=0.3),
+        ),
+    },
+)
+host = chains["P04405:301-480"]
+window = Chain(
+    chain_id="window:P04405:339-388",
+    accession="WINDOW",
+    name="glycinin window without D or E",
+    protein_class="test",
+    start=339,
+    end=388,
+    sequence=host.sequence[38:88],
+    native_peptide=False,
+)
+assert not set("DE") & set(window.sequence)
+chains[window.chain_id] = window
 
 CASES = [
     # label, params, preparation, chains, DH, mechanism, replicates
@@ -129,6 +202,42 @@ CASES = [
         4000,
     ),
     (
+        "aminopeptidase and dipeptidyl rates overlap, no split (flavourzyme, per-chain)",
+        overlap,
+        "flavourzyme",
+        ["P02858:121-378", "P08688:1-231"],
+        15.0,
+        "one-by-one",
+        4000,
+    ),
+    (
+        "residue-dependent aminopeptidase factors, split, phi 0.2 (flavourzyme, shared)",
+        residue_rates,
+        "flavourzyme",
+        ["P02858:121-378", "P08688:1-231"],
+        20.0,
+        "zipper",
+        4000,
+    ),
+    (
+        "three endo stages, phi 0.3 in the middle (alcalase, trypsin, chymotrypsin; shared)",
+        three_stage,
+        "alcalase",
+        SOY3,
+        14.0,
+        "zipper",
+        20000,
+    ),
+    (
+        "shares with a chain one component cannot cut (alcalase on glycinin + D/E-free window)",
+        p3,
+        "alcalase",
+        ["P04776:20-306", window.chain_id],
+        10.0,
+        "one-by-one",
+        20000,
+    ),
+    (
         "random-cleavage null (every bond, per-chain)",
         nulls.random_params(replace(p3, allocation="per-chain"), preparations["neutrase"]),
         "neutrase",
@@ -140,6 +249,7 @@ CASES = [
 ]
 
 failures = 0
+largest: dict[str, float] = {}
 for label, params, key, ids, dh, mechanism, replicates in CASES:
     start = time.time()
     picked = [chains[i] for i in ids]
@@ -164,6 +274,7 @@ for label, params, key, ids, dh, mechanism, replicates in CASES:
         cuts_arr = np.asarray(cuts, dtype=float)
         z_cuts = (cuts_arr.mean() - expected_cuts) / (cuts_arr.std(ddof=1) / np.sqrt(replicates))
         mass_exact = sum(v * (e - s) for (s, e), v in exact.items()) / w.chain.length
+        largest[label] = max(largest.get(label, 0.0), float(np.abs(z).max(initial=0)))
         bad = bool(impossible) or np.abs(z).max(initial=0) > 5.5 or abs(z_cuts) > 4.5
         failures += bad
         print(
@@ -183,4 +294,29 @@ for label, params, key, ids, dh, mechanism, replicates in CASES:
                 f"status {sorted({r['status'] for r in rows})}"
             )
     print(f"  ({time.time() - start:.1f} s)")
-print(f"\n{failures} failing chain(s)")
+
+# Split mode cannot use the closed form where both rates race; the engine must refuse it.
+spec = digest.DigestSpec("check", "flavourzyme", 15.0, H_TOT)
+try:
+    Engine(overlap_split).solve(spec, [chains["P02858:121-378"]], preparations["flavourzyme"])
+    refused = False
+    failures += 1
+except ValueError:
+    refused = True
+print(f"\nsplit dipeptides with overlapping exo rates refused: {refused}")
+
+# On a substrate where the glutamyl endopeptidase has no site at all, it is dropped visibly.
+spec = digest.DigestSpec("check", "alcalase", 10.0, H_TOT)
+alone = Engine(p3).run(spec, [window], preparations["alcalase"])
+dropped = sorted(set(alone.stages["dropped_components"].dropna()))
+mixed = Engine(p3).run(spec, [chains["P04776:20-306"], window], preparations["alcalase"])
+print(
+    f"dropped_components on the window alone: {dropped}; on glycinin + window: "
+    f"{sorted(set(mixed.stages['dropped_components'].dropna())) or 'none'}"
+)
+failures += dropped != ["glutamyl endopeptidase BL"]
+
+print("\nlargest |z| per case:")
+for label, value in largest.items():
+    print(f"  {value:5.2f}  {label}")
+print(f"\n{failures} failing chain(s) or check(s)")

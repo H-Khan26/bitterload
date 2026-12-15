@@ -17,6 +17,13 @@ budget, and for endo stages phi and the component activity shares (None = Phase 
 sites, each site weight the largest component weight). Every block carries a status (cited,
 derived, assumed, fitted) and a source.
 
+A share is a component's share of the initial cutting rate on the whole mixture: its weights
+are divided by their abundance-weighted mean over every bond of the digested chains. It is not
+the rate share on any single chain, so under per-chain allocation it sets no chain's split and
+the same value means different things on different substrates; a component with no site on the
+substrate is dropped and the others share its part (engine.py). phi is decided independently in
+each endo stage for whole original molecules (assumed; engine.py).
+
 configs/engine.toml holds the named presets: "phase1" reproduces the Phase 1 engine exactly;
 "phase3" is the cited and assumed starting point for fitting.
 """

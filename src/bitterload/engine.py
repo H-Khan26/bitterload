@@ -8,27 +8,39 @@ as in Phase 1) or shared (one t for the whole mixture, so site-rich chains are c
 
 Components of one endo stage combine in one of two ways. Without activity shares a site weighs
 the largest component weight (the Phase 1 union: with 0/1 rules every site weighs 1). With
-shares, w_b = sum_c share_c w_cb / mean_c, where mean_c is component c's mean weight per bond over
-the substrate; share_c is then component c's share of the initial cutting rate on the substrate.
+shares, w_b = sum_c share_c w_cb / mean_c / sum of the shares, where mean_c is component c's
+weight per bond averaged over every bond of the mixture's digested (non-native) chains, each
+chain weighted by its abundance in umol/g. share_c is thus component c's share of the initial
+cutting rate on the whole mixture. It is not the rate share on any single chain (a chain poor in
+c's sites is cut mostly by the others), so under per-chain allocation, where each chain is solved
+alone, a share sets no chain's rate split, and the same share means different things on
+different substrates. A component with no site anywhere on the substrate (mean_c = 0) is
+dropped, the remaining shares are renormalised, and the stage diagnostics name it in
+dropped_components.
 
 Mechanism factor phi: in each endo stage a share phi of the molecules escapes the stage and the
-rest is cut harder, so the stage still reaches its share of the DH. Molecules thus fall into
-classes by which stages attacked them; within a class the sites stay independent with
+rest is cut harder, so the stage still reaches its share of the DH. Assumed: the escape is
+decided independently in each stage for whole original chain molecules, so a molecule cut in
+stage 1 can still escape stage 2 (its fragments then all escape together). Molecules thus fall
+into classes by which stages attacked them; within a class the sites stay independent with
 p_b = 1 - prod over attacking stages of (1 - p_kb). Fragment yields are exact per class
 (yield = p_i p_j prod(1 - p_k) over interior sites; one p factor for a terminal fragment) and the
 peptidome is their mixture. phi = 0 is one-by-one; DigestSpec.mechanism must say "zipper"
 exactly when some stage has phi > 0.
 
 Sequential stages: endo stages compose through the classes above (an enzyme added partway
-through), then exo stages trim the resulting population (ladder.py, closed form). The DH budget
-is split by each stage's dh_share; exo cuts count toward the DH because each frees an amino
-group. Endo stages after exo stages are not supported.
+through), then exo stages trim the resulting population (ladder.py, closed form). Assumed: exo
+stages trim every molecule, including chains that escaped every endo stage intact. The DH
+budget is split by each stage's dh_share; exo cuts count toward the DH because each frees an
+amino group. Endo stages after exo stages are not supported. complete=True (the complete null)
+cuts every endo site and drops the exo stages and phi.
 
 What plays the role of p > 1: a stage's target is reachable only up to its capacity, the cuts at
 infinite exposure (every remaining site, or every ladder run to its stop). p_raw = target /
 capacity; above 1 the stage is saturated, simulated at infinite exposure, and the DH reached
 falls short. Under weights p_raw_effective = target / (capacity x S_eff / S), with S_eff the
-Kish effective number of sites, flags a DH that only minor sites can supply.
+Kish effective number of sites, is a heuristic flag for a DH that only minor sites can supply;
+it is not a probability, and values above 1 do not mean the DH is out of reach.
 
 With the "phase1" preset (rule weights, per-chain, phi = 0, no exo) every chain takes the closed
 form p = site_probability(...) and ruledigest.expected_chain, so the output equals RuleDigester.
@@ -73,6 +85,7 @@ class ResolvedStage:
     components: tuple[Component, ...]
     allocation: str
     phi: float = 0.0
+    dropped: tuple[str, ...] = ()  # endo components with no site anywhere on the substrate
 
 
 @dataclass
@@ -159,7 +172,7 @@ def combine_weights(
 ) -> np.ndarray:
     if shares is None:
         return per_component[0] if len(per_component) == 1 else np.maximum.reduce(per_component)
-    total = sum(shares)
+    total = sum(share for share, mean in zip(shares, means, strict=True) if mean > 0)
     weight = np.zeros_like(per_component[0])
     for w, share, mean in zip(per_component, shares, means, strict=True):
         if mean > 0 and share > 0:
@@ -328,17 +341,19 @@ class Engine:
                 if r.stage.shares is None
                 else [float(r.stage.shares[c.name]) for c in r.components]
             )
-            means = [0.0] * len(r.components)
-            if shares is not None:
-                active = [w for w in work if w.active]
-                total_bonds = sum(w.umol * w.bonds for w in active)
-                means = [
-                    sum(w.umol * float(per_chain[w.chain.chain_id][i].sum()) for w in active)
-                    / total_bonds
-                    if total_bonds
-                    else 0.0
-                    for i in range(len(r.components))
-                ]
+            # Abundance-weighted mean weight per bond over the mixture's digested chains.
+            active = [w for w in work if w.active]
+            total_bonds = sum(w.umol * w.bonds for w in active)
+            means = [
+                sum(w.umol * float(per_chain[w.chain.chain_id][i].sum()) for w in active)
+                / total_bonds
+                if total_bonds
+                else 0.0
+                for i in range(len(r.components))
+            ]
+            r.dropped = tuple(
+                c.name for c, mean in zip(r.components, means, strict=True) if mean <= 0
+            )
             for w in work:
                 w.weights.append(combine_weights(per_chain[w.chain.chain_id], shares, means))
         for w in work:
@@ -449,6 +464,7 @@ class Engine:
                 "components": "; ".join(c.name for c in r.components),
                 "allocation": r.allocation,
                 "chain_id": w.chain.chain_id,
+                "dropped_components": "; ".join(r.dropped) or None,
                 "status": "complete" if self.complete else "saturated" if saturated else "cut",
                 "dh_share": r.stage.dh_share,
                 "intact_fraction": r.phi,
@@ -583,6 +599,7 @@ class Engine:
                         "components": "; ".join(c.name for c in r.components),
                         "allocation": r.allocation,
                         "chain_id": cid,
+                        "dropped_components": None,
                         "status": "saturated" if saturated[cid] else "cut",
                         "dh_share": r.stage.dh_share,
                         "intact_fraction": float("nan"),

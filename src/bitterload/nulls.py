@@ -1,6 +1,7 @@
 """Null and control digests behind the same contract as the engine (digest.Digester).
 
-  complete           every endo site of every non-native chain cut, whatever the DH (exact)
+  complete           every endo site of every non-native chain cut, whatever the DH (exact);
+                     assumed: exo stages and phi are dropped, so it is the endo limit only
   random cleavage    every bond equally likely, at the matched DH; one endo stage, phi = 0, no
                      exo pass (exact)
   shuffled substrate each chain's residues shuffled with a generator seeded from the seed and

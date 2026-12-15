@@ -112,6 +112,8 @@ STAGE_DIAGNOSTICS = Table(
         Column("components", "str"),
         Column("allocation", "str", allowed=("per-chain", "shared")),
         Column("chain_id", "str"),
+        # Endo components with no site anywhere on the substrate; their share went to the others.
+        Column("dropped_components", "str", nullable=True),
         Column("status", "str", allowed=("cut", "saturated", "complete")),
         Column("dh_share", "float"),
         Column("intact_fraction", "float", nullable=True),  # phi; empty for exo stages
@@ -120,7 +122,9 @@ STAGE_DIAGNOSTICS = Table(
         Column("sites_effective", "float", nullable=True),  # Kish (sum w)^2 / sum w^2, endo
         Column("bond_fraction_target", "float"),  # the stage's share of the target
         Column("p_raw", "float"),  # target / capacity at infinite exposure; > 1 unreachable
-        Column("p_raw_effective", "float", nullable=True),  # target / (capacity S_eff / S)
+        # target / (capacity S_eff / S): a heuristic flag for a DH only minor sites supply, not a
+        # probability; above 1 the DH is still reachable unless p_raw is above 1 too.
+        Column("p_raw_effective", "float", nullable=True),
         Column("bond_fraction_reached", "float"),  # new cuts in this stage per bond
     ),
     key=("substrate", "enzyme", "dh_percent", "stage", "chain_id"),

@@ -40,7 +40,8 @@ class CountFactor:
     """Factor by how many of `positions` hold a residue from `residues`.
 
     factors[n] applies when n positions match, so len(factors) == len(positions) + 1. When any
-    listed position lies beyond the chain end, `absent` applies instead (if given).
+    listed position lies beyond the chain end, `absent` applies instead (if given). For the
+    trypsin rule of configs/engine.toml the absent value is assumed (see the note there).
     """
 
     positions: tuple[str, ...]

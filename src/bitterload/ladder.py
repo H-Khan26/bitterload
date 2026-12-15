@@ -1,5 +1,8 @@
 """Exopeptidase pass in closed form: N-terminal ladder trimming of a population of fragments.
 
+Assumed: an exo stage acts on every molecule the endo stages leave, chains that escaped every
+endo stage intact included, and on every N-terminus at once with no competition for enzyme.
+
 Each N-terminus of a fragment is a continuous-time Markov chain on its position s in the chain:
 an aminopeptidase step s -> s + 1 at rate a[s] releases residue s as a free amino acid, a
 dipeptidyl step s -> s + 2 at rate d[s] releases the dipeptide (s, s + 1). Rates are the stage
