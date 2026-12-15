@@ -1,8 +1,10 @@
 """Digestion contract: substrate chains plus an enzyme preparation in, a peptidome out.
 
-Phase 1 fills this with a rule-level engine (uniform probability over an enzyme's sites); Phase 3
-replaces the probabilities with fitted site weights and adds the exopeptidase pass. Both honour
-the same contract, so everything downstream is unchanged.
+Phase 1 fills this with a rule-level engine (ruledigest.py: uniform probability over an enzyme's
+sites); Phase 3 (engine.py) adds site weights, shared exposure, the mechanism factor phi,
+sequential stages and the exopeptidase pass, and nulls.py the null digests. All honour the same
+contract, so everything downstream is unchanged. mechanism "zipper" means some endo stage
+leaves a share phi of the molecules intact (engine.py).
 
 DH bookkeeping: a reported DH is h / h_tot with the study's h_tot convention (7.8 meq/g for soy
 by Adler-Nissen), while the chains carry 8.5-9.1 mmol of bonds per gram. cleaved_bond_fraction

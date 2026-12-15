@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import math
 import sys
 from dataclasses import asdict
@@ -11,8 +12,11 @@ from pathlib import Path
 from bitterload import (
     checks,
     digest,
+    engine,
     enzymes,
+    merops,
     mixture,
+    parameters,
     prereg,
     registry,
     ruledigest,
@@ -94,7 +98,9 @@ def _digest_inputs(args: argparse.Namespace) -> list[str]:
         found.append(f"--dh {args.dh} is outside (0, 100]")
     if not (math.isfinite(args.h_tot) and args.h_tot > 0.0):
         found.append(f"--h-tot {args.h_tot} must be a positive finite number")
-    if args.mechanism != ruledigest.MECHANISM:
+    if args.preset and args.params:
+        found.append("give --preset or --params, not both")
+    if args.mechanism != ruledigest.MECHANISM and not (args.preset or args.params):
         found.append(
             f"mechanism '{args.mechanism}' is not implemented; the rule-level engine "
             f"supports only '{ruledigest.MECHANISM}'"
@@ -133,13 +139,19 @@ def _digest(args: argparse.Namespace) -> int:
         shares = mixture.normalised(
             _parse_shares(args.share) or mixture.equal_shares(chains), chains
         )
-        digester = ruledigest.RuleDigester(shares, method=args.method)
+        params = _engine_params(args)
+        digester: ruledigest.RuleDigester | engine.Engine
+        if params is None:
+            digester = ruledigest.RuleDigester(shares, method=args.method)
+        else:
+            digester = engine.Engine(params, shares=shares, method=args.method)
         result = digester.run(spec, chains, preparation)
     except ValueError as error:
         print(f"error: {error}")
         return 1
     config = {
-        "engine": "ruledigest",
+        "engine": "ruledigest" if params is None else "engine",
+        "params": None if params is None else params.to_dict(),
         "method": digester.method,
         "spec": asdict(spec),
         "mass_shares": shares,
@@ -151,6 +163,8 @@ def _digest(args: argparse.Namespace) -> int:
         run.use_file(path)
     result.peptidome.to_parquet(run.directory / "peptidome.parquet", index=False)
     result.diagnostics.to_csv(run.directory / "diagnostics.csv", index=False)
+    if result.stages is not None:
+        result.stages.to_csv(run.directory / "stages.csv", index=False)
     run.write_record()
 
     totals = ruledigest.summary(result, spec.h_tot_reported)
@@ -172,6 +186,27 @@ def _digest(args: argparse.Namespace) -> int:
     if len(ignored):
         print(f"ignored exopeptidase components: {ignored[0]}")
     print(f"-> {run.directory}")
+    return 0
+
+
+def _engine_params(args: argparse.Namespace) -> parameters.EngineParams | None:
+    """Engine parameters from --preset or a --params JSON file; None for the rule engine."""
+    if args.preset:
+        return parameters.preset(args.preset)
+    if args.params:
+        return parameters.EngineParams.from_dict(json.loads(Path(args.params).read_text()))
+    return None
+
+
+def _engine_matrices(_: argparse.Namespace) -> int:
+    print(f"-> {merops.write()}")
+    return 0
+
+
+def _engine_presets(_: argparse.Namespace) -> int:
+    for name, entry in parameters.presets().items():
+        plans = sorted(entry.get("plans", {})) or "none"
+        print(f"{name:10s} allocation {entry.get('allocation', 'per-chain')}, plans for {plans}")
     return 0
 
 
@@ -227,7 +262,19 @@ def main(argv: list[str] | None = None) -> int:
         run=_enzymes_list
     )
 
-    dig = groups.add_parser("digest", help="simulate a peptidome with the rule-level engine")
+    eng = groups.add_parser("engine", help="digestion engine parameters").add_subparsers(
+        dest="command", required=True
+    )
+    eng.add_parser(
+        "matrices", help="derive the MEROPS matrices into configs/merops_matrices.toml"
+    ).set_defaults(run=_engine_matrices)
+    eng.add_parser("presets", help="list the presets in configs/engine.toml").set_defaults(
+        run=_engine_presets
+    )
+
+    dig = groups.add_parser(
+        "digest", help="simulate a peptidome (rule-level engine, or --preset / --params)"
+    )
     dig.add_argument("--substrate", required=True, help="substrate config name, such as soy")
     dig.add_argument("--enzyme", required=True, help="preparation key or name, such as alcalase")
     dig.add_argument("--dh", type=float, required=True, help="degree of hydrolysis in percent")
@@ -241,6 +288,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     dig.add_argument("--replicates", type=int, default=200, help="monte-carlo digests per chain")
     dig.add_argument("--seed", type=int, default=0)
+    dig.add_argument("--preset", help="engine preset from configs/engine.toml, such as phase3")
+    dig.add_argument("--params", help="JSON file of engine parameters (EngineParams.to_dict)")
     dig.add_argument(
         "--share",
         action="append",

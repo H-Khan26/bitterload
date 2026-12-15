@@ -1,7 +1,8 @@
 """Phase 1 walking skeleton: substrate + enzyme + DH in, baseline numbers per treatment out.
 
 Every corpus treatment with a reported DH, a mapped substrate, a stated h_tot and a simulable
-preparation is digested with the exact rule-level engine and given five baselines (DH, the
+preparation is digested with the engine preset named in configs/skeleton.toml ("phase1" is the
+exact rule-level engine) and given five baselines (DH, the
 length-only bitter load, abundance-weighted Q, the hydrophobic-P1 share of cuts, and the bitter
 load of complete digestion). Only the development study named in configs/skeleton.toml is
 scored, through corpus.outcomes() with its default role. Results are exploratory.
@@ -10,7 +11,6 @@ scored, through corpus.outcomes() with its default role. Results are exploratory
 from __future__ import annotations
 
 import tomllib
-from dataclasses import asdict
 from pathlib import Path
 from typing import Any
 
@@ -21,7 +21,9 @@ from bitterload import (
     baselines,
     corpus,
     digest,
+    engine,
     enzymes,
+    parameters,
     paths,
     rankstats,
     ruledigest,
@@ -115,23 +117,26 @@ def select(
 
 
 def predict(
-    todo: pd.DataFrame, preparations: dict[str, enzymes.Preparation], bands: pd.DataFrame
+    todo: pd.DataFrame,
+    preparations: dict[str, enzymes.Preparation],
+    bands: pd.DataFrame,
+    params: parameters.EngineParams,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """One prediction row and the per-chain diagnostics for every selected treatment."""
     chains: dict[str, list[Chain]] = {}
     complete: dict[tuple[str, str, float], float] = {}
     rows, diagnostics = [], []
-    engine = ruledigest.RuleDigester()
+    digester = engine.Engine(params)
     for row in todo.to_dict(orient="records"):
         name = row["substrate_config"]
         chains.setdefault(name, substrate.build(name))
         preparation = preparations[row["preparation"]]
         spec = digest.DigestSpec(name, preparation.key, row["dh_percent"], row["h_tot_reported"])
-        result = engine.run(spec, chains[name], preparation)
+        result = digester.run(spec, chains[name], preparation)
         load = baselines.length_bitter_load(result.peptidome, bands, row["protein_g_per_l"])
         key = (name, preparation.key, row["protein_g_per_l"])
         if key not in complete:
-            full = ruledigest.RuleDigester(complete=True).run(spec, chains[name], preparation)
+            full = engine.Engine(params, complete=True).run(spec, chains[name], preparation)
             complete[key] = baselines.length_bitter_load(
                 full.peptidome, bands, row["protein_g_per_l"]
             )["sum_dot"]
@@ -303,6 +308,7 @@ def scored_outcomes(study: str) -> pd.DataFrame:
 
 def run() -> Path:
     config = load_config()
+    params = parameters.preset(config["engine"]["preset"])
     preparations = enzymes.load()
     bands = baselines.length_thresholds(config["threshold_scheme"])
     todo, skipped = select(config, preparations)
@@ -311,7 +317,7 @@ def run() -> Path:
         {
             "label": LABEL,
             "skeleton": config,
-            "engine": {**asdict(ruledigest.RuleDigester()), "mechanism": ruledigest.MECHANISM},
+            "engine": {**engine.Engine(params).describe(), "mechanism": "one-by-one"},
             "mass_shares": "equal per parent protein",
             "thresholds": bands.drop(columns=["quote"]).to_dict(orient="records"),
             "baselines": list(BASELINES),
@@ -327,7 +333,7 @@ def run() -> Path:
         for path in substrate.source_files(name):
             record.use_file(path)
 
-    predictions, diagnostics = predict(todo, preparations, bands)
+    predictions, diagnostics = predict(todo, preparations, bands, params)
     units = scoring_units(predictions, config["scored_study"])
     outcomes = record.use_frame(
         f"corpus.outcomes() development rows of {config['scored_study']}",

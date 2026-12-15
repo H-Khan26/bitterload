@@ -5,6 +5,9 @@ scored_study = "meinlschmidt2016"
 threshold_scheme = "primary"  # rows of data/curated/kuhfeld2023-length/thresholds.csv
 seed = 0
 
+[engine]
+preset = "phase1"  # configs/engine.toml; phase1 is the Phase 1 rule-level engine exactly
+
 # Study substrate text (studies.csv, verbatim) -> substrate config. Unlisted texts are skipped.
 [substrates]
 "soy protein isolate" = "soy"
