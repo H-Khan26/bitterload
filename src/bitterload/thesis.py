@@ -77,7 +77,7 @@ def problems(dataset: str) -> list[str]:
 
     mature = _mature(proteins)
     bad = set()
-    distinct = peptides.drop_duplicates(["protein", "variant", "start", "end"])
+    distinct = peptides.drop_duplicates(["protein", "variant", "start", "end", "sequence"])
     for row in distinct.to_dict("records"):
         protein, variant = str(row["protein"]), _variant(row["variant"])
         start, end = int(row["start"]), int(row["end"])
@@ -88,9 +88,8 @@ def problems(dataset: str) -> list[str]:
             bad.add(f"{protein}[{start}-{end}]{variant} sequence differs from its positions")
     found += [f"{dataset}/peptides: {b}" for b in sorted(bad)]
 
-    for row in (
-        frames["sites"].drop_duplicates(["protein", "variant", "p1_position"]).to_dict("records")
-    ):
+    sites = frames["sites"].drop_duplicates(["protein", "variant", "p1_position", "p1_residue"])
+    for row in sites.to_dict("records"):
         sequence = mature.get((str(row["protein"]), _variant(row["variant"])), "")
         position = int(row["p1_position"])
         if not 1 <= position <= len(sequence) or sequence[position - 1] != row["p1_residue"]:
