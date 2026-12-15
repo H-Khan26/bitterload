@@ -9,7 +9,18 @@ import tomllib
 
 import pandas as pd
 
-from bitterload import corpus, enzymes, objective, paths, prereg, registry, schema, substrate
+from bitterload import (
+    corpus,
+    enzymes,
+    objective,
+    parameters,
+    paths,
+    prereg,
+    registry,
+    schema,
+    specificity,
+    substrate,
+)
 
 
 def _datasets() -> list[str]:
@@ -99,15 +110,41 @@ def _skeleton() -> list[str]:
             for study in config[table]
             if study not in studies.index
         ]
+    preset = config.get("engine", {}).get("preset")
+    if preset not in parameters.presets():
+        found.append(f"skeleton.engine.preset: '{preset}' is not in configs/engine.toml")
     scored = config["scored_study"]
     if scored not in studies.index or studies.loc[scored, "role"] != "development":
         found.append(f"skeleton.scored_study: '{scored}' is not a development study")
     return found
 
 
+def _engine() -> list[str]:
+    """Every preset loads, names only known preparations and matrices, and states statuses."""
+    found = []
+    preparations = enzymes.load()
+    for name, raw in tomllib.loads(parameters.MATRICES.read_text()).items():
+        if raw.get("status") not in specificity.STATUSES:
+            found.append(f"merops_matrices.{name}: status must be one of {specificity.STATUSES}")
+        found += specificity.table_problems(f"merops_matrices.{name}", raw.get("factors", {}))
+    for name in parameters.presets():
+        try:
+            params = parameters.preset(name)
+        except ValueError as error:
+            found.append(f"engine.{name}: {error}")
+            continue
+        found += parameters.problems(params, preparations)
+        for key in params.models:
+            known = {f"{p.key}/{c.name}" for p in preparations.values() for c in p.components}
+            ids = {c.merops_id for p in preparations.values() for c in p.components}
+            if key not in known | ids:
+                found.append(f"engine.{name}.models: '{key}' names no component")
+    return found
+
+
 def run_all() -> list[str]:
     found = []
-    for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton):
+    for check in (_datasets, _substrates, _corpus, _analysis_plan, _skeleton, _engine):
         found.extend(check())
     found.extend(enzymes.problems(enzymes.load()))
     for directory in (paths.CONFIGS, paths.CURATED, paths.PREREG):

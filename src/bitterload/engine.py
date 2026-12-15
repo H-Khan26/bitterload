@@ -96,6 +96,15 @@ class ChainWork:
         return not self.chain.native_peptide and self.bonds > 0
 
 
+@dataclass
+class Solved:
+    stages: list[ResolvedStage]
+    work: list[ChainWork]
+    populations: dict[str, Spans]  # chain id -> expected copies of each span per molecule
+    exo_plans: list[ExoPlan]
+    ignored: str | None
+
+
 def solve_exposure(multiplier: np.ndarray, weight: np.ndarray, target: float) -> float:
     """t with sum m (1 - exp(-t w)) = target; inf at or beyond the capacity sum m (w > 0)."""
     live = (weight > 0) & (multiplier > 0)
@@ -159,13 +168,16 @@ class Engine:
 
     shares are mass shares per parent protein (mixture.py); params the fit surface
     (parameters.EngineParams); method "expected" (exact) or "monte-carlo"; complete cuts every
-    endo site of every non-native chain whatever the DH (no exo stage).
+    endo site of every non-native chain whatever the DH (no exo stage). retile (Monte Carlo
+    only) puts each sampled molecule's pieces back in random order along the chain: the
+    length-matched null (nulls.py).
     """
 
     params: EngineParams = field(default_factory=EngineParams)
     shares: Mapping[str, float] | None = None
     method: str = "expected"
     complete: bool = False
+    retile: bool = False
 
     def digest(
         self, spec: DigestSpec, chains: list[Chain], preparation: Preparation
@@ -179,6 +191,7 @@ class Engine:
             "shares": None if self.shares is None else dict(self.shares),
             "method": self.method,
             "complete": self.complete,
+            "retile": self.retile,
         }
 
     # -- plan -------------------------------------------------------------------------------
@@ -229,11 +242,14 @@ class Engine:
 
     # -- run --------------------------------------------------------------------------------
 
-    def run(self, spec: DigestSpec, chains: list[Chain], preparation: Preparation) -> Digest:
+    def solve(self, spec: DigestSpec, chains: list[Chain], preparation: Preparation) -> Solved:
+        """Every exposure solved and the exact positional populations, before any sampling."""
         if self.method not in METHODS:
             raise ValueError(f"method '{self.method}' is not one of {METHODS}")
         if self.method == "monte-carlo" and spec.replicates < 1:
             raise ValueError("replicates must be at least 1")
+        if self.retile and self.method != "monte-carlo":
+            raise ValueError("retile needs method 'monte-carlo'")
         if not preparation.simulable:
             raise ValueError(
                 f"{preparation.key} (class {preparation.model_class}) is not simulable"
@@ -251,27 +267,25 @@ class Engine:
         self._solve_endo(work, endo)
         populations = {w.chain.chain_id: self._endo_population(w) for w in work if w.active}
         exo_plans = self._solve_exo(work, exo, populations)
+        return Solved(stages, work, populations, exo_plans, ignored)
 
+    def run(self, spec: DigestSpec, chains: list[Chain], preparation: Preparation) -> Digest:
+        solved = self.solve(spec, chains, preparation)
+        populations = solved.populations
         sampled: dict[str, float] | None = None
         if self.method == "monte-carlo":
             sampled = {}
-            for w in work:
+            for w in solved.work:
                 if w.active:
                     populations[w.chain.chain_id], sampled[w.chain.chain_id] = self.sample_chain(
-                        w, exo_plans, spec.replicates, chain_rng(spec.seed, w.chain.chain_id)
+                        w,
+                        solved.exo_plans,
+                        spec.replicates,
+                        chain_rng(spec.seed, w.chain.chain_id),
                     )
-        return self._assemble(spec, work, populations, ignored, stages, sampled)
-
-    def prepared(
-        self, spec: DigestSpec, chains: list[Chain], preparation: Preparation
-    ) -> tuple[list[ChainWork], list[ExoPlan]]:
-        """Chains with every exposure solved, and the exo rates, for samplers such as nulls.py."""
-        stages = self._stages(spec, preparation)
-        work = self._prepare(spec, chains, stages)
-        self._solve_endo(work, [r for r in stages if r.stage.kind == "endo"])
-        populations = {w.chain.chain_id: self._endo_population(w) for w in work if w.active}
-        exo = [r for r in stages if r.stage.kind == "exo"]
-        return work, self._solve_exo(work, exo, populations)
+        return self._assemble(
+            spec, solved.work, populations, solved.ignored, solved.stages, sampled
+        )
 
     def _prepare(
         self, spec: DigestSpec, chains: list[Chain], stages: list[ResolvedStage]
@@ -610,13 +624,13 @@ class Engine:
         self, w: ChainWork, exo_plans: list[ExoPlan], replicates: int, rng: np.random.Generator
     ) -> tuple[Spans, float]:
         """Mean copies of each span and mean cuts per molecule over sampled molecules."""
-        if w.uniform_p is not None and not exo_plans:
+        if w.uniform_p is not None and not exo_plans and not self.retile:
             result = digest_chain(w.chain.length, w.sites.tolist(), w.uniform_p, replicates, rng)
             return result.spans, result.mean_cuts
         counts: Counter[tuple[int, int]] = Counter()
         total = 0
         for pieces, n in self.molecules(w, exo_plans, replicates, rng):
-            counts.update(pieces)
+            counts.update(retiled(pieces, rng) if self.retile else pieces)
             total += n
         return {span: c / replicates for span, c in counts.items()}, total / replicates
 
@@ -714,6 +728,17 @@ class Engine:
             stages=schema.validate(stage_table, schema.STAGE_DIAGNOSTICS),
             site_cuts=site_cuts,
         )
+
+
+def retiled(pieces: list[tuple[int, int]], rng: np.random.Generator) -> list[tuple[int, int]]:
+    """The same piece lengths laid along the chain in a random order."""
+    lengths = [end - start for start, end in pieces]
+    order = rng.permutation(len(lengths))
+    out, start = [], pieces[0][0] if pieces else 0
+    for index in order.tolist():
+        out.append((start, start + lengths[index]))
+        start += lengths[index]
+    return out
 
 
 def _site_model(params: EngineParams, preparation: str, component: Component) -> SiteModel:
