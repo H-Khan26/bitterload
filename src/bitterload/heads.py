@@ -25,7 +25,7 @@ from scipy.spatial.distance import cdist, pdist
 from scipy.special import log_ndtr
 
 from bitterload import features
-from bitterload.predict import Prediction
+from bitterload.predict import Prediction, ThresholdPredictor
 
 LOG_SQRT_2PI = 0.5 * float(np.log(2.0 * np.pi))
 INTERVAL_Z = 1.96  # placeholder Gaussian interval; replaced by conformal bounds later
@@ -271,6 +271,11 @@ class CensoredKernelRidge:
             upper=centre + INTERVAL_Z * self.sigma,
             in_domain=np.ones(len(peptides), dtype=bool),
         )
+
+
+def _protocol_conformance() -> tuple[ThresholdPredictor, ThresholdPredictor]:
+    """Nothing calls this: mypy checks here that both heads still satisfy ThresholdPredictor."""
+    return CensoredLinear(), CensoredKernelRidge()
 
 
 HEADS: dict[str, Any] = {"ridge": CensoredLinear, "kernel": CensoredKernelRidge}

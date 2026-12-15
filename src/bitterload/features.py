@@ -13,6 +13,7 @@ fingerprints, `plm` for language models) declare it and import it only when call
 
 from __future__ import annotations
 
+import os
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from pathlib import Path
@@ -78,14 +79,18 @@ def get(name: str) -> Featuriser:
     return REGISTRY[name]
 
 
-def check_peptides(peptides: Sequence[str]) -> None:
-    """Reject anything the featurisers are not defined on, naming the first few offenders."""
+def check_peptides(peptides: Sequence[str], *, max_length: int = MAX_LENGTH) -> None:
+    """Reject anything the featurisers are not defined on, naming the first few offenders.
+
+    The length ceiling is a guard, not a property of the featurisers: raise it deliberately if a
+    digest produces longer peptides than the threshold tables ever covered.
+    """
     bad = sorted({p for p in peptides if not chem.is_canonical(p) or len(p) < 2})
     if bad:
         raise ValueError(f"not canonical peptides of 2+ residues: {bad[:5]}")
-    long = sorted({p for p in peptides if len(p) > MAX_LENGTH})
+    long = sorted({p for p in peptides if len(p) > max_length})
     if long:
-        raise ValueError(f"peptides longer than {MAX_LENGTH} residues: {long[:5]}")
+        raise ValueError(f"peptides longer than {max_length} residues: {long[:5]}")
 
 
 # --- the featuriser bodies -------------------------------------------------------------------
@@ -333,25 +338,39 @@ for _model in embed.LANGUAGE_MODELS.values():
 # --- caching ---------------------------------------------------------------------------------
 
 
+# Cache files decompress slowly and an inner loop re-reads the same one many times, so a loaded
+# table is kept in memory and reused while the file on disk has not changed under it.
+_MEMO: dict[Path, tuple[float, int, dict[str, np.ndarray]]] = {}
+
+
 def _read_cache(path: Path) -> dict[str, np.ndarray]:
     if not path.exists():
         return {}
+    stat = path.stat()
+    remembered = _MEMO.get(path)
+    if remembered is not None and remembered[:2] == (stat.st_mtime, stat.st_size):
+        return dict(remembered[2])
     with np.load(path, allow_pickle=False) as stored:
         peptides = [str(p) for p in stored["peptides"]]
         values = stored["values"]
-    return dict(zip(peptides, values, strict=True))
+    rows = dict(zip(peptides, values, strict=True))
+    _MEMO[path] = (stat.st_mtime, stat.st_size, dict(rows))
+    return rows
 
 
 def _write_cache(path: Path, rows: dict[str, np.ndarray]) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     keys = sorted(rows)
-    temporary = path.with_name(path.name + ".tmp.npz")
+    # A unique temporary name, so two processes writing the same cache cannot collide on it.
+    temporary = path.with_name(f"{path.stem}.{os.getpid()}.tmp.npz")
     np.savez_compressed(
         temporary,
         peptides=np.array(keys, dtype=np.str_),
         values=np.array([rows[key] for key in keys]),
     )
     temporary.replace(path)
+    stat = path.stat()
+    _MEMO[path] = (stat.st_mtime, stat.st_size, dict(rows))
 
 
 def featurise(

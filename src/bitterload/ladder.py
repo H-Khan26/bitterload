@@ -13,7 +13,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import numpy as np
-from sklearn.model_selection import GroupKFold, StratifiedKFold
+from sklearn.model_selection import GroupKFold, KFold, StratifiedKFold
 
 from bitterload import features, heads
 
@@ -56,13 +56,22 @@ class Selection:
 def folds(
     censored: np.ndarray, *, splits: int, seed: int, groups: Sequence[str] | None = None
 ) -> list[tuple[np.ndarray, np.ndarray]]:
-    """Inner folds: grouped when groups are given, otherwise stratified on censoring status."""
+    """Inner folds: grouped when groups are given, otherwise stratified on censoring status.
+
+    Stratifying keeps censored rows in every fold, which matters when they are a small minority.
+    With too few of one kind to stratify, the folds fall back to a plain shuffled split. Grouped
+    folds come from GroupKFold, which is deterministic and ignores the seed.
+    """
     index = np.arange(len(censored))
     if groups is not None:
-        splitter = GroupKFold(n_splits=splits)
-        return list(splitter.split(index, groups=np.asarray(groups)))
-    stratified = StratifiedKFold(n_splits=splits, shuffle=True, random_state=seed)
-    return list(stratified.split(index, np.asarray(censored, dtype=int)))
+        return list(GroupKFold(n_splits=splits).split(index, groups=np.asarray(groups)))
+    flags = np.asarray(censored, dtype=int)
+    smallest = min(int((flags == 0).sum()), int((flags == 1).sum()))
+    if smallest >= splits:
+        stratified = StratifiedKFold(n_splits=splits, shuffle=True, random_state=seed)
+        return list(stratified.split(index, flags))
+    plain = KFold(n_splits=splits, shuffle=True, random_state=seed)
+    return list(plain.split(index))
 
 
 def inner_select(
@@ -180,6 +189,9 @@ def problems() -> list[str]:
                 found.append(f"ladder.{rung.name}: unknown featuriser '{name}'")
         if not rung.grid:
             found.append(f"ladder.{rung.name}: empty hyperparameter grid")
+        elif any(set(entry) != set(rung.grid[0]) for entry in rung.grid):
+            # inner_select reads the chosen values by the first entry's keys.
+            found.append(f"ladder.{rung.name}: grid entries do not share their keys")
     if "baseline" not in seen:
         found.append("ladder: the baseline rung is missing")
     return found

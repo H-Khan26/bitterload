@@ -59,6 +59,9 @@ def load(key: str) -> tuple[Any, Any, Any]:
     if key not in _LOADED:
         model_spec = LANGUAGE_MODELS[key]
         tokeniser = AutoTokenizer.from_pretrained(model_spec.repo)
+        # Loading a masked-language checkpoint as a base model leaves the pooling head newly
+        # initialised and the language-model head unused. Only last_hidden_state is read here, so
+        # neither affects an embedding; the load report naming them is expected.
         model = AutoModel.from_pretrained(model_spec.repo, dtype=torch.float32)
         target = device()
         model.eval().to(target)
