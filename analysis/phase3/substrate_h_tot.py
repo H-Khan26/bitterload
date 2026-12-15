@@ -2,9 +2,10 @@
 
 A DH from a bond-counting assay (OPA, TNBS, pH-stat against a tabulated h_tot) divides by peptide
 bonds per gram. A DH from free alpha-amino nitrogen against the same material after complete acid
-hydrolysis, as in PXD034139, divides by total alpha-amino groups per gram, which is residues per
-gram: one more per chain than bonds. This prints both for every substrate config, with the mass
-shares each config fixes, so the Phase 3 configs can state the right number.
+hydrolysis divides by residues per gram (one alpha-amino group per residue) unless the untreated
+substrate's own amino groups are subtracted, as in PXD034139 (AN_tot - AN_0): that leaves one
+fewer per chain, which is bonds per gram again. This prints both for every substrate config, with
+the mass shares each config fixes, so the Phase 3 configs can state the right number.
 
     uv run python analysis/phase3/substrate_h_tot.py
 """

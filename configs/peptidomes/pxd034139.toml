@@ -35,7 +35,7 @@ method = "free alpha-amino nitrogen (FAN), PFAN-25 kit, glycine standard, A530"
 formula = "DH% = (AN_i - AN_0) / (AN_tot - AN_0) * 100, AN_0 the untreated substrate"
 h_tot_convention = "AN_tot is measured on the same material after 6 M HCl, 110 C, 24 h, from duplicate amino acid analysis: the denominator is the substrate's own total alpha-amino nitrogen, not a tabulated h_tot"
 h_tot_mmol_per_g = 9.008
-h_tot_source = "assumed: no h_tot is printed. Complete acid hydrolysis frees one alpha-amino group per residue, so the denominator is residues per gram, 9.056 mmol/g for configs/substrates/potato.toml; the value here is that substrate's peptide bonds per gram, 0.5% lower, which is the quantity the engine cleaves (analysis/phase3/substrate_h_tot.py)"
+h_tot_source = "assumed: no h_tot is printed. AN_tot counts one alpha-amino group per residue and AN_0 one per chain terminus, so AN_tot - AN_0 is peptide bonds per gram; the value is that of configs/substrates/potato.toml (analysis/phase3/substrate_h_tot.py). It ignores free amino acids in AN_0 and any lysine epsilon-amino response of the kit"
 replicates = 3
 source = "Gregersen Echers et al. 2023, sections 2.3 and 3.2, Table 2"
 
