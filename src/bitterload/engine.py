@@ -58,6 +58,7 @@ from bitterload.specificity import LadderModel, SiteModel
 from bitterload.substrate import Chain
 
 METHODS = ("expected", "monte-carlo")
+MAX_DOUBLINGS = 200  # bracket search for an exposure
 Spans = dict[tuple[int, int], float]
 # Per chain: aminopeptidase and dipeptidyl step rates with the exposure folded in, whether
 # dipeptides split, and whether the exposure is infinite.
@@ -118,8 +119,12 @@ def solve_exposure(multiplier: np.ndarray, weight: np.ndarray, target: float) ->
         return float((m * -np.expm1(-t * w)).sum()) - target
 
     high = 1.0 / float(w.mean())
-    while gap(high) < 0:
+    for _ in range(MAX_DOUBLINGS):
+        if gap(high) >= 0:
+            break
         high *= 2.0
+    else:
+        raise ValueError(f"no exposure reaches {target} cuts below {high:g}")
     return float(optimize.brentq(gap, 0.0, high, xtol=1e-300, rtol=1e-15, maxiter=500))
 
 
@@ -779,8 +784,12 @@ def _solve_monotone(
     if target >= capacity:
         return math.inf
     high = 1.0 / top_rate if top_rate > 0 else 1.0
-    while fun(high) < target:
+    for _ in range(MAX_DOUBLINGS):
+        if fun(high) >= target:
+            break
         high *= 2.0
+    else:
+        raise ValueError(f"no exposure reaches {target} exo cuts below {high:g}")
     return float(
         optimize.brentq(lambda t: fun(t) - target, 0.0, high, xtol=1e-14 * high, rtol=1e-12)
     )
