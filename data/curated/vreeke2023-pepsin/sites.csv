@@ -2,7 +2,7 @@
 # category: cluster as printed; 'X' means products formed but k not established; blank means no k at that pH; * in the article (demasking kinetics) is in category.
 # Selectivity per site is in supplementary Table S1, which is not in the fetched files.
 # Source CC BY 4.0; values read from the supplement by analysis/phase3/build_vreeke.py.
-# second reading: not yet
+# second reading 2026-12-15: all 40 sites x 5 pH of Table 3 compared with the rendered PDF p. 8; 0 values corrected
 series_id,table,protein,accession,variant,p1_position,p1_residue,selectivity_percent,selectivity_se,rate_constant,rate_constant_se,rate_unit,category,source
 pepsin-ph1,Table 3,alpha-lactalbumin,P00711,,52,L,,,0.015,,"s-1, first order, mean of duplicates",HSS,"article Table 3, PDF p. 8 (journal p. 358)"
 pepsin-ph2,Table 3,alpha-lactalbumin,P00711,,52,L,,,0.0081,,"s-1, first order, mean of duplicates",HSS,"article Table 3, PDF p. 8 (journal p. 358)"

@@ -37,7 +37,38 @@ LICENCE = {
         "build_vreeke.py for analysis in this private repository, not for redistribution."
     ),
 }
-SECOND_READING = "second reading: not yet"
+SECOND_READING = {
+    "pepsin": {
+        "conditions": "every field compared with sections 2.1-2.1.3, Table 1 (PDF pp. 2-3) and "
+        "the Fig. 1 caption (p. 4); 0 values corrected",
+        "peptides": "all 7556 cells of mmc1.xlsx read independently and compared (values, zeros, "
+        "blanks, duplicate and time), and the 114 rows from the sheet notes; 0 values corrected",
+        "proteins": "P00711 mature chain checked; 0 values corrected",
+        "sites": "all 40 sites x 5 pH of Table 3 compared with the rendered PDF p. 8; 0 values "
+        "corrected",
+        "quality": "Table 1 and section 2.2.12 compared; 1 scope corrected (560 uM C0 holds for "
+        "every pH, was pepsin-ph2)",
+    },
+    "chymotrypsin": {
+        "conditions": "every field compared with sections 2.1-2.2.2 and Table 2 (PDF pp. 2-3); 0 "
+        "values corrected; C0 lines rewritten from the stated protein recoveries",
+        "peptides": "all 9036 cells of Tables A1-A3 read independently at XML level and compared;"
+        " 0 values corrected",
+        "proteins": "P00711, P02754, P02666 mature chains checked; 0 values corrected",
+        "sites": "all 491 rows of Table B read independently and compared; 0 values corrected",
+        "quality": "Table 2 compared; stated recoveries (Table 3, PDF p. 5) and the C0 they "
+        "imply added; 0 values corrected",
+    },
+    "trypsin": {
+        "conditions": "every field compared with sections 2.2-2.3 and Table 1 (PDF pp. 3-4); 0 "
+        "values corrected; h_tot source and the C0 unit note corrected",
+        "peptides": "all 153 rows of Tables S1-S3 read independently and compared; 0 values "
+        "corrected",
+        "proteins": "P00711, P02754, P02666 mature chains checked; 0 values corrected",
+        "sites": "empty table; nothing to compare",
+        "quality": "Table 1 DHstat compared; 0 values corrected",
+    },
+}
 
 # protein: (accession, first mature residue in the UniProt precursor, default variant)
 PROTEINS = {
@@ -160,7 +191,8 @@ def write(out: Path, tables: dict[str, pd.DataFrame], headers: dict[str, list[st
     out.mkdir(parents=True, exist_ok=True)
     for name, frame in tables.items():
         ordered = frame[[c.name for c in thesis.TABLES[name].columns]]
-        lines = [f"# {h}" for h in headers[name]] + [f"# {LICENCE[kind]}", f"# {SECOND_READING}"]
+        reading = f"# second reading 2026-12-15: {SECOND_READING[kind][name]}"
+        lines = [f"# {h}" for h in headers[name]] + [f"# {LICENCE[kind]}", reading]
         (out / f"{name}.csv").write_text("\n".join(lines) + "\n" + ordered.to_csv(index=False))
 
 
@@ -431,7 +463,7 @@ def build_pepsin() -> None:
     ]
     quality.append(
         {
-            "scope": "pepsin-ph2",
+            "scope": "pepsin_all",
             "quantity": "c0_during_hydrolysis_um",
             "value": 560.0,
             "se": None,
@@ -465,7 +497,10 @@ def build_pepsin() -> None:
             "blank means no k at that pH; * in the article (demasking kinetics) is in category.",
             "Selectivity per site is in supplementary Table S1, which is not in the fetched files.",
         ],
-        "quality": ["Source: article Table 1 (PDF p. 3) and section 2.2.12 (PDF p. 5)."],
+        "quality": [
+            "Source: article Table 1 (PDF p. 3) and section 2.2.12 (PDF p. 5). scope pepsin_all: "
+            "every pH series."
+        ],
         "proteins": ["Mature alpha-lactalbumin from UniProt P00711 (canonical, variant B)."],
     }
     tables = {
@@ -633,9 +668,20 @@ def build_chymotrypsin() -> None:
         for r in sites_frame.itertuples()
         if proteins_seq[r.protein][r.p1_position - 1] != r.p1_residue
     ]
+    # Protein recovery per protein from article Table 3 (PDF p. 5): mean, stdev, min, max (%).
+    recovery = {"ala": (94, 10, 70, 110), "blg": (82, 14, 58, 111), "bcas": (71, 13, 55, 105)}
+    lengths = {r.protein: len(r.sequence) for r in proteins[proteins.default_variant].itertuples()}
     quality = []
-    for _, short, _, dh_max, dh_sd in table_names.values():
-        quality.append(
+    for protein, short, _, dh_max, dh_sd in table_names.values():
+        mean, sd, low, high = recovery[short]
+        group = peptides_frame[peptides_frame.sample_id.str.startswith(f"chymo-{short}-")]
+        residue_means = [
+            residue_profile(samples, lengths[protein])[0]
+            for _, samples in group.groupby("sample_id")
+        ]
+        implied = sum(residue_means) / len(residue_means) / (mean / 100)
+        table3 = "article Table 3 (PDF p. 5)"
+        quality += [
             {
                 "scope": f"chymo-{short}",
                 "quantity": "dh_max_percent",
@@ -643,8 +689,43 @@ def build_chymotrypsin() -> None:
                 "se": dh_sd,
                 "unit": "%",
                 "source": "article Table 2 (p. 2); se holds the stated +/-",
-            }
-        )
+            },
+            {
+                "scope": f"chymo-{short}",
+                "quantity": "protein_recovery_mean_percent",
+                "value": mean,
+                "se": sd,
+                "unit": "%",
+                "source": f"{table3}; se holds the stated stdev over samples",
+            },
+            {
+                "scope": f"chymo-{short}",
+                "quantity": "protein_recovery_min_percent",
+                "value": low,
+                "se": None,
+                "unit": "%",
+                "source": table3,
+            },
+            {
+                "scope": f"chymo-{short}",
+                "quantity": "protein_recovery_max_percent",
+                "value": high,
+                "se": None,
+                "unit": "%",
+                "source": table3,
+            },
+            {
+                "scope": f"chymo-{short}",
+                "quantity": "c0_implied_by_recovery_um",
+                "value": round(implied),
+                "se": None,
+                "unit": "uM",
+                "source": (
+                    "computed, not stated: mean over samples of the mean residue concentration of "
+                    f"the quantified peptides divided by the {table3} mean recovery"
+                ),
+            },
+        ]
     headers = {
         "conditions": [
             "Source: Vreeke et al., Food Res. Int. 165 (2023) 112485, doi "
@@ -653,9 +734,11 @@ def build_chymotrypsin() -> None:
             "protein, duplicate hydrolyses as replicate 1 and 2, sampled by time (time_s).",
             "injected_c0_um is empty: the article does not state it. Hydrolysates (10 g/L "
             "powder) were mixed 1:1 with DTT buffer and diluted 3x (section 2.2.2): 1.67 g/L, "
-            "about 98 uM alpha-LA. The data imply about twice that: alpha-LA [1-9] reaches "
-            "267 uM and the mean residue concentration is 158-267 uM per sample, against a "
-            "stated recovery of 94 +/- 10 %; 3.33 g/L (no 1:1 step) would give 196 uM.",
+            "about 98, 87 and 56 uM of alpha-LA, beta-LG and beta-casein.",
+            "The stated protein recoveries (Table 3: 94, 82, 71 % on average) instead imply an "
+            "injected C0 of about 230, 204 and 162 uM (quality.csv, c0_implied_by_recovery_um), a"
+            " dilution of about 2.1-2.6 from the hydrolysis rather than 6. The authors' figures "
+            "fit that C0, not the stated dilution; no simple reading of section 2.2.2 gives it.",
             "The article's Table 2 lists beta-LG as UniProt P02752; P02754 is used here.",
         ],
         "peptides": [
@@ -671,8 +754,15 @@ def build_chymotrypsin() -> None:
             "(se columns), clustered HSS/ISS/LSS/NH as printed.",
             "Table B mixes magnitudes (e.g. alpha-LA F9 k*C0 4.0E+03 and L12 6.7E-04 both HSS); "
             "values are kept as printed and should not be used as site weights without checking.",
+            "Selectivity sums to 100, 70 and 51 % for alpha-LA, beta-LG and beta-casein; beta-LG "
+            "W61 does not scale with its k*C0; HSS includes K, Q, N, D and A sites. Rates come "
+            "from a second-order fit with C0 fitted per site (Eq. 10-13): not usable as site "
+            "rates.",
         ],
-        "quality": ["Source: article Table 2 (p. 2): DHmax at E:S 1:25."],
+        "quality": [
+            "Source: article Table 2 (p. 2): DHmax at E:S 1:25; Table 3 (p. 5): protein recovery "
+            "per protein over all samples; c0_implied_by_recovery_um is computed (see conditions).",
+        ],
         "proteins": [
             "Mature UniProt P00711 (alpha-LA, variant B), P02754 (beta-LG, canonical B; A by "
             "G64D, A118V), P02666 (beta-casein, canonical A2).",
@@ -733,8 +823,9 @@ def build_trypsin() -> None:
                 "h_tot_mmol_per_g": h_tot,
                 "dh_detail": (
                     f"pH-stat 0.2 M NaOH, 1/alpha 1.3; endpoint after 2 h, DHstat {dh} +/- "
-                    f"{dh_sd} % (Table 1); h_tot from Deng 2018 for the same proteins (not "
-                    "stated in this article)"
+                    f"{dh_sd} % (Table 1); h_tot not stated in this article: taken from Table 2 "
+                    "of the same group's chymotrypsin article (Food Res. Int. 165, 112485), "
+                    "computed from the UniProt sequences"
                 ),
             }
         )
@@ -831,8 +922,9 @@ def build_trypsin() -> None:
             "10.1016/j.aca.2022.339616 (dataset vreeke2022-trypsin-source).",
             "One endpoint sample per protein (2 h, duplicate hydrolysis; the supplement gives the"
             " average of four injections of the single-protein hydrolysate).",
-            "injected_c0_um: 'Injected hydrolysate concentration' of Table 1 (printed in mM, "
-            "which by its values is uM).",
+            "injected_c0_um: 'Injected hydrolysate concentration' of Table 1, printed in uM (the "
+            "PDF text layer renders the micro sign as m). It follows from 10 g/L, 1:1 DTT, 1:2 "
+            "dilution, protein content, purity and 7.8 % loss (90.7, 80.5, 51.9 uM computed).",
         ],
         "peptides": [
             "Source: supplementary Tables S1 (alpha-LA), S2 (beta-LG, with variant column), S3 "

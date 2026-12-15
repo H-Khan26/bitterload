@@ -1,5 +1,5 @@
 # Mature alpha-lactalbumin from UniProt P00711 (canonical, variant B).
 # Source CC BY 4.0; values read from the supplement by analysis/phase3/build_vreeke.py.
-# second reading: not yet
+# second reading 2026-12-15: P00711 mature chain checked; 0 values corrected
 protein,accession,variant,default_variant,uniprot_sequence_version,precursor_start,precursor_end,substitutions,sequence
 alpha-lactalbumin,P00711,B,True,2,20,142,,EQLTKCEVFRELKDLKGYGGVSLPEWVCTTFHTSGYDTQAIVQNNDSTEYGLFQINNKIWCKDDQNPHSSNICNISCDKFLDDDLTDDIMCVKKILDKVGINYWLAHKALCSEKLDQWLCEKL

@@ -1,6 +1,6 @@
 # Source: article Table 1.
 # Source CC BY-NC-ND 4.0: values read from the supplement by analysis/phase3/build_vreeke.py for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: Table 1 DHstat compared; 0 values corrected
 scope,quantity,value,se,unit,source
 trypsin-ala,dh_stat_endpoint_percent,5.6,0.1,%,article Table 1; se holds the stated +/-
 trypsin-blg,dh_stat_endpoint_percent,7.7,0.2,%,article Table 1; se holds the stated +/-

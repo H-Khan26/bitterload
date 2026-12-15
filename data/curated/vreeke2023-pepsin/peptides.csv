@@ -2,7 +2,7 @@
 # Only alpha-lactalbumin peptides are listed. status: quantified | not_detected (the supplement prints 0) | not_reported (empty cell).
 # sequence: mature UniProt P00711 sliced at the printed positions; sequence_check compares it with the printed sequence. No masses are printed.
 # Source CC BY 4.0; values read from the supplement by analysis/phase3/build_vreeke.py.
-# second reading: not yet
+# second reading 2026-12-15: all 7556 cells of mmc1.xlsx read independently and compared (values, zeros, blanks, duplicate and time), and the 114 rows from the sheet notes; 0 values corrected
 sample_id,protein,accession,variant,start,end,label,sequence,concentration_um,status,flags,sequence_check,source
 pepsin-ph1-r1-t30,alpha-lactalbumin,P00711,,1,40,[1-40],EQLTKCEVFRELKDLKGYGGVSLPEWVCTTFHTSGYDTQA,15.9477,quantified,,printed sequence matches the positions,supplementary xlsx sheet pH_1
 pepsin-ph1-r1-t60,alpha-lactalbumin,P00711,,1,40,[1-40],EQLTKCEVFRELKDLKGYGGVSLPEWVCTTFHTSGYDTQA,35.2883,quantified,,printed sequence matches the positions,supplementary xlsx sheet pH_1

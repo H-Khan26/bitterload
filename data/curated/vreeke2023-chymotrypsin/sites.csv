@@ -1,7 +1,8 @@
 # Source: supplementary Table B: per cleavage site k*C0 and selectivity with stdev (se columns), clustered HSS/ISS/LSS/NH as printed.
 # Table B mixes magnitudes (e.g. alpha-LA F9 k*C0 4.0E+03 and L12 6.7E-04 both HSS); values are kept as printed and should not be used as site weights without checking.
+# Selectivity sums to 100, 70 and 51 % for alpha-LA, beta-LG and beta-casein; beta-LG W61 does not scale with its k*C0; HSS includes K, Q, N, D and A sites. Rates come from a second-order fit with C0 fitted per site (Eq. 10-13): not usable as site rates.
 # Source CC BY-NC-ND 4.0: values read from the supplement by analysis/phase3/build_vreeke.py for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: all 491 rows of Table B read independently and compared; 0 values corrected
 series_id,table,protein,accession,variant,p1_position,p1_residue,selectivity_percent,selectivity_se,rate_constant,rate_constant_se,rate_unit,category,source
 chymo-ala,Table B,alpha-lactalbumin,P00711,,9,F,23.0,30.0,4000.0,6000.0,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B
 chymo-ala,Table B,alpha-lactalbumin,P00711,,12,L,3e-06,1e-06,0.00067,0.0004,k*C0 as printed in Table B (unit not stated); se columns hold stdev,HSS,supplementary Table B

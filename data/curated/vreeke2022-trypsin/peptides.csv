@@ -2,7 +2,7 @@
 # flags carry the stdev, the annotation class (Above LOA, Between LOD and LOA, False positive) and the sample when it is a mixture; false positives should be excluded.
 # sequence_check: printed sequence against the positions and printed Mw against the computed average mass (phosphoserines from the printed *).
 # Source CC BY-NC-ND 4.0: values read from the supplement by analysis/phase3/build_vreeke.py for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: all 153 rows of Tables S1-S3 read independently and compared; 0 values corrected
 sample_id,protein,accession,variant,start,end,label,sequence,concentration_um,status,flags,sequence_check,source
 trypsin-ala-end,alpha-lactalbumin,P00711,,1,5,[1-5],EQLTK,82.34,quantified,stdev 0.5 uM over 4 injections; annotation class: Above LOA,"printed sequence matches the positions; printed Mw 618 Da, computed 617.7 Da",supplementary Table S1
 trypsin-ala-end,alpha-lactalbumin,P00711,,1,10,[1-10],EQLTKCEVFR,11.07,quantified,stdev 0.1 uM over 4 injections; annotation class: Above LOA,"printed sequence matches the positions; printed Mw 1252 Da, computed 1252.4 Da",supplementary Table S1

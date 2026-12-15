@@ -2,7 +2,7 @@
 # status: quantified | not_detected (the supplement prints 0.0) | not_reported (empty).
 # sequence: mature UniProt sequence sliced at the printed positions (beta-LG variant B unless the printed sequence matches only variant A); sequence_check compares it with the printed sequence. No masses are printed.
 # Source CC BY-NC-ND 4.0: values read from the supplement by analysis/phase3/build_vreeke.py for analysis in this private repository, not for redistribution.
-# second reading: not yet
+# second reading 2026-12-15: all 9036 cells of Tables A1-A3 read independently at XML level and compared; 0 values corrected
 sample_id,protein,accession,variant,start,end,label,sequence,concentration_um,status,flags,sequence_check,source
 chymo-ala-r1-t90,alpha-lactalbumin,P00711,,1,9,[1-9],EQLTKCEVF,188.9,quantified,,printed sequence matches the positions,supplementary Table A1
 chymo-ala-r1-t180,alpha-lactalbumin,P00711,,1,9,[1-9],EQLTKCEVF,202.8,quantified,,printed sequence matches the positions,supplementary Table A1
