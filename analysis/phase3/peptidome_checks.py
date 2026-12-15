@@ -8,9 +8,9 @@ Four checks, each printed with the number it is compared against:
 2. Flanking residues. For the peptides whose leading protein is in the potato substrate, the
    peptide and the four flanking residues are re-derived from the UniProt precursor sequence and
    compared with what MaxQuant reports.
-3. The detectable floor. The length histogram around the floor, against a search that allowed
-   three residues: nothing shorter than seven was identified, so the floor is a property of the
-   measurement.
+3. The detectable floor. The length histogram around the floor, against the search settings:
+   the unspecific search allowed three residues, but MaxQuant's minimum peptide length of seven
+   applies on top, so the floor is a search setting, not a property of the measurement.
 4. What the filter removes. A simulated digest of the same substrate at the same DH, before and
    after peptidome.filter_detectable, in peptides and in abundance.
 
@@ -74,7 +74,11 @@ print(f"{len(rows)} peptides on {len(sequences)} substrate proteins; disagreemen
 print("\n3. the detectable floor")
 search = config["search"]
 counts = frame.drop_duplicates("peptide")["length"].value_counts().sort_index()
-print(f"search allowed {search['min_length']}-{search['max_length']} residues")
+print(
+    f"unspecific search {search['min_length']}-{search['max_length']} residues; minimum peptide "
+    f"length {search['min_peptide_length']}, maximum peptide mass "
+    f"{search['max_peptide_mass_da']} Da"
+)
 histogram = ", ".join(f"{n}:{counts.get(n, 0)}" for n in range(5, 13))
 print(f"identified peptides by length: {histogram}")
 print(f"committed detectable range: {limits}")

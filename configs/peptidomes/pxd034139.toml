@@ -40,12 +40,19 @@ replicates = 3
 source = "Gregersen Echers et al. 2023, sections 2.3 and 3.2, Table 2"
 
 # ---- MaxQuant search -------------------------------------------------------------------------
-# Section 2.8 and the SDRF. The search space, not the detectable range: see [detectable].
+# Section 2.8, the SDRF and the deposited parameters.txt. min_length and max_length are the
+# unspecific-search lengths the paper quotes; MaxQuant also applies its global minimum peptide
+# length and maximum peptide mass, and those two settings are what bound [detectable].
+# Match between runs is on: a peptide quantified in a sample may have been identified only in
+# another run (peptides.txt "Identification type <sample>" = "By matching").
 [search]
 software = "MaxQuant 1.6.10.43"
 enzyme_setting = "unspecific"
 min_length = 3
 max_length = 65
+min_peptide_length = 7
+max_peptide_mass_da = 4600.0
+match_between_runs = true
 fdr = 0.05
 fdr_levels = "peptide and protein"
 database = "UniProt Solanum tuberosum (tax 4113), manually curated to drop redundant fragments"
@@ -54,22 +61,25 @@ variable_modifications = "Oxidation (M), Acetyl (protein N-term)"
 instrument = "Q Exactive HF, DDA top-20, MS1 200-3000 m/z"
 precursor_tolerance_ppm = 4.5
 fragment_tolerance_ppm = 20.0
-quantification = "MS1 intensity per sample (the Intensity <sample> columns); LFQ columns exist but are empty"
+quantification = "MS1 intensity per sample (the Intensity <sample> columns); the LFQ intensity columns repeat the same values"
 controls = "none in peptides.txt: all twelve columns are hydrolysates. The unhydrolysed isolate and the no-protease process control were run on SDS-PAGE only (Fig. 3), not by LC-MS/MS"
-source = "Gregersen Echers et al. 2023, section 2.8; data/raw/pxd034139/sdrf.tsv"
+source = "Gregersen Echers et al. 2023, section 2.8; data/raw/pxd034139/sdrf.tsv; data/raw/pxd034139/parameters.txt (Min. peptide Length 7, Max. peptide mass [Da] 4600, Match between runs True)"
 
 # ---- Detectable range --------------------------------------------------------------------------
-# Measured, not assumed: the limits are the smallest and largest identified peptide over the
-# twelve samples, with the per-sample ranges in the descriptive summary. `bitterload peptidome
-# build` recomputes them and fails if the data no longer match. The planning assumption "seven
-# residues and longer" holds as a floor and is a property of the data, not of the search: the
-# search allowed three residues and nothing below seven was identified.
+# The limits are the smallest and largest identified peptide over the twelve samples, with the
+# per-sample ranges in the descriptive summary. `bitterload peptidome build` recomputes them and
+# fails if the data no longer match. Both outer limits are search settings, not properties of
+# the hydrolysates: the floor of seven residues is MaxQuant's minimum peptide length (1,030
+# identified 7-mers, none shorter) and the mass ceiling sits under the 4,600 Da maximum peptide
+# mass, which also caps the length. Inside the window identification is not uniform: half of the
+# identified peptides are 11 to 19 residues and 0.3% are longer than 40, so filter_detectable is
+# a hard cut that leaves length-dependent identification unmodelled.
 [detectable]
 min_length = 7
 max_length = 49
 min_mass_da = 535.2238
 max_mass_da = 4596.2350
-basis = "range of identified peptides in PXD034139 after reverse and contaminant removal; masses are monoisotopic, as MaxQuant reports them"
+basis = "range of identified peptides in PXD034139 after reverse and contaminant removal, bounded by the search settings min_peptide_length and max_peptide_mass_da; masses are monoisotopic with carbamidomethylated cysteine, as MaxQuant reports them"
 
 # ---- Samples -----------------------------------------------------------------------------------
 # sample is the suffix of the Intensity column in peptides.txt (Flavourzyme is spelled

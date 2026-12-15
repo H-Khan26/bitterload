@@ -100,6 +100,7 @@ used_in = ["phase-3"]
 files = [
     { name = "peptides.txt", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/peptides.txt", sha256 = "223f6afc33ab98ead3840aeb90232b4a34bf026e20b4d223999b3a672a3c6ae8" },
     { name = "sdrf.tsv", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/PXD034139_community_annotated.sdrf.tsv", sha256 = "7aec4dd3f12a3b27fd36d4fee0c3cd7d63d7dcaa10d2b0c6392056f73ac17673" },
+    { name = "parameters.txt", url = "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD034139/parameters.txt", sha256 = "9ed1365ff2d5bb47439102f59f731286ad96188c45ab18a000dda72953897742" },
 ]
 
 [datasets.uniprot]

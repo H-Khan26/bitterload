@@ -19,8 +19,9 @@ Rules applied when the table is built, each visible in the output:
   unknown residues    a flanking residue outside the twenty canonical codes (MaxQuant writes X)
                       is kept as reported and dropped from residue statistics
 
-Detectability is read off the data, not assumed: the identified length and mass range per sample,
-with the dataset-wide limits committed in the peptidome config and re-checked on every build.
+Detectability is the identified length and mass range, per sample in the summary and dataset-wide
+in the peptidome config, re-checked on every build. Its outer limits can be search settings
+(MaxQuant's minimum peptide length and maximum peptide mass); the config says which.
 """
 
 from __future__ import annotations
