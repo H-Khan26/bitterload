@@ -667,34 +667,41 @@ def not_enzyme_cuts(frame: pd.DataFrame) -> pd.DataFrame:
     """Per sample and terminus: the peptide ends that no hydrolysis enzyme made.
 
     Protein termini and mature termini (after a signal peptide, a propeptide or an initiator
-    methionine) are counted separately, in rows and in intensity, for all proteins and for the
-    substrate's proteins alone. Processing sites outside the substrate config are unknowable, so
-    the all-protein rows understate them; the substrate rows are the complete count.
+    methionine) are counted in rows and in intensity, for all proteins and for the substrate's
+    proteins alone. Processing sites outside the substrate config are unknowable, so the
+    all-protein rows understate them; the substrate rows are the complete count. The two reasons
+    overlap, so not_enzyme_cut_rows is their union, and what is left is the enzyme-cut ends and
+    the distinct sites those ends sit on.
     """
     rows = []
     for protein_scope in PROTEIN_SCOPES:
         subset = scoped(frame, "all rows", protein_scope)
         for terminus in ("n_term", "c_term"):
-            for reason in ("protein_terminus", "processing_site"):
-                flag = subset[f"{terminus}_is_{reason}"]
-                grouped = subset.assign(flag=flag).groupby("sample", sort=True)
-                for sample, group in grouped:
-                    excluded = group[group["flag"]]
-                    rows.append(
-                        {
-                            "proteins": protein_scope,
-                            "sample": sample,
-                            "enzyme": group["enzyme"].iloc[0],
-                            "terminus": terminus,
-                            "reason": reason,
-                            "rows_in_scope": len(group),
-                            "rows_excluded": len(excluded),
-                            "row_share": float(group["flag"].mean()),
-                            "intensity_share": float(
-                                excluded["intensity_share"].sum() / group["intensity_share"].sum()
-                            ),
-                        }
-                    )
+            for sample, group in subset.groupby("sample", sort=True):
+                weight = group["intensity_share"] / group["intensity_share"].sum()
+                protein_end = group[f"{terminus}_is_protein_terminus"]
+                processed = group[f"{terminus}_is_processing_site"]
+                # The two overlap wherever a mature terminus is also the precursor's own end,
+                # which is most C-termini, so the union is reported rather than a sum.
+                neither = protein_end | processed
+                cuts = enzyme_cuts(group, terminus)
+                rows.append(
+                    {
+                        "proteins": protein_scope,
+                        "sample": sample,
+                        "enzyme": group["enzyme"].iloc[0],
+                        "terminus": terminus,
+                        "rows_in_scope": len(group),
+                        "protein_terminus_rows": int(protein_end.sum()),
+                        "protein_terminus_intensity_share": float(weight[protein_end].sum()),
+                        "processing_site_rows": int(processed.sum()),
+                        "processing_site_intensity_share": float(weight[processed].sum()),
+                        "not_enzyme_cut_rows": int(neither.sum()),
+                        "not_enzyme_cut_intensity_share": float(weight[neither].sum()),
+                        "enzyme_cut_ends": len(cuts),
+                        "enzyme_cut_sites": int(cuts["site"].nunique()),
+                    }
+                )
     return pd.DataFrame(rows)
 
 
