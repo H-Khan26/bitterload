@@ -1,0 +1,167 @@
+{
+  "experiment": "phase3/peptidomes",
+  "started_utc": "20261215T222749Z",
+  "git_sha": "d5e7604e1951b9506772a41b5570986ac15ba270",
+  "git_dirty": false,
+  "config": {
+    "peptidome": "pxd034139",
+    "config": {
+      "name": "pxd034139",
+      "substrate": "potato",
+      "raw_dataset": "pxd034139",
+      "peptides_file": "peptides.txt",
+      "sdrf_file": "sdrf.tsv",
+      "dh": {
+        "method": "free alpha-amino nitrogen (FAN), PFAN-25 kit, glycine standard, A530",
+        "formula": "DH% = (AN_i - AN_0) / (AN_tot - AN_0) * 100, AN_0 the untreated substrate",
+        "h_tot_convention": "AN_tot is measured on the same material after 6 M HCl, 110 C, 24 h, from duplicate amino acid analysis: the denominator is the substrate's own total alpha-amino nitrogen, not a tabulated h_tot",
+        "h_tot_mmol_per_g": 9.008,
+        "h_tot_source": "assumed: no h_tot is printed. Complete acid hydrolysis frees one alpha-amino group per residue, so the denominator is residues per gram, 9.056 mmol/g for configs/substrates/potato.toml; the value here is that substrate's peptide bonds per gram, 0.5% lower, which is the quantity the engine cleaves (analysis/phase3/substrate_h_tot.py)",
+        "replicates": 3,
+        "source": "Gregersen Echers et al. 2023, sections 2.3 and 3.2, Table 2"
+      },
+      "search": {
+        "software": "MaxQuant 1.6.10.43",
+        "enzyme_setting": "unspecific",
+        "min_length": 3,
+        "max_length": 65,
+        "fdr": 0.05,
+        "fdr_levels": "peptide and protein",
+        "database": "UniProt Solanum tuberosum (tax 4113), manually curated to drop redundant fragments",
+        "fixed_modifications": "Carbamidomethyl (C)",
+        "variable_modifications": "Oxidation (M), Acetyl (protein N-term)",
+        "instrument": "Q Exactive HF, DDA top-20, MS1 200-3000 m/z",
+        "precursor_tolerance_ppm": 4.5,
+        "fragment_tolerance_ppm": 20.0,
+        "quantification": "MS1 intensity per sample (the Intensity <sample> columns); LFQ columns exist but are empty",
+        "controls": "none in peptides.txt: all twelve columns are hydrolysates. The unhydrolysed isolate and the no-protease process control were run on SDS-PAGE only (Fig. 3), not by LC-MS/MS",
+        "source": "Gregersen Echers et al. 2023, section 2.8; data/raw/pxd034139/sdrf.tsv"
+      },
+      "detectable": {
+        "min_length": 7,
+        "max_length": 49,
+        "min_mass_da": 535.2238,
+        "max_mass_da": 4596.235,
+        "basis": "range of identified peptides in PXD034139 after reverse and contaminant removal; masses are monoisotopic, as MaxQuant reports them"
+      },
+      "samples": [
+        {
+          "sample": "Alcalase_01",
+          "enzyme": "alcalase",
+          "dose_percent": 0.1,
+          "dh_percent": 1.2
+        },
+        {
+          "sample": "Alcalase_1",
+          "enzyme": "alcalase",
+          "dose_percent": 1.0,
+          "dh_percent": 5.1
+        },
+        {
+          "sample": "Alcalase_3",
+          "enzyme": "alcalase",
+          "dose_percent": 3.0,
+          "dh_percent": 6.2
+        },
+        {
+          "sample": "Flavorzyme_01",
+          "enzyme": "flavourzyme",
+          "dose_percent": 0.1,
+          "dh_percent": 1.3
+        },
+        {
+          "sample": "Flavorzyme_1",
+          "enzyme": "flavourzyme",
+          "dose_percent": 1.0,
+          "dh_percent": 2.7
+        },
+        {
+          "sample": "Flavorzyme_3",
+          "enzyme": "flavourzyme",
+          "dose_percent": 3.0,
+          "dh_percent": 2.9
+        },
+        {
+          "sample": "Neutrase_01",
+          "enzyme": "neutrase",
+          "dose_percent": 0.1,
+          "dh_percent": 2.7
+        },
+        {
+          "sample": "Neutrase_1",
+          "enzyme": "neutrase",
+          "dose_percent": 1.0,
+          "dh_percent": 5.4
+        },
+        {
+          "sample": "Neutrase_3",
+          "enzyme": "neutrase",
+          "dose_percent": 3.0,
+          "dh_percent": 10.8
+        },
+        {
+          "sample": "Trypsin_01",
+          "enzyme": "trypsin",
+          "dose_percent": 0.1,
+          "dh_percent": 1.4
+        },
+        {
+          "sample": "Trypsin_1",
+          "enzyme": "trypsin",
+          "dose_percent": 1.0,
+          "dh_percent": 2.9
+        },
+        {
+          "sample": "Trypsin_3",
+          "enzyme": "trypsin",
+          "dose_percent": 3.0,
+          "dh_percent": 5.4
+        }
+      ]
+    }
+  },
+  "config_sha256": "537186dc72570996d4b765e78d0a348d13858606a37a13573631a75a844753d6",
+  "seed": 0,
+  "datasets": {
+    "pxd034139/peptides.txt": "223f6afc33ab98ead3840aeb90232b4a34bf026e20b4d223999b3a672a3c6ae8",
+    "pxd034139/sdrf.tsv": "7aec4dd3f12a3b27fd36d4fee0c3cd7d63d7dcaa10d2b0c6392056f73ac17673",
+    "peptidome/pxd034139": "710ed0e20b1babc8dd6b151c3c4992e2853434d0a879b7536e3769703649722b",
+    "data/raw/uniprot/Q3YJT3.json": "7340080afea6a104901c9251cd69853eb63876a6540dc8c381dff14cee36a673",
+    "data/raw/uniprot/Q2MY44.json": "97d76e1fe595dd366e453d0b8d54534a03f22758c719e5df74f73813a2b82178",
+    "data/raw/uniprot/Q3YJS9.json": "d8f5f1f6a5ab1b62f41248aacb62178f1620ebbb928b6eb921dd61be3d8df2f1",
+    "data/raw/uniprot/Q2MY54.json": "c4083977e707aec1d4ae3abe1d07e8b604b0b7673d2d324cd8cf3cfe29b8d2c9",
+    "data/raw/uniprot/Q2MY50.json": "966cc6498497e6b87ecb0c393fadf495a1179937dece03d1c6293613ed2700ed",
+    "data/raw/uniprot/Q2MY36.json": "a0f4343f639bea143fd45a8e33ef62e1e6c3b9c46efdebc10bd6d658d8c0b30c",
+    "data/raw/uniprot/Q42502.json": "8a03000b14dc93c0ee065b73416ef3d7e8c64bf5050883fb12fe76e0acd2cecb",
+    "data/raw/uniprot/Q3YJT2.json": "08357322da8784862aefa4dc9e08a611de344da5e01c67e185d6db7214b1bc8b",
+    "data/raw/uniprot/A0A097H141.json": "0179981dde81bc341d7dd62d721b5d827904dc5854389b6dc8e66782a88eff60",
+    "data/raw/uniprot/A0A097H127.json": "398ed79d0490aad67165f6d986e96e248c69396ef5a19d2ed5ac82db35e005d3",
+    "data/raw/uniprot/A0A097H120.json": "cac3980903af5b820ccf8f66631aaff2e2d5f9a99a0a53487c93f6dcac5bc9be",
+    "data/raw/uniprot/A0A097H158.json": "33674bf2d8d23b67646e9d79c015518135f62b27fd2b5024bae5eb8e0f948adf",
+    "data/raw/uniprot/Q3S479.json": "75eb2251e3c38e075000a572da723a81a59a0ee33baa1e24988b4984719215f4",
+    "data/raw/uniprot/Q6PMR6.json": "196cd3206bbcf66a96d3e7a1b70e94939fd2f4a0e8389d95bbbbb38f47e0f5bf",
+    "data/raw/uniprot/Q3S474.json": "a6c791e818850ba43e27b98f2f64e67646d6476db7e58708781d7e8862137066",
+    "data/raw/uniprot/Q2XPY0.json": "b51441438975c14dd84e52b4cfc487e20ae76806bca4ae546b63ca0e6d20e31e",
+    "data/raw/uniprot/M1AMZ1.json": "3c6e6a04d46bc0355acef389af1cbcdd0a2cfa09098501a259cb59812abbe0b6",
+    "data/raw/uniprot/M1AN26.json": "49f6396c35695e3c2fdc19facad2139898ad3e9773129774134550af3dd8ecb4",
+    "data/raw/uniprot/Q00652.json": "17d5361fc79d9511b932e7ff48bc725fccd57cfcdf7c11c00cc5dba07c27da94",
+    "data/raw/uniprot/P20347.json": "55df32713d81f4e33eb799b51f15a96c759d899ca907de8b54613b9a8411afb2",
+    "data/raw/uniprot/M1AMY4.json": "709fea3406f98bbbc145f01751f0d9e916bef18c4e49580a023d3b734f6a5ed2",
+    "data/raw/uniprot/P17979.json": "aa03d9ff5066b9fff3b31148acaab49456db88dcbae56da7c7c1446d4ec28349",
+    "data/raw/uniprot/Q41433.json": "1302d82fda255d291cb16a2b15e4cc219991b9242e4c6c400359d4d7494bece3",
+    "data/raw/uniprot/P30941.json": "830670d2a20a11a3d982a64a2f22ecf61b2d19852e3b65284385333183e40005",
+    "data/raw/uniprot/Q43648.json": "622abc804036a15c92d66f321b360a8f354232ad09afc202b699631164be7485",
+    "data/raw/uniprot/Q3S493.json": "3918197dd83c149f2b7ef18ec7a2a47b0726687731518b20be50ed0f778cd77e",
+    "data/raw/uniprot/P01075.json": "55c430ede55109d5065ad165bab2c149a325e9da5c8d202befd7e424263ac839",
+    "data/raw/uniprot/P37831.json": "1fa706a736c48efcc68ed2e65a6315b8a07afb339775da4049ec5d37d4562a59",
+    "data/raw/uniprot/O24379.json": "c40a235767867739068792b737f10ddf575379d5338dbf65312268f6dfffdea0"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}
