@@ -62,7 +62,7 @@ SCALES: dict[str, dict[str, float]] = {
 }
 
 AROMATIC = frozenset("FWY")
-HYDROPHOBIC = frozenset("AVILMFWC")  # Kyte-Doolittle positive, plus the two large aromatics
+HYDROPHOBIC = frozenset("AVILMFWC")  # Kyte-Doolittle positive (so not Y), plus tryptophan
 
 # EMBOSS iep pK values: side chains, then the free alpha-amino and alpha-carboxyl termini.
 SIDE_CHAIN_PK: dict[str, float] = {
