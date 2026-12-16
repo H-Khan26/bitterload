@@ -1,0 +1,7 @@
+params_set,interval,rule,g3a_passes,g3a_substrates,g3a_beats_both,g3b_passes,g3b_substrates,g3b_beats_both,gate3_passes
+unfitted,percentile,True,False,potato,3,False,alpha-lactalbumin,1,False
+unfitted,basic,False,False,potato,3,False,alpha-lactalbumin,2,False
+unfitted,bias_corrected,False,False,potato,3,False,alpha-lactalbumin,2,False
+fitted,percentile,True,True,beta-lactoglobulin or whey; potato,7,False,alpha-lactalbumin,1,False
+fitted,basic,False,True,beta-lactoglobulin or whey; potato,7,True,alpha-lactalbumin; beta-lactoglobulin or whey,3,True
+fitted,bias_corrected,False,True,beta-lactoglobulin or whey; potato,7,True,alpha-lactalbumin; beta-lactoglobulin or whey,3,True
