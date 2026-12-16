@@ -305,6 +305,8 @@ def _prereg_lock(args: argparse.Namespace) -> int:
 def _gate3(args: argparse.Namespace) -> int:
     if args.stage == "unfitted":
         gate3run.run_unfitted(args.resamples)
+    elif args.stage == "fitted":
+        gate3run.run_fitted(args.resamples)
     return 0
 
 
@@ -411,7 +413,7 @@ def main(argv: list[str] | None = None) -> int:
     lock.set_defaults(run=_prereg_lock)
 
     gate = groups.add_parser("gate3", help="Gate 3: simulated against measured peptidomes")
-    gate.add_argument("--stage", default="unfitted", choices=("unfitted",))
+    gate.add_argument("--stage", default="unfitted", choices=("unfitted", "fitted"))
     gate.add_argument("--resamples", type=int, help="bootstrap resamples (default: config)")
     gate.set_defaults(run=_gate3)
 
