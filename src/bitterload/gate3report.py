@@ -79,8 +79,15 @@ def set_allocation(params: EngineParams, allocation: str) -> EngineParams:
     return replace(params, allocation=allocation, plans=plans)
 
 
-def set_phi(params: EngineParams, phi: float) -> EngineParams:
-    return gate3fit.with_phi(gate3fit.with_phi(params, "blp", phi), "pepsin", phi)
+PHI_SETS = ("blp", "pepsin")  # the parameter sets whose phi was fitted
+
+
+def set_phi(params: Mapping[str, EngineParams], phi: float) -> dict[str, EngineParams]:
+    """phi of BLP and pepsin only; BLP's lives in the default phi, so only its own set moves."""
+    out = dict(params)
+    for name in PHI_SETS:
+        out[name] = gate3fit.with_phi(params[name], name, phi)
+    return out
 
 
 def ribaq_shares() -> dict[str, float]:
@@ -143,8 +150,8 @@ def sensitivity(
             None,
             0.0,
         ),
-        ("phi 0 (BLP, pepsin)", each(lambda p: set_phi(p, 0.0)), samples, None, 0.0),
-        ("phi 0.5 (BLP, pepsin)", each(lambda p: set_phi(p, 0.5)), samples, None, 0.0),
+        ("phi 0 (BLP, pepsin)", set_phi(fitted, 0.0), samples, None, 0.0),
+        ("phi 0.5 (BLP, pepsin)", set_phi(fitted, 0.5), samples, None, 0.0),
         ("potato shares riBAQ", dict(fitted), samples, ribaq_shares(), 0.0),
         ("DH -1.5", dict(fitted), samples, None, -1.5),
         ("DH +1.5", dict(fitted), samples, None, 1.5),
