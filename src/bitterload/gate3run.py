@@ -109,7 +109,17 @@ FIT_DATA = {
 }
 
 
-def fit_tables(fits: Mapping[str, gate3fit.FitResult]) -> dict[str, pd.DataFrame]:
+REFIT_DATA = {
+    "pepsin": "vreeke2023-pepsin pH 1, 2 and 3",
+    "blp": "butre2014 1% WPI pH 7, 8 and 9",
+    "neutrase": "pxd034139 Neutrase_1, Neutrase_3, all substrate classes",
+    "alcalase": "pxd034139 Alcalase_1, Alcalase_3, all substrate classes",
+}
+
+
+def fit_tables(
+    fits: Mapping[str, gate3fit.FitResult], data: Mapping[str, str] = FIT_DATA
+) -> dict[str, pd.DataFrame]:
     """Fitted values against their starts, fit losses and sizes, and the mechanism comparison."""
     values, summary, mechanism = [], [], []
     for name, fit in fits.items():
@@ -133,13 +143,13 @@ def fit_tables(fits: Mapping[str, gate3fit.FitResult]) -> dict[str, pd.DataFrame
                     if key not in ("phi", "allocation_shared")
                     else "difference",
                     "status": "fitted",
-                    "fit_data": FIT_DATA[name],
+                    "fit_data": data[name],
                 }
             )
         summary.append(
             {
                 "fit": name,
-                "fit_data": FIT_DATA[name],
+                "fit_data": data[name],
                 "free_parameters": fit.free_parameters,
                 "observed_distinct_sites": fit.observed_sites,
                 "observed_site_units": fit.observed_site_units,
@@ -236,7 +246,7 @@ def run_fitted(resamples: int | None = None, *, full: bool = False) -> Path:
     }
     if full:
         refits = gate3fit.refit_all(samples)
-        refit = fit_tables(refits)
+        refit = fit_tables(refits, REFIT_DATA)
         tables["refit"] = refit["fits"]
         tables["refit_summary"] = refit["fit_summary"]
         tables["refit_mechanism"] = refit["mechanism"]
