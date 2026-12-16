@@ -3,7 +3,7 @@
 #   cited    taken from a named source
 #   derived  computed from a cited dataset by code in this repository (MEROPS matrices)
 #   assumed  a starting value with no source, to be replaced by a fit
-#   fitted   estimated on measured peptidomes (none yet)
+#   fitted   estimated on measured peptidomes (preset fitted; configs/gate3.toml, gate3fit.py)
 # Matrices named by a model live in configs/merops_matrices.toml (status derived).
 #
 # Modelling assumptions the parameters below control (engine.py, ladder.py, nulls.py):
@@ -142,3 +142,133 @@ dh_share = 0.4
 split_dipeptides = false
 status = "assumed"
 source = "share of the DH from exo cuts; fit parameter. Dipeptides are left whole (no dipeptidase in the listed components). Also trims chains that escaped the endo stage."
+
+# ---- fitted --------------------------------------------------------------------------------
+# The phase3 starting point refitted on all Gate 3 calibration data (bitterload gate3 --stage
+# all; gate3fit.refit_all; the run's preset_check.csv compares every number here with the
+# refit). Blocks repeated from phase3 keep their status; every fitted number names its data.
+# Losses, bounds and shrinkage: configs/gate3.toml [fits]. Gate 3 itself is scored on the
+# held-out fits, not on this preset.
+#
+# Not representable here: BLP (Butre's Bacillus licheniformis glutamyl endopeptidase alone) is
+# no preparation of configs/enzymes.toml, so its fitted mechanism has no plan to live in:
+# phi 0.3419 and per-chain allocation, fitted on butre2014 1% WPI pH 7, 8 and 9 (length loss).
+# Its site factors are below under S01.271 and so also apply inside Alcalase.
+[presets.fitted]
+allocation = "shared"  # assumed, as phase3; compared only where intact protein is measured
+intact_fraction = 0.0  # fitted per preparation below where measured; 0 elsewhere (assumed)
+min_copies = 0.0
+
+[presets.fitted.models."trypsin/trypsin"]
+mode = "mask"
+matrix = "S01.151"
+matrix_positions = ["P1", "P1'"]
+status = "derived"
+source = "MEROPS S01.151 matrix, P1 and P1' only (flanking positions carry an MS identification artefact)"
+
+[[presets.fitted.models."trypsin/trypsin".context]]
+positions = ["P2", "P2'"]
+residues = "KRDE"
+factors = [1.0, 0.24, 0.03]
+absent = 0.03
+status = "cited"
+source = "Deng et al. 2018 Process Biochem. 65:81, as Deng 2018 PhD thesis (WUR, edepot.wur.nl/429305) ch. 3, as in phase3 (absent = 0.03 assumed in value)"
+
+[presets.fitted.models."chymotrypsin/chymotrypsin"]
+mode = "mask"
+matrix = "S01.001"
+status = "derived"
+source = "MEROPS S01.001 matrix"
+
+[presets.fitted.models."pepsin/pepsin A"]
+mode = "mask"
+matrix = "A01.001"
+status = "derived"
+source = "MEROPS A01.001 matrix (31 substrates, 18 effective)"
+
+[presets.fitted.models."M04.014"]
+mode = "mask"
+matrix = "M04.001"
+matrix_positions = ["P1", "P1'"]
+status = "derived"
+source = "MEROPS M04.001 (thermolysin) matrix as proxy, P1 and P1' only"
+
+[presets.fitted.models."M04.018"]
+mode = "mask"
+matrix = "M04.001"
+matrix_positions = ["P1", "P1'"]
+status = "derived"
+source = "MEROPS M04.001 (thermolysin) matrix as proxy, P1 and P1' only"
+
+# Neutrase: the thermolysin proxy with fitted P1' factors over the rule's I, L, V, F. P1 and P2'
+# blocks were tried and not warranted (gain below 0.01 in the site loss).
+[presets.fitted.models."neutrase/bacillolysin"]
+mode = "mask"
+matrix = "M04.001"
+matrix_positions = ["P1", "P1'"]
+factors = { "P1'" = { I = 1.1014, L = 1.3567, V = 0.8761, F = 0.7639 } }
+status = "fitted"
+source = "matrix derived (MEROPS M04.001 proxy); factors fitted on pxd034139 Neutrase_1 and Neutrase_3, all substrate classes (site loss, shrinkage 0.01)"
+
+# Glutamyl endopeptidase BL (BLP, MEROPS S01.271): P1 D against E (fixed at 1), and P1'.
+[presets.fitted.models."S01.271"]
+mode = "rule"
+factors = { "P1" = { D = 0.1806 }, "P1'" = { A = 0.6042, C = 0.7624, D = 0.9515, E = 0.5187, G = 0.9492, I = 1.2533, K = 1.7707, L = 1.5269, N = 1.8558, P = 0.6741, Q = 1.1853, T = 0.8531, V = 1.2858, Y = 0.8408 } }
+status = "fitted"
+source = "fitted on butre2014 1% WPI pH 7, 8 and 9 (site loss, shrinkage 0.01); residues not listed stay 1"
+
+# Subtilisin Carlsberg in Alcalase: P1 factors over the rule's residues.
+[presets.fitted.models."alcalase/subtilisin Carlsberg"]
+mode = "rule"
+factors = { "P1" = { F = 0.9689, W = 0.9799, Y = 0.8986, M = 1.0055, L = 1.1928, A = 1.073, S = 0.9349, K = 0.9742 } }
+status = "fitted"
+source = "fitted on pxd034139 Alcalase_1 and Alcalase_3, all substrate classes, with S01.271 from the BLP fit (site loss, shrinkage 0.01)"
+
+[presets.fitted.models."flavourzyme/leucine aminopeptidase"]
+rate = 1.0
+blocked_p1 = "P"
+blocked_p1_prime = "P"
+status = "assumed"
+source = "as phase3: no step across an Xaa-Pro bond and no removal of an N-terminal Pro"
+
+[presets.fitted.models."flavourzyme/dipeptidyl peptidase IV"]
+rate = 0.5
+blocked_p1_prime = "P"
+status = "assumed"
+source = "as phase3: rate relative to the aminopeptidase assumed"
+
+[[presets.fitted.plans.alcalase]]
+kind = "endo"
+dh_share = 1.0
+shares = { "subtilisin Carlsberg" = 0.1542, "glutamyl endopeptidase BL" = 0.8458 }
+status = "fitted"
+source = "glutamyl endopeptidase share fitted on pxd034139 Alcalase_1 and Alcalase_3, all substrate classes (site loss, no shrinkage); its share of the initial cutting rate on the whole potato mixture"
+
+# Pepsin on alpha-lactalbumin: the fitted intact fraction is 0 (one-by-one); the length loss
+# rises monotonically with phi.
+[[presets.fitted.plans.pepsin]]
+kind = "endo"
+dh_share = 1.0
+intact_fraction = 0.0
+status = "fitted"
+source = "phi fitted on vreeke2023-pepsin pH 1, 2 and 3 (length loss); 0 at the bound"
+
+[[presets.fitted.plans.protamex]]
+kind = "endo"
+dh_share = 1.0
+shares = { "Bacillus licheniformis subtilisin" = 0.5, "Bacillus amyloliquefaciens neutral protease" = 0.5 }
+status = "assumed"
+source = "as phase3: composition proprietary; equal shares"
+
+[[presets.fitted.plans.flavourzyme]]
+kind = "endo"
+dh_share = 0.6
+status = "assumed"
+source = "as phase3: share of the DH from endo cuts"
+
+[[presets.fitted.plans.flavourzyme]]
+kind = "exo"
+dh_share = 0.4
+split_dipeptides = false
+status = "assumed"
+source = "as phase3: share of the DH from exo cuts; dipeptides left whole"

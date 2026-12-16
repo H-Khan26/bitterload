@@ -1,0 +1,57 @@
+{
+  "unfitted": {
+    "g3a": {
+      "passes": false,
+      "substrates_beating_both_nulls": [
+        "potato"
+      ],
+      "evaluations_run": 13,
+      "beats_complete": 6,
+      "beats_random-cleavage": 9,
+      "beats_shuffled-substrate": 12,
+      "beats_length-matched": 9,
+      "beats_both_nulls": 3
+    },
+    "g3b": {
+      "passes": false,
+      "substrates_beating_both_nulls": [
+        "alpha-lactalbumin"
+      ],
+      "evaluations_run": 7,
+      "beats_complete": 1,
+      "beats_random-cleavage": 3,
+      "beats_shuffled-substrate": 1,
+      "beats_length-matched": 3,
+      "beats_both_nulls": 1
+    },
+    "gate3_passes": false
+  },
+  "fitted": {
+    "g3a": {
+      "passes": true,
+      "substrates_beating_both_nulls": [
+        "beta-lactoglobulin or whey",
+        "potato"
+      ],
+      "evaluations_run": 13,
+      "beats_complete": 9,
+      "beats_random-cleavage": 11,
+      "beats_shuffled-substrate": 12,
+      "beats_length-matched": 10,
+      "beats_both_nulls": 7
+    },
+    "g3b": {
+      "passes": false,
+      "substrates_beating_both_nulls": [
+        "alpha-lactalbumin"
+      ],
+      "evaluations_run": 7,
+      "beats_complete": 1,
+      "beats_random-cleavage": 3,
+      "beats_shuffled-substrate": 2,
+      "beats_length-matched": 3,
+      "beats_both_nulls": 1
+    },
+    "gate3_passes": false
+  }
+}

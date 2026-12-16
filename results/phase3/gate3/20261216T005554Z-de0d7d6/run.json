@@ -1,0 +1,612 @@
+{
+  "experiment": "phase3/gate3",
+  "started_utc": "20261216T005554Z",
+  "git_sha": "de0d7d68e094b655812b8e4cbbbf33184605553d",
+  "git_dirty": false,
+  "config": {
+    "stage": "all",
+    "resamples": 2000,
+    "gate3": {
+      "name": "gate3",
+      "seed": 3,
+      "statistics": {
+        "g3a": {
+          "name": "cut positions",
+          "definition": "For a sample, every distinct enzyme cut site (protein, bond) on substrate proteins, excluding protein termini and mature-chain termini, weighted by the summed intensity (potato) or molar concentration (molar sets) of the peptides that end at it (either terminus). G3a = mean of the Jensen-Shannon divergences (base 2, 0 to 1) between observed and simulated weighted residue frequencies at P1 and at P1'. Non-canonical residues are dropped.",
+          "simulated_side": "digest the substrate at the sample's DH (expected peptidome, positions kept), keep peptides inside the dataset's detectable or quantifiable range, weight each interior end by the molar abundance of the peptide",
+          "judged_on": [
+            "potato 1% and 3% samples",
+            "molar sets"
+          ]
+        },
+        "g3b": {
+          "name": "lengths and amounts",
+          "definition": "Wasserstein-1 distance (in residues) between observed and simulated molar-weighted peptide length distributions, intact protein included, both sides restricted to the dataset's quantifiable range",
+          "judged_on": [
+            "molar sets"
+          ],
+          "reported_only": [
+            "potato (intensity-weighted, detectable range): computed and reported, no pass or fail"
+          ]
+        },
+        "site_rank": {
+          "name": "site-level rank agreement (secondary)",
+          "definition": "Spearman correlation over every bond of the compared substrate proteins (mature-chain termini excluded) between the engine's expected endo cuts per molecule (Engine.site_cuts) and the observed site weight (0 where no peptide ends there)"
+        },
+        "pooling": {
+          "rule": "unweighted mean over the evaluation's samples of the per-sample statistic; the bootstrap resamples each sample independently and averages the same way"
+        }
+      },
+      "bootstrap": {
+        "resamples": 2000,
+        "unit_g3a": "distinct cut sites of each observed sample (multinomial resampling, weights carried)",
+        "unit_g3b": "peptides of each observed sample, intact protein included (multinomial resampling, concentrations carried)",
+        "simulated_side": "fixed (expected digests are exact; the length-matched control is one seeded Monte Carlo draw)",
+        "difference": "comparator statistic minus model statistic, per resample",
+        "interval": "percentile, 95% two-sided",
+        "beats": "the 2.5th percentile of the difference is above zero"
+      },
+      "comparators": {
+        "nulls": [
+          "complete",
+          "random-cleavage"
+        ],
+        "controls": [
+          "shuffled-substrate",
+          "length-matched"
+        ],
+        "complete": "nulls.complete: every endo site of the evaluated preparation cut, exo stages and phi dropped",
+        "random_cleavage": "nulls.RandomCleavage: every bond equally likely at the sample's DH, one endo stage, phi = 0",
+        "shuffled_substrate": "nulls.ShuffledSubstrate with the evaluated parameters, seed 0: each chain's residues permuted",
+        "length_matched": "nulls.length_matched with the evaluated parameters: Monte Carlo molecules (1000 per chain on mixtures, 5000 on single proteins, seed 0) with their pieces laid back in random order"
+      },
+      "pass_rule": {
+        "substrates": [
+          "potato",
+          "beta-lactoglobulin or whey",
+          "alpha-lactalbumin",
+          "beta-casein"
+        ],
+        "g3a": "passes if the model beats both nulls (complete and random cleavage) in primary held-out evaluations from at least two different substrates",
+        "g3b": "passes likewise, on the molar sets only",
+        "gate": "passes if G3a and G3b both pass",
+        "report": "beside the verdict, the count of primary evaluations in which the model beat each null, out of the number run",
+        "min_substrates": 2
+      },
+      "conventions": {
+        "dh_missing": "a sample with no DH on record is simulated at the DH implied by its measured peptides: (summed molar concentration of quantified peptides, intact included, minus the starting protein concentration) / (starting protein concentration x the protein's peptide bonds); marked derived. Samples whose derived DH is not above zero are left out and listed",
+        "dh_missing_sensitivity": "any stated DH maximum: every derived DH of a series is scaled so that the series' last sample reaches the stated maximum",
+        "dh_conversion": "a stated DH converts to a bond fraction through the study's h_tot (digest.cleaved_bond_fraction); a derived DH is already a bond fraction of the protein's own bonds",
+        "whey": "Butre's whey protein isolate is simulated as configs/substrates/whey.toml (beta-lactoglobulin, alpha-lactalbumin, serum albumin) and compared on beta-lactoglobulin peptides only, the only ones tabulated",
+        "umol_per_g_to_um": "simulated umol per gram of protein converts to uM through the analysed protein concentration (analysed_g_per_l) in each conditions.csv; used only where an absolute amount is reported, since both statistics compare normalised distributions",
+        "intact_fraction_observed": "intact protein remaining / starting protein: Butre uses the measured DH-0 intact beta-lactoglobulin of each pH series (quality.csv, ch6 Table 1, mg/L over 18281 g/mol); pepsin uses the stated injected C0 of 56 uM",
+        "variants": "observed beta-lactoglobulin A and B peptides with the same positions are one peptide for lengths and sites; residues at a site are read from the observed variant's sequence; the simulation uses variant B (configs/substrates)",
+        "potato_rows": "leading razor protein named by the substrate config, peptide inside one of its mature chains, all rows (matched rows included); a sensitivity drops rows identified by matching",
+        "potato_dh": "Table 2 DH of each hydrolysate with h_tot 9.008 mmol/g (configs/peptidomes/pxd034139.toml); the DH is the whole hydrolysate's, the sample its soluble supernatant",
+        "vreeke_trypsin_rows": "rows whose flags carry the supplement's false-positive mark are excluded",
+        "butre_flagged_cells": "the three Annex 4 cells flagged as contradicted elsewhere in the thesis are used as printed; a sensitivity replaces them with the values ch6 Table 1 and ch4 Fig. 7A imply (15.0, 7.0 and 3.3 uM)",
+        "preparation_blp": "Butre's BLP is a preparation of one component, the glutamyl endopeptidase BL of configs/enzymes.toml (MEROPS S01.271, rule p1 = ED), built in code; its specificity model is keyed by the MEROPS id so that the same factors apply inside Alcalase"
+      },
+      "quantifiable": {
+        "butre2014": {
+          "min_length": 3,
+          "max_length": 162,
+          "basis": "shortest quantified beta-lactoglobulin peptide in Annex 3-4 (3 residues); intact [1-162] quantified"
+        },
+        "vreeke2023-pepsin": {
+          "min_length": 3,
+          "max_length": 123,
+          "basis": "shortest quantified alpha-lactalbumin peptide (3 residues); intact [1-123] quantified"
+        },
+        "vreeke2022-trypsin": {
+          "min_length": 2,
+          "max_length": 0,
+          "basis": "shortest quantified peptide over the three endpoints (2 residues); intact protein quantified for alpha-LA and beta-LG"
+        },
+        "vreeke2023-chymotrypsin": {
+          "min_length": 3,
+          "max_length": 0,
+          "basis": "shortest quantified peptide (3 residues); intact protein quantified"
+        }
+      },
+      "evaluations": [
+        {
+          "id": "trypsin-potato",
+          "tier": "primary",
+          "enzyme": "trypsin",
+          "dataset": "pxd034139",
+          "samples": "Trypsin_1 Trypsin_3",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "phase3",
+          "held_out": "cited parameters, nothing fitted"
+        },
+        {
+          "id": "trypsin-alpha-la",
+          "tier": "primary",
+          "enzyme": "trypsin",
+          "dataset": "vreeke2022-trypsin",
+          "samples": "trypsin-ala-end",
+          "substrate": "alpha-lactalbumin",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "phase3",
+          "held_out": "cited parameters, nothing fitted"
+        },
+        {
+          "id": "trypsin-beta-lg",
+          "tier": "primary",
+          "enzyme": "trypsin",
+          "dataset": "vreeke2022-trypsin",
+          "samples": "trypsin-blg-end",
+          "substrate": "beta-lactoglobulin",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "phase3",
+          "held_out": "cited parameters, nothing fitted"
+        },
+        {
+          "id": "trypsin-beta-casein",
+          "tier": "primary",
+          "enzyme": "trypsin",
+          "dataset": "vreeke2022-trypsin",
+          "samples": "trypsin-bcas-end",
+          "substrate": "beta-casein",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "phase3",
+          "held_out": "cited parameters, nothing fitted"
+        },
+        {
+          "id": "pepsin-ph1",
+          "tier": "primary",
+          "enzyme": "pepsin",
+          "dataset": "vreeke2023-pepsin",
+          "samples": "series:pepsin-ph1",
+          "substrate": "alpha-lactalbumin",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "pepsin",
+          "held_out": "phi fitted at pH 2 only; tested at pH 1"
+        },
+        {
+          "id": "pepsin-ph3",
+          "tier": "primary",
+          "enzyme": "pepsin",
+          "dataset": "vreeke2023-pepsin",
+          "samples": "series:pepsin-ph3",
+          "substrate": "alpha-lactalbumin",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "pepsin",
+          "held_out": "phi fitted at pH 2 only; tested at pH 3"
+        },
+        {
+          "id": "pepsin-ph2",
+          "tier": "calibration",
+          "enzyme": "pepsin",
+          "dataset": "vreeke2023-pepsin",
+          "samples": "series:pepsin-ph2",
+          "substrate": "alpha-lactalbumin",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "pepsin",
+          "held_out": "fit data"
+        },
+        {
+          "id": "blp-ph7",
+          "tier": "primary",
+          "enzyme": "blp",
+          "dataset": "butre2014",
+          "samples": "series:wpi1_ph7",
+          "substrate": "beta-lactoglobulin or whey",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "blp",
+          "held_out": "site factors and phi fitted on 1% WPI at pH 8; tested at pH 7"
+        },
+        {
+          "id": "blp-ph9",
+          "tier": "primary",
+          "enzyme": "blp",
+          "dataset": "butre2014",
+          "samples": "series:wpi1_ph9",
+          "substrate": "beta-lactoglobulin or whey",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "blp",
+          "held_out": "site factors and phi fitted on 1% WPI at pH 8; tested at pH 9"
+        },
+        {
+          "id": "blp-ph8",
+          "tier": "calibration",
+          "enzyme": "blp",
+          "dataset": "butre2014",
+          "samples": "series:wpi1_ph8",
+          "substrate": "beta-lactoglobulin or whey",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "blp",
+          "held_out": "fit data"
+        },
+        {
+          "id": "neutrase-potato",
+          "tier": "primary",
+          "enzyme": "neutrase",
+          "dataset": "pxd034139",
+          "samples": "Neutrase_1 Neutrase_3",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "phase3",
+          "held_out": "cited thermolysin proxy, nothing fitted"
+        },
+        {
+          "id": "neutrase-potato-test-rest",
+          "tier": "primary",
+          "enzyme": "neutrase",
+          "dataset": "pxd034139",
+          "samples": "Neutrase_1 Neutrase_3",
+          "classes": "not patatin",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "neutrase-fit-patatin",
+          "held_out": "factors fitted on patatin sites; tested on Kunitz-type and the remaining classes"
+        },
+        {
+          "id": "neutrase-potato-test-patatin",
+          "tier": "primary",
+          "enzyme": "neutrase",
+          "dataset": "pxd034139",
+          "samples": "Neutrase_1 Neutrase_3",
+          "classes": "patatin",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "neutrase-fit-rest",
+          "held_out": "factors fitted on Kunitz-type and remaining-class sites; tested on patatin"
+        },
+        {
+          "id": "alcalase-potato-test-rest",
+          "tier": "primary",
+          "enzyme": "alcalase",
+          "dataset": "pxd034139",
+          "samples": "Alcalase_1 Alcalase_3",
+          "classes": "not patatin",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "alcalase-fit-patatin",
+          "held_out": "glutamyl endopeptidase factors from the BLP fit (cross-substrate); subtilisin factors and shares fitted on patatin sites; tested on the other classes"
+        },
+        {
+          "id": "alcalase-potato-test-patatin",
+          "tier": "primary",
+          "enzyme": "alcalase",
+          "dataset": "pxd034139",
+          "samples": "Alcalase_1 Alcalase_3",
+          "classes": "patatin",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "alcalase-fit-rest",
+          "held_out": "glutamyl endopeptidase factors from the BLP fit (cross-substrate); subtilisin factors and shares fitted on the other classes; tested on patatin"
+        },
+        {
+          "id": "alcalase-potato",
+          "tier": "secondary",
+          "enzyme": "alcalase",
+          "dataset": "pxd034139",
+          "samples": "Alcalase_1 Alcalase_3",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "phase3",
+          "held_out": "unfitted preset (0.9 / 0.1 shares assumed), reported only"
+        },
+        {
+          "id": "flavourzyme-potato-exo",
+          "tier": "secondary",
+          "enzyme": "flavourzyme",
+          "dataset": "pxd034139",
+          "samples": "Flavorzyme_1 Flavorzyme_3",
+          "substrate": "potato",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "phase3",
+          "held_out": "endo then exo stage as in the preset"
+        },
+        {
+          "id": "flavourzyme-potato-endo",
+          "tier": "secondary",
+          "enzyme": "flavourzyme",
+          "dataset": "pxd034139",
+          "samples": "Flavorzyme_1 Flavorzyme_3",
+          "substrate": "potato",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "phase3-no-exo",
+          "held_out": "endo stage alone (dh_share 1)"
+        },
+        {
+          "id": "floor-potato-0.1",
+          "tier": "secondary",
+          "enzyme": "each",
+          "dataset": "pxd034139",
+          "samples": "dose:0.1",
+          "substrate": "potato",
+          "statistics": [
+            "g3a"
+          ],
+          "params": "phase3",
+          "held_out": "specificity floor: one evaluation per enzyme at 0.1% dose"
+        },
+        {
+          "id": "length-potato",
+          "tier": "secondary",
+          "enzyme": "each",
+          "dataset": "pxd034139",
+          "samples": "dose:1 dose:3",
+          "substrate": "potato",
+          "statistics": [
+            "g3b"
+          ],
+          "params": "phase3",
+          "held_out": "potato length distributions, intensity-weighted, detectable range; one evaluation per enzyme"
+        },
+        {
+          "id": "chymotrypsin-shape",
+          "tier": "secondary",
+          "enzyme": "chymotrypsin",
+          "dataset": "vreeke2023-chymotrypsin",
+          "samples": "series:each",
+          "substrate": "each",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "phase3",
+          "held_out": "time courses by shape only; one evaluation per protein"
+        },
+        {
+          "id": "blp-concentration-90-162",
+          "tier": "secondary",
+          "enzyme": "blp",
+          "dataset": "butre2014",
+          "samples": "series:wpi0.1_ph8 series:wpi0.5_ph8 series:wpi5_ph8 series:wpi10_ph8",
+          "region": [
+            90,
+            162
+          ],
+          "substrate": "beta-lactoglobulin or whey",
+          "statistics": [
+            "g3a",
+            "g3b"
+          ],
+          "params": "blp",
+          "held_out": "concentration series, residues 90-162 only (both sides restricted to peptides inside the region); one evaluation per series"
+        }
+      ],
+      "fits": {
+        "shrinkage_lambda": 0.01,
+        "log_factor_bound": 4.6,
+        "phi_bounds": [
+          0.0,
+          0.95
+        ],
+        "phi_tolerance": 0.002,
+        "share_bounds": [
+          0.01,
+          0.99
+        ],
+        "warranted_gain": 0.01,
+        "maxiter": 60,
+        "allocation_choices": [
+          "shared",
+          "per-chain"
+        ],
+        "pepsin": {
+          "evaluations": [
+            "pepsin-ph2"
+          ],
+          "parameters": [
+            "phi"
+          ],
+          "fixed": "cited A01.001 specificity (phase3 preset)",
+          "note": "allocation is not identifiable on a single-chain substrate: both choices give the same digest; reported, not fitted"
+        },
+        "blp": {
+          "evaluations": [
+            "blp-ph8"
+          ],
+          "parameters": [
+            "allocation",
+            "phi",
+            "P1 factor of D (E fixed at 1)",
+            "P1' factor of each residue"
+          ],
+          "start": "rule p1 = ED, every factor 1"
+        },
+        "neutrase-fit-patatin": {
+          "evaluations": [
+            "neutrase-potato"
+          ],
+          "classes": "patatin",
+          "parameters": [
+            "P1' factors of I, L, V, F (on the M04.001 proxy)",
+            "if warranted: P1 factor of each residue",
+            "if warranted: P2' factor of each residue"
+          ]
+        },
+        "neutrase-fit-rest": {
+          "evaluations": [
+            "neutrase-potato"
+          ],
+          "classes": "not patatin",
+          "parameters": [
+            "P1' factors of I, L, V, F (on the M04.001 proxy)",
+            "if warranted: P1 factor of each residue",
+            "if warranted: P2' factor of each residue"
+          ]
+        },
+        "alcalase-fit-patatin": {
+          "evaluations": [
+            "alcalase-potato"
+          ],
+          "classes": "patatin",
+          "parameters": [
+            "P1 factors of the subtilisin rule residues F W Y M L A S K",
+            "glutamyl endopeptidase share (subtilisin share 1 - it)"
+          ],
+          "fixed": "S01.271 factors from the blp fit; phi 0; allocation shared",
+          "prior": "about two thirds of Alcalase intensity follows E or D in the measured data, so the share starts at 0.1 with no shrinkage and may move to its bounds"
+        },
+        "alcalase-fit-rest": {
+          "evaluations": [
+            "alcalase-potato"
+          ],
+          "classes": "not patatin",
+          "parameters": [
+            "P1 factors of the subtilisin rule residues F W Y M L A S K",
+            "glutamyl endopeptidase share (subtilisin share 1 - it)"
+          ],
+          "fixed": "S01.271 factors from the blp fit; phi 0; allocation shared",
+          "prior": "as alcalase-fit-patatin"
+        }
+      },
+      "deviations": [
+        {
+          "spec": "umol per gram converts to uM through the analysed protein concentration in each conditions.csv",
+          "issue": "vreeke2022-trypsin and vreeke2023-chymotrypsin leave analysed_g_per_l empty",
+          "implemented": "trypsin: the stated injected_c0_um of each endpoint stands for the analysed protein; chymotrypsin: no absolute amount is used (shape only)"
+        },
+        {
+          "spec": "samples with no DH on record are simulated at the DH implied by the measured peptides (molar peptide count minus starting protein concentration, over the protein's bonds)",
+          "issue": "the chymotrypsin time courses have no usable starting concentration (their absolute scale does not match the stated dilution)",
+          "implemented": "chymotrypsin DH from shape alone: (protein length x summed concentration / summed residue concentration - 1) / bonds, which assumes full residue recovery instead of a stated C0; marked derived"
+        },
+        {
+          "spec": "pepsin: the intact fraction phi and the exposure allocation fitted at pH 2 only",
+          "issue": "alpha-lactalbumin is one chain, so shared and per-chain allocation give the same digest",
+          "implemented": "phi fitted; allocation reported as not identifiable"
+        },
+        {
+          "spec": "every number of the fitted preset marked fitted with the dataset it came from",
+          "issue": "BLP is not a preparation in configs/enzymes.toml, which this work may not change, so no plan can carry its phi",
+          "implemented": "the BLP site factors go into the fitted preset under MEROPS id S01.271 (shared with Alcalase); the BLP phi is recorded in the run and in a comment of the fitted preset"
+        },
+        {
+          "spec": "potato 1% and 3% samples; the three Vreeke 2022 endpoints; tested at pH 1 and pH 3",
+          "issue": "the gate needs one statistic and one interval per evaluation",
+          "implemented": "the samples of one evaluation are pooled by the unweighted mean of their per-sample statistics, with a joint bootstrap"
+        }
+      ]
+    }
+  },
+  "config_sha256": "76f8dba622dc21e5acce8ad78f70b93a9613a6847568fddf93e6841dd4931e9f",
+  "seed": 3,
+  "datasets": {
+    "peptidome/pxd034139": "555244ad5d7aa1aaeb8596b0e0d1cc52684114f13d8bb527369f3e7fcbfbaf17",
+    "data/curated/butre2014/conditions.csv": "ca10f3d25ee4d8ffe9803317b08d3b43b94e18f5a20c865488b9de9de50632ac",
+    "data/curated/butre2014/peptides.csv": "05fc7be1c93e597e694a497eefc93bf56d082df72011013369bd705c718b07e7",
+    "data/curated/butre2014/proteins.csv": "5b1bb0b2546bd1723f7427fcf1534e2f029ef2715d4edcd5eebf63911e8d05ff",
+    "data/curated/butre2014/sites.csv": "2d0cc86254bc9ad2e873bbede61a22bfa8f3c54919e558b4b917f8e9852f2710",
+    "data/curated/butre2014/quality.csv": "20500e51331d475985f9ad9afb01ee93055b622d9b81dba857a6795cf6caf1e4",
+    "data/curated/vreeke2023-pepsin/conditions.csv": "b359dd477ca004ec5099cedaa83dabd5c15a83448aa8b55c223b73c938e02dee",
+    "data/curated/vreeke2023-pepsin/peptides.csv": "e6b33b004aad9abac5f6b26dd83594ddc2cacded81e58b272fbf8f73f66ed32c",
+    "data/curated/vreeke2023-pepsin/proteins.csv": "cbe71eb1a4cdb5b956ffc4c41d6903d29f74b213b9bd75218eec0f31569441f8",
+    "data/curated/vreeke2023-pepsin/sites.csv": "fb26f9b0bfd53dd821a995813d240d7681297457797630938be598a2c0cbb0a2",
+    "data/curated/vreeke2023-pepsin/quality.csv": "93c185b3b6108b98970feef1b0acabceed98761df7a4f557133aa6a98f6d5924",
+    "data/curated/vreeke2023-chymotrypsin/conditions.csv": "4441f5e4c9a7197b1b59d638a6a5ddea4809e4fe5002eb83f5d0292affcbd2de",
+    "data/curated/vreeke2023-chymotrypsin/peptides.csv": "65bb2167166f81aaec4dd71adc182d69dc176ac2b647de4737dd8fcb61bec1a8",
+    "data/curated/vreeke2023-chymotrypsin/proteins.csv": "df0382693b437c0ac81570efee107662e14cd59d11fd2ec7bd3c5350a2cd806c",
+    "data/curated/vreeke2023-chymotrypsin/sites.csv": "b594453cc93e96bd7776ee91500152b2b626d015d2e8923e79d4fe4d76e47fde",
+    "data/curated/vreeke2023-chymotrypsin/quality.csv": "3ac2aadf0d780ee494a67c8f8d8dd629856ce86dacf9e3a1169d9ed07201ed70",
+    "data/curated/vreeke2022-trypsin/conditions.csv": "fb6bd85b179807263447fe4cf42063af5070cc9fcf2a69bac0c31bfe33a2b132",
+    "data/curated/vreeke2022-trypsin/peptides.csv": "4a77288f08fc3af4f03b4ccc14b2a76113b7dfbfa5e095792061085fd0518f63",
+    "data/curated/vreeke2022-trypsin/proteins.csv": "df0382693b437c0ac81570efee107662e14cd59d11fd2ec7bd3c5350a2cd806c",
+    "data/curated/vreeke2022-trypsin/sites.csv": "9d64e92912fe21984bc29b00e125704da22b70445a8ba271b9b8227e81324b98",
+    "data/curated/vreeke2022-trypsin/quality.csv": "a6e8f97d7394fc1ae24d688893cc0b0ed21563e31379cb2a4be3e6950526820f",
+    "configs/gate3.toml": "418caf5e04ae9ae8470038855eee171c13a5beefff3810fe6fb1004ed4e5923f",
+    "configs/engine.toml": "ee4a2d98b9a3d059165d79d00ac495dd0cf959849453bf9f1cd7d14b4038f9fe",
+    "configs/enzymes.toml": "5646aa243fd05524cc1d72e796875e4ed478d1010539259473557324f3adda1d",
+    "configs/merops_matrices.toml": "6fe63d4bd5adfce0f9cc952315195268682d87686011e22e54fe2f7c6d000904",
+    "configs/substrates/potato.toml": "4d4bb2839b47a210210889fae794ed8aff69cdfac0b743b6d37eb38171341a64",
+    "data/raw/uniprot/Q3YJT3.json": "7340080afea6a104901c9251cd69853eb63876a6540dc8c381dff14cee36a673",
+    "data/raw/uniprot/Q2MY44.json": "97d76e1fe595dd366e453d0b8d54534a03f22758c719e5df74f73813a2b82178",
+    "data/raw/uniprot/Q3YJS9.json": "d8f5f1f6a5ab1b62f41248aacb62178f1620ebbb928b6eb921dd61be3d8df2f1",
+    "data/raw/uniprot/Q2MY54.json": "c4083977e707aec1d4ae3abe1d07e8b604b0b7673d2d324cd8cf3cfe29b8d2c9",
+    "data/raw/uniprot/Q2MY50.json": "966cc6498497e6b87ecb0c393fadf495a1179937dece03d1c6293613ed2700ed",
+    "data/raw/uniprot/Q2MY36.json": "a0f4343f639bea143fd45a8e33ef62e1e6c3b9c46efdebc10bd6d658d8c0b30c",
+    "data/raw/uniprot/Q42502.json": "8a03000b14dc93c0ee065b73416ef3d7e8c64bf5050883fb12fe76e0acd2cecb",
+    "data/raw/uniprot/Q3YJT2.json": "08357322da8784862aefa4dc9e08a611de344da5e01c67e185d6db7214b1bc8b",
+    "data/raw/uniprot/A0A097H141.json": "0179981dde81bc341d7dd62d721b5d827904dc5854389b6dc8e66782a88eff60",
+    "data/raw/uniprot/A0A097H127.json": "398ed79d0490aad67165f6d986e96e248c69396ef5a19d2ed5ac82db35e005d3",
+    "data/raw/uniprot/A0A097H120.json": "cac3980903af5b820ccf8f66631aaff2e2d5f9a99a0a53487c93f6dcac5bc9be",
+    "data/raw/uniprot/A0A097H158.json": "33674bf2d8d23b67646e9d79c015518135f62b27fd2b5024bae5eb8e0f948adf",
+    "data/raw/uniprot/Q3S479.json": "75eb2251e3c38e075000a572da723a81a59a0ee33baa1e24988b4984719215f4",
+    "data/raw/uniprot/Q6PMR6.json": "196cd3206bbcf66a96d3e7a1b70e94939fd2f4a0e8389d95bbbbb38f47e0f5bf",
+    "data/raw/uniprot/Q3S474.json": "a6c791e818850ba43e27b98f2f64e67646d6476db7e58708781d7e8862137066",
+    "data/raw/uniprot/Q2XPY0.json": "b51441438975c14dd84e52b4cfc487e20ae76806bca4ae546b63ca0e6d20e31e",
+    "data/raw/uniprot/M1AMZ1.json": "3c6e6a04d46bc0355acef389af1cbcdd0a2cfa09098501a259cb59812abbe0b6",
+    "data/raw/uniprot/M1AN26.json": "49f6396c35695e3c2fdc19facad2139898ad3e9773129774134550af3dd8ecb4",
+    "data/raw/uniprot/Q00652.json": "17d5361fc79d9511b932e7ff48bc725fccd57cfcdf7c11c00cc5dba07c27da94",
+    "data/raw/uniprot/P20347.json": "55df32713d81f4e33eb799b51f15a96c759d899ca907de8b54613b9a8411afb2",
+    "data/raw/uniprot/M1AMY4.json": "709fea3406f98bbbc145f01751f0d9e916bef18c4e49580a023d3b734f6a5ed2",
+    "data/raw/uniprot/P17979.json": "aa03d9ff5066b9fff3b31148acaab49456db88dcbae56da7c7c1446d4ec28349",
+    "data/raw/uniprot/Q41433.json": "1302d82fda255d291cb16a2b15e4cc219991b9242e4c6c400359d4d7494bece3",
+    "data/raw/uniprot/P30941.json": "830670d2a20a11a3d982a64a2f22ecf61b2d19852e3b65284385333183e40005",
+    "data/raw/uniprot/Q43648.json": "622abc804036a15c92d66f321b360a8f354232ad09afc202b699631164be7485",
+    "data/raw/uniprot/Q3S493.json": "3918197dd83c149f2b7ef18ec7a2a47b0726687731518b20be50ed0f778cd77e",
+    "data/raw/uniprot/P01075.json": "55c430ede55109d5065ad165bab2c149a325e9da5c8d202befd7e424263ac839",
+    "data/raw/uniprot/P37831.json": "1fa706a736c48efcc68ed2e65a6315b8a07afb339775da4049ec5d37d4562a59",
+    "data/raw/uniprot/O24379.json": "c40a235767867739068792b737f10ddf575379d5338dbf65312268f6dfffdea0",
+    "configs/substrates/whey.toml": "e43c93bec2697d9f409a87c69c7843766649a367ed65c5c4a1f63837bfed9908",
+    "data/raw/uniprot/P02754.json": "ae5ca4851bfeaccc879e2951123924026382fc7d42075155ffb8b9fa420bb074",
+    "data/raw/uniprot/P00711.json": "581226fe039bd716655e2e398c99f71bc8bf19752feae8b7f5f013f18875d07e",
+    "data/raw/uniprot/P02769.json": "ed6e3dcfdada5565dd056a35fcf2230743352c359eccf18d9846ccb0e3be17e4",
+    "configs/substrates/alpha-lactalbumin.toml": "fb61782dcba7ccafddd6e570828175dbd13958194f6a9a1b2c883ad7e633136c",
+    "configs/substrates/beta-lactoglobulin.toml": "c8c6e1642e1b6a6a6d4a079f8502ef86e2e992cddb8485fecc1a7b35f600f3b1",
+    "configs/substrates/beta-casein.toml": "d3b083a9c0216d01a0a9f00df49dbed80578453b5feeeb19a765e237cdb1a8fb",
+    "data/raw/uniprot/P02666.json": "9f799a352bd0587abd3d18746055a5e9cd57bceb24a30a8e7498f1c171cd5470"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}

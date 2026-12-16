@@ -15,6 +15,7 @@ from bitterload import (
     engine,
     enzymes,
     features,
+    gate3run,
     labels,
     merops,
     mixture,
@@ -326,6 +327,16 @@ def _prereg_lock(args: argparse.Namespace) -> int:
     return 0
 
 
+def _gate3(args: argparse.Namespace) -> int:
+    if args.stage == "unfitted":
+        gate3run.run_unfitted(args.resamples)
+    elif args.stage == "fitted":
+        gate3run.run_fitted(args.resamples)
+    else:
+        gate3run.run_fitted(args.resamples, full=True)
+    return 0
+
+
 def _check(_: argparse.Namespace) -> int:
     problems = checks.run_all()
     for problem in problems:
@@ -441,6 +452,11 @@ def main(argv: list[str] | None = None) -> int:
     lock = pre.add_parser("lock", help="hash the analysis plan and a prediction file")
     lock.add_argument("predictions", help="prediction file inside the repository")
     lock.set_defaults(run=_prereg_lock)
+
+    gate = groups.add_parser("gate3", help="Gate 3: simulated against measured peptidomes")
+    gate.add_argument("--stage", default="unfitted", choices=("unfitted", "fitted", "all"))
+    gate.add_argument("--resamples", type=int, help="bootstrap resamples (default: config)")
+    gate.set_defaults(run=_gate3)
 
     groups.add_parser("check", help="validate configs and curated tables").set_defaults(run=_check)
 

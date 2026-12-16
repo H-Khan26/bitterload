@@ -1,0 +1,438 @@
+# Gate 3: do simulated digests resemble measured ones better than two nulls do?
+#
+# Fixed before any model-versus-data comparison is computed (src/bitterload/gate3.py reads this
+# file; nothing in it is changed after the first comparison). If the gate fails, ranking
+# proteases from sequence is not identifiable with this model: a reportable result.
+#
+# Where the specification proved ill-defined on the data, the closest well-defined version is
+# implemented and the original wording is kept beside it in [[deviations]].
+
+name = "gate3"
+seed = 3
+
+# ---- Statistics --------------------------------------------------------------------------------
+
+[statistics.g3a]
+name = "cut positions"
+definition = "For a sample, every distinct enzyme cut site (protein, bond) on substrate proteins, excluding protein termini and mature-chain termini, weighted by the summed intensity (potato) or molar concentration (molar sets) of the peptides that end at it (either terminus). G3a = mean of the Jensen-Shannon divergences (base 2, 0 to 1) between observed and simulated weighted residue frequencies at P1 and at P1'. Non-canonical residues are dropped."
+simulated_side = "digest the substrate at the sample's DH (expected peptidome, positions kept), keep peptides inside the dataset's detectable or quantifiable range, weight each interior end by the molar abundance of the peptide"
+judged_on = ["potato 1% and 3% samples", "molar sets"]
+
+[statistics.g3b]
+name = "lengths and amounts"
+definition = "Wasserstein-1 distance (in residues) between observed and simulated molar-weighted peptide length distributions, intact protein included, both sides restricted to the dataset's quantifiable range"
+judged_on = ["molar sets"]
+reported_only = ["potato (intensity-weighted, detectable range): computed and reported, no pass or fail"]
+
+[statistics.site_rank]
+name = "site-level rank agreement (secondary)"
+definition = "Spearman correlation over every bond of the compared substrate proteins (mature-chain termini excluded) between the engine's expected endo cuts per molecule (Engine.site_cuts) and the observed site weight (0 where no peptide ends there)"
+
+# Per evaluation the per-sample statistic is averaged over its samples with equal weight.
+[statistics.pooling]
+rule = "unweighted mean over the evaluation's samples of the per-sample statistic; the bootstrap resamples each sample independently and averages the same way"
+
+[bootstrap]
+resamples = 2000
+unit_g3a = "distinct cut sites of each observed sample (multinomial resampling, weights carried)"
+unit_g3b = "peptides of each observed sample, intact protein included (multinomial resampling, concentrations carried)"
+simulated_side = "fixed (expected digests are exact; the length-matched control is one seeded Monte Carlo draw)"
+difference = "comparator statistic minus model statistic, per resample"
+interval = "percentile, 95% two-sided"
+beats = "the 2.5th percentile of the difference is above zero"
+
+# ---- Comparators -------------------------------------------------------------------------------
+
+[comparators]
+nulls = ["complete", "random-cleavage"]
+controls = ["shuffled-substrate", "length-matched"]
+complete = "nulls.complete: every endo site of the evaluated preparation cut, exo stages and phi dropped"
+random_cleavage = "nulls.RandomCleavage: every bond equally likely at the sample's DH, one endo stage, phi = 0"
+shuffled_substrate = "nulls.ShuffledSubstrate with the evaluated parameters, seed 0: each chain's residues permuted"
+length_matched = "nulls.length_matched with the evaluated parameters: Monte Carlo molecules (1000 per chain on mixtures, 5000 on single proteins, seed 0) with their pieces laid back in random order"
+
+# ---- Pass rule ---------------------------------------------------------------------------------
+
+[pass_rule]
+substrates = ["potato", "beta-lactoglobulin or whey", "alpha-lactalbumin", "beta-casein"]
+g3a = "passes if the model beats both nulls (complete and random cleavage) in primary held-out evaluations from at least two different substrates"
+g3b = "passes likewise, on the molar sets only"
+gate = "passes if G3a and G3b both pass"
+report = "beside the verdict, the count of primary evaluations in which the model beat each null, out of the number run"
+min_substrates = 2
+
+# ---- Conventions -------------------------------------------------------------------------------
+
+[conventions]
+dh_missing = "a sample with no DH on record is simulated at the DH implied by its measured peptides: (summed molar concentration of quantified peptides, intact included, minus the starting protein concentration) / (starting protein concentration x the protein's peptide bonds); marked derived. Samples whose derived DH is not above zero are left out and listed"
+dh_missing_sensitivity = "any stated DH maximum: every derived DH of a series is scaled so that the series' last sample reaches the stated maximum"
+dh_conversion = "a stated DH converts to a bond fraction through the study's h_tot (digest.cleaved_bond_fraction); a derived DH is already a bond fraction of the protein's own bonds"
+whey = "Butre's whey protein isolate is simulated as configs/substrates/whey.toml (beta-lactoglobulin, alpha-lactalbumin, serum albumin) and compared on beta-lactoglobulin peptides only, the only ones tabulated"
+umol_per_g_to_um = "simulated umol per gram of protein converts to uM through the analysed protein concentration (analysed_g_per_l) in each conditions.csv; used only where an absolute amount is reported, since both statistics compare normalised distributions"
+intact_fraction_observed = "intact protein remaining / starting protein: Butre uses the measured DH-0 intact beta-lactoglobulin of each pH series (quality.csv, ch6 Table 1, mg/L over 18281 g/mol); pepsin uses the stated injected C0 of 56 uM"
+variants = "observed beta-lactoglobulin A and B peptides with the same positions are one peptide for lengths and sites; residues at a site are read from the observed variant's sequence; the simulation uses variant B (configs/substrates)"
+potato_rows = "leading razor protein named by the substrate config, peptide inside one of its mature chains, all rows (matched rows included); a sensitivity drops rows identified by matching"
+potato_dh = "Table 2 DH of each hydrolysate with h_tot 9.008 mmol/g (configs/peptidomes/pxd034139.toml); the DH is the whole hydrolysate's, the sample its soluble supernatant"
+vreeke_trypsin_rows = "rows whose flags carry the supplement's false-positive mark are excluded"
+butre_flagged_cells = "the three Annex 4 cells flagged as contradicted elsewhere in the thesis are used as printed; a sensitivity replaces them with the values ch6 Table 1 and ch4 Fig. 7A imply (15.0, 7.0 and 3.3 uM)"
+preparation_blp = "Butre's BLP is a preparation of one component, the glutamyl endopeptidase BL of configs/enzymes.toml (MEROPS S01.271, rule p1 = ED), built in code; its specificity model is keyed by the MEROPS id so that the same factors apply inside Alcalase"
+
+# Quantifiable range of each molar set, as data: the shortest quantified peptide over the set's
+# samples (false positives excluded) and the full mature chain (intact protein quantified).
+# gate3.py recomputes these from the curated tables and fails on a mismatch.
+[quantifiable."butre2014"]
+min_length = 3
+max_length = 162
+basis = "shortest quantified beta-lactoglobulin peptide in Annex 3-4 (3 residues); intact [1-162] quantified"
+
+[quantifiable."vreeke2023-pepsin"]
+min_length = 3
+max_length = 123
+basis = "shortest quantified alpha-lactalbumin peptide (3 residues); intact [1-123] quantified"
+
+[quantifiable."vreeke2022-trypsin"]
+min_length = 2
+max_length = 0  # 0: the full mature chain of the protein in each sample
+basis = "shortest quantified peptide over the three endpoints (2 residues); intact protein quantified for alpha-LA and beta-LG"
+
+[quantifiable."vreeke2023-chymotrypsin"]
+min_length = 3
+max_length = 0
+basis = "shortest quantified peptide (3 residues); intact protein quantified"
+
+# ---- Evaluations -------------------------------------------------------------------------------
+# tier: primary (counted toward the gate), secondary (reported, never counted) or calibration
+# (the data a fit uses, reported for reference). params: "phase3" (the unfitted preset) or the
+# name of a fit below. samples: a selector the code resolves (see gate3.py SELECTORS).
+
+[[evaluations]]
+id = "trypsin-potato"
+tier = "primary"
+enzyme = "trypsin"
+dataset = "pxd034139"
+samples = "Trypsin_1 Trypsin_3"
+substrate = "potato"
+statistics = ["g3a"]
+params = "phase3"
+held_out = "cited parameters, nothing fitted"
+
+[[evaluations]]
+id = "trypsin-alpha-la"
+tier = "primary"
+enzyme = "trypsin"
+dataset = "vreeke2022-trypsin"
+samples = "trypsin-ala-end"
+substrate = "alpha-lactalbumin"
+statistics = ["g3a", "g3b"]
+params = "phase3"
+held_out = "cited parameters, nothing fitted"
+
+[[evaluations]]
+id = "trypsin-beta-lg"
+tier = "primary"
+enzyme = "trypsin"
+dataset = "vreeke2022-trypsin"
+samples = "trypsin-blg-end"
+substrate = "beta-lactoglobulin"
+statistics = ["g3a", "g3b"]
+params = "phase3"
+held_out = "cited parameters, nothing fitted"
+
+[[evaluations]]
+id = "trypsin-beta-casein"
+tier = "primary"
+enzyme = "trypsin"
+dataset = "vreeke2022-trypsin"
+samples = "trypsin-bcas-end"
+substrate = "beta-casein"
+statistics = ["g3a", "g3b"]
+params = "phase3"
+held_out = "cited parameters, nothing fitted"
+
+[[evaluations]]
+id = "pepsin-ph1"
+tier = "primary"
+enzyme = "pepsin"
+dataset = "vreeke2023-pepsin"
+samples = "series:pepsin-ph1"
+substrate = "alpha-lactalbumin"
+statistics = ["g3a", "g3b"]
+params = "pepsin"
+held_out = "phi fitted at pH 2 only; tested at pH 1"
+
+[[evaluations]]
+id = "pepsin-ph3"
+tier = "primary"
+enzyme = "pepsin"
+dataset = "vreeke2023-pepsin"
+samples = "series:pepsin-ph3"
+substrate = "alpha-lactalbumin"
+statistics = ["g3a", "g3b"]
+params = "pepsin"
+held_out = "phi fitted at pH 2 only; tested at pH 3"
+
+[[evaluations]]
+id = "pepsin-ph2"
+tier = "calibration"
+enzyme = "pepsin"
+dataset = "vreeke2023-pepsin"
+samples = "series:pepsin-ph2"
+substrate = "alpha-lactalbumin"
+statistics = ["g3a", "g3b"]
+params = "pepsin"
+held_out = "fit data"
+
+[[evaluations]]
+id = "blp-ph7"
+tier = "primary"
+enzyme = "blp"
+dataset = "butre2014"
+samples = "series:wpi1_ph7"
+substrate = "beta-lactoglobulin or whey"
+statistics = ["g3a", "g3b"]
+params = "blp"
+held_out = "site factors and phi fitted on 1% WPI at pH 8; tested at pH 7"
+
+[[evaluations]]
+id = "blp-ph9"
+tier = "primary"
+enzyme = "blp"
+dataset = "butre2014"
+samples = "series:wpi1_ph9"
+substrate = "beta-lactoglobulin or whey"
+statistics = ["g3a", "g3b"]
+params = "blp"
+held_out = "site factors and phi fitted on 1% WPI at pH 8; tested at pH 9"
+
+[[evaluations]]
+id = "blp-ph8"
+tier = "calibration"
+enzyme = "blp"
+dataset = "butre2014"
+samples = "series:wpi1_ph8"
+substrate = "beta-lactoglobulin or whey"
+statistics = ["g3a", "g3b"]
+params = "blp"
+held_out = "fit data"
+
+[[evaluations]]
+id = "neutrase-potato"
+tier = "primary"
+enzyme = "neutrase"
+dataset = "pxd034139"
+samples = "Neutrase_1 Neutrase_3"
+substrate = "potato"
+statistics = ["g3a"]
+params = "phase3"
+held_out = "cited thermolysin proxy, nothing fitted"
+
+[[evaluations]]
+id = "neutrase-potato-test-rest"
+tier = "primary"
+enzyme = "neutrase"
+dataset = "pxd034139"
+samples = "Neutrase_1 Neutrase_3"
+classes = "not patatin"
+substrate = "potato"
+statistics = ["g3a"]
+params = "neutrase-fit-patatin"
+held_out = "factors fitted on patatin sites; tested on Kunitz-type and the remaining classes"
+
+[[evaluations]]
+id = "neutrase-potato-test-patatin"
+tier = "primary"
+enzyme = "neutrase"
+dataset = "pxd034139"
+samples = "Neutrase_1 Neutrase_3"
+classes = "patatin"
+substrate = "potato"
+statistics = ["g3a"]
+params = "neutrase-fit-rest"
+held_out = "factors fitted on Kunitz-type and remaining-class sites; tested on patatin"
+
+[[evaluations]]
+id = "alcalase-potato-test-rest"
+tier = "primary"
+enzyme = "alcalase"
+dataset = "pxd034139"
+samples = "Alcalase_1 Alcalase_3"
+classes = "not patatin"
+substrate = "potato"
+statistics = ["g3a"]
+params = "alcalase-fit-patatin"
+held_out = "glutamyl endopeptidase factors from the BLP fit (cross-substrate); subtilisin factors and shares fitted on patatin sites; tested on the other classes"
+
+[[evaluations]]
+id = "alcalase-potato-test-patatin"
+tier = "primary"
+enzyme = "alcalase"
+dataset = "pxd034139"
+samples = "Alcalase_1 Alcalase_3"
+classes = "patatin"
+substrate = "potato"
+statistics = ["g3a"]
+params = "alcalase-fit-rest"
+held_out = "glutamyl endopeptidase factors from the BLP fit (cross-substrate); subtilisin factors and shares fitted on the other classes; tested on patatin"
+
+[[evaluations]]
+id = "alcalase-potato"
+tier = "secondary"
+enzyme = "alcalase"
+dataset = "pxd034139"
+samples = "Alcalase_1 Alcalase_3"
+substrate = "potato"
+statistics = ["g3a"]
+params = "phase3"
+held_out = "unfitted preset (0.9 / 0.1 shares assumed), reported only"
+
+[[evaluations]]
+id = "flavourzyme-potato-exo"
+tier = "secondary"
+enzyme = "flavourzyme"
+dataset = "pxd034139"
+samples = "Flavorzyme_1 Flavorzyme_3"
+substrate = "potato"
+statistics = ["g3a", "g3b"]
+params = "phase3"
+held_out = "endo then exo stage as in the preset"
+
+[[evaluations]]
+id = "flavourzyme-potato-endo"
+tier = "secondary"
+enzyme = "flavourzyme"
+dataset = "pxd034139"
+samples = "Flavorzyme_1 Flavorzyme_3"
+substrate = "potato"
+statistics = ["g3a", "g3b"]
+params = "phase3-no-exo"
+held_out = "endo stage alone (dh_share 1)"
+
+[[evaluations]]
+id = "floor-potato-0.1"
+tier = "secondary"
+enzyme = "each"
+dataset = "pxd034139"
+samples = "dose:0.1"
+substrate = "potato"
+statistics = ["g3a"]
+params = "phase3"
+held_out = "specificity floor: one evaluation per enzyme at 0.1% dose"
+
+[[evaluations]]
+id = "length-potato"
+tier = "secondary"
+enzyme = "each"
+dataset = "pxd034139"
+samples = "dose:1 dose:3"
+substrate = "potato"
+statistics = ["g3b"]
+params = "phase3"
+held_out = "potato length distributions, intensity-weighted, detectable range; one evaluation per enzyme"
+
+[[evaluations]]
+id = "chymotrypsin-shape"
+tier = "secondary"
+enzyme = "chymotrypsin"
+dataset = "vreeke2023-chymotrypsin"
+samples = "series:each"
+substrate = "each"
+statistics = ["g3a", "g3b"]
+params = "phase3"
+held_out = "time courses by shape only; one evaluation per protein"
+
+[[evaluations]]
+id = "blp-concentration-90-162"
+tier = "secondary"
+enzyme = "blp"
+dataset = "butre2014"
+samples = "series:wpi0.1_ph8 series:wpi0.5_ph8 series:wpi5_ph8 series:wpi10_ph8"
+region = [90, 162]
+substrate = "beta-lactoglobulin or whey"
+statistics = ["g3a", "g3b"]
+params = "blp"
+held_out = "concentration series, residues 90-162 only (both sides restricted to peptides inside the region); one evaluation per series"
+
+# ---- Fits (stage 2) ----------------------------------------------------------------------------
+# Loss, parameters, bounds and optimiser are fixed here before any fit is run.
+#   site loss   mean over the fit samples of the Jensen-Shannon divergence between observed and
+#               simulated site-weight distributions over distinct (protein, bond) sites of the fit
+#               proteins (the G3a pipeline at site rather than residue resolution), plus
+#               shrinkage lambda * sum of squared log factors toward the starting rule
+#   length loss mean over the fit samples of G3b (molar sets only; intact protein included)
+# Order: allocation and phi on the length loss with the starting factors; factors and shares
+# on the site loss given phi; phi again given the factors; factors once more. Factors are
+# optimised on the natural log scale with L-BFGS-B (finite differences), shares on the logit
+# scale; phi with a bounded scalar search. A block marked "if warranted" is kept only if it
+# lowers the fit-set site loss by at least warranted_gain.
+
+[fits]
+shrinkage_lambda = 0.01
+log_factor_bound = 4.6  # factors between 0.01 and 100
+phi_bounds = [0.0, 0.95]
+phi_tolerance = 0.002
+share_bounds = [0.01, 0.99]
+warranted_gain = 0.01
+maxiter = 60
+allocation_choices = ["shared", "per-chain"]
+
+[fits.pepsin]
+evaluations = ["pepsin-ph2"]
+parameters = ["phi"]
+fixed = "cited A01.001 specificity (phase3 preset)"
+note = "allocation is not identifiable on a single-chain substrate: both choices give the same digest; reported, not fitted"
+
+[fits.blp]
+evaluations = ["blp-ph8"]
+parameters = ["allocation", "phi", "P1 factor of D (E fixed at 1)", "P1' factor of each residue"]
+start = "rule p1 = ED, every factor 1"
+
+[fits.neutrase-fit-patatin]
+evaluations = ["neutrase-potato"]
+classes = "patatin"
+parameters = ["P1' factors of I, L, V, F (on the M04.001 proxy)", "if warranted: P1 factor of each residue", "if warranted: P2' factor of each residue"]
+
+[fits.neutrase-fit-rest]
+evaluations = ["neutrase-potato"]
+classes = "not patatin"
+parameters = ["P1' factors of I, L, V, F (on the M04.001 proxy)", "if warranted: P1 factor of each residue", "if warranted: P2' factor of each residue"]
+
+[fits.alcalase-fit-patatin]
+evaluations = ["alcalase-potato"]
+classes = "patatin"
+parameters = ["P1 factors of the subtilisin rule residues F W Y M L A S K", "glutamyl endopeptidase share (subtilisin share 1 - it)"]
+fixed = "S01.271 factors from the blp fit; phi 0; allocation shared"
+prior = "about two thirds of Alcalase intensity follows E or D in the measured data, so the share starts at 0.1 with no shrinkage and may move to its bounds"
+
+[fits.alcalase-fit-rest]
+evaluations = ["alcalase-potato"]
+classes = "not patatin"
+parameters = ["P1 factors of the subtilisin rule residues F W Y M L A S K", "glutamyl endopeptidase share (subtilisin share 1 - it)"]
+fixed = "S01.271 factors from the blp fit; phi 0; allocation shared"
+prior = "as alcalase-fit-patatin"
+
+# ---- Deviations known when the specification was fixed ----------------------------------------
+
+[[deviations]]
+spec = "umol per gram converts to uM through the analysed protein concentration in each conditions.csv"
+issue = "vreeke2022-trypsin and vreeke2023-chymotrypsin leave analysed_g_per_l empty"
+implemented = "trypsin: the stated injected_c0_um of each endpoint stands for the analysed protein; chymotrypsin: no absolute amount is used (shape only)"
+
+[[deviations]]
+spec = "samples with no DH on record are simulated at the DH implied by the measured peptides (molar peptide count minus starting protein concentration, over the protein's bonds)"
+issue = "the chymotrypsin time courses have no usable starting concentration (their absolute scale does not match the stated dilution)"
+implemented = "chymotrypsin DH from shape alone: (protein length x summed concentration / summed residue concentration - 1) / bonds, which assumes full residue recovery instead of a stated C0; marked derived"
+
+[[deviations]]
+spec = "pepsin: the intact fraction phi and the exposure allocation fitted at pH 2 only"
+issue = "alpha-lactalbumin is one chain, so shared and per-chain allocation give the same digest"
+implemented = "phi fitted; allocation reported as not identifiable"
+
+[[deviations]]
+spec = "every number of the fitted preset marked fitted with the dataset it came from"
+issue = "BLP is not a preparation in configs/enzymes.toml, which this work may not change, so no plan can carry its phi"
+implemented = "the BLP site factors go into the fitted preset under MEROPS id S01.271 (shared with Alcalase); the BLP phi is recorded in the run and in a comment of the fitted preset"
+
+[[deviations]]
+spec = "potato 1% and 3% samples; the three Vreeke 2022 endpoints; tested at pH 1 and pH 3"
+issue = "the gate needs one statistic and one interval per evaluation"
+implemented = "the samples of one evaluation are pooled by the unweighted mean of their per-sample statistics, with a joint bootstrap"
