@@ -1,0 +1,9 @@
+fit,allocation,phi,length_loss_one_by_one,length_loss_fitted_phi,step,site_loss_fitted_phi,mechanism,length_loss,site_loss
+pepsin,shared,0.0,8.452991784054936,8.452991784054936,,,,,
+pepsin,per-chain,0.0,8.452991784054937,8.452991784054937,,,,,
+blp,shared,0.376773670755273,11.623959758745501,10.110790429575855,starting factors,0.32386319548434683,,,
+blp,per-chain,0.3752756207480293,11.601168249569005,10.088779758651569,starting factors,0.32387416007329184,,,
+blp,shared,0.0,,,fitted factors,,one-by-one,10.997817862750045,0.14174011098171074
+blp,shared,0.3418814778516905,,,fitted factors,,fitted phi,9.365868660994748,0.1509861944296047
+blp,per-chain,0.0,,,fitted factors,,one-by-one,11.441187256683572,0.14138266596227503
+blp,per-chain,0.3418814778516905,,,fitted factors,,fitted phi,9.729055991376594,0.1499654429040889
