@@ -1,0 +1,45 @@
+fit,parameter,value,start,moved,moved_unit,status,fit_data
+pepsin,phi,0.0,0.0,0.0,difference,fitted,vreeke2023-pepsin pH 2
+blp,P1:D,0.18336178042077042,1.0,-2.44723513721707,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':A,0.6115245168535791,1.0,-0.7095177553594844,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':C,0.769036667803952,1.0,-0.37887570710630714,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':D,0.9315597463077249,1.0,-0.1022797943863723,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':E,0.48989033221322587,1.0,-1.0294692739864602,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':G,0.9549143601800394,1.0,-0.06655674151245543,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':I,1.354254557293012,1.0,0.4374989457271607,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':K,1.7090594323384185,1.0,0.77320256743479,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':L,1.5208885271831658,1.0,0.6049144152757187,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':N,1.8177614171231207,1.0,0.8621628568913353,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':P,0.6671513015782806,1.0,-0.5839141111641982,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':Q,1.2230393606242675,1.0,0.29047083433437226,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':T,0.884000588925807,1.0,-0.1778807641393679,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':V,1.2895819960233754,1.0,0.3669035075167421,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,P1':Y,0.819796042133195,1.0,-0.286663070038598,log2 ratio,fitted,butre2014 1% WPI pH 8
+blp,phi,0.30072345436177794,0.0,0.30072345436177794,difference,fitted,butre2014 1% WPI pH 8
+blp,allocation_shared,0.0,1.0,-1.0,difference,fitted,butre2014 1% WPI pH 8
+neutrase-fit-patatin,P1':I,0.8669518706773176,1.0,-0.20597619124706537,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, patatin sites"
+neutrase-fit-patatin,P1':L,1.4784762447582096,1.0,0.5641110633129197,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, patatin sites"
+neutrase-fit-patatin,P1':V,0.8884349040733814,1.0,-0.1706620215157614,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, patatin sites"
+neutrase-fit-patatin,P1':F,0.8781451570871442,1.0,-0.18746865842911287,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, patatin sites"
+neutrase-fit-rest,P1':I,1.2639136821054922,1.0,0.33789793926612527,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, non-patatin sites"
+neutrase-fit-rest,P1':L,1.2497476830971606,1.0,0.32163685241664697,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, non-patatin sites"
+neutrase-fit-rest,P1':V,0.9354887674869243,1.0,-0.09620776391002422,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, non-patatin sites"
+neutrase-fit-rest,P1':F,0.6767360728429845,1.0,-0.5633348026534192,log2 ratio,fitted,"pxd034139 Neutrase_1, Neutrase_3, non-patatin sites"
+alcalase-fit-patatin,P1:F,0.9446816665824318,1.0,-0.08209983477403009,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:W,0.9773525265687724,1.0,-0.03304906534592152,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:Y,0.8598648309105269,1.0,-0.2178182061210964,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:M,0.9908553645493952,1.0,-0.013253612728896674,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:L,1.4468374253209615,1.0,0.5329028217589559,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:A,0.9938060941419092,1.0,-0.008963706187753566,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:S,0.9019144382752601,1.0,-0.14893751875808112,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,P1:K,0.9802484769296349,1.0,-0.028780599744854654,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-patatin,share,0.7667311046943883,0.1,2.9387207081833955,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, patatin sites"
+alcalase-fit-rest,P1:F,0.995855614107833,1.0,-0.0059915091307482125,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:W,0.9911774314699001,1.0,-0.012784756356722033,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:Y,0.9546271374541627,1.0,-0.06699074601656417,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:M,0.9962492084855278,1.0,-0.005421421997008234,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:L,1.0615872005099944,1.0,0.08622288144237478,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:A,1.0223054040846262,1.0,0.03182625218406436,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:S,0.9871572642131823,1.0,-0.01864815587233895,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,P1:K,0.9943290696929453,1.0,-0.008204709249202495,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
+alcalase-fit-rest,share,0.8953704021775388,0.1,3.1624846285637207,log2 ratio,fitted,"pxd034139 Alcalase_1, Alcalase_3, non-patatin sites"
