@@ -970,6 +970,15 @@ def score(
     return rows
 
 
+def rule_substrate(name: str, listed: list[str]) -> str:
+    """The pass-rule substrate an evaluation counts toward ("beta-lactoglobulin" counts as
+    "beta-lactoglobulin or whey")."""
+    for entry in listed:
+        if name == entry or name in entry.split(" or "):
+            return entry
+    raise ValueError(f"substrate '{name}' is not one of the pass rule's {listed}")
+
+
 def verdict(rows: pd.DataFrame) -> dict[str, Any]:
     """The pass rule of configs/gate3.toml over the primary rows."""
     rule = load_config()["pass_rule"]
@@ -977,7 +986,12 @@ def verdict(rows: pd.DataFrame) -> dict[str, Any]:
     primary = rows[rows["tier"] == "primary"]
     for statistic in ("g3a", "g3b"):
         part = primary[primary["statistic"] == statistic]
-        passing = sorted(set(part.loc[part["beats_both_nulls"], "substrate"]))
+        passing = sorted(
+            {
+                rule_substrate(str(s), list(rule["substrates"]))
+                for s in part.loc[part["beats_both_nulls"], "substrate"]
+            }
+        )
         out[statistic] = {
             "passes": len(passing) >= int(rule["min_substrates"]),
             "substrates_beating_both_nulls": passing,
