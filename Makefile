@@ -1,4 +1,4 @@
-.PHONY: help setup fetch substrates peptidomes skeleton labels check lint format typecheck clean
+.PHONY: help setup fetch substrates peptidomes skeleton labels gate3 check lint format typecheck clean
 
 # Optional stacks to install with `make setup`, e.g. EXTRAS="--extra plm --extra chem"
 EXTRAS ?=
@@ -26,6 +26,9 @@ skeleton:         ## exploratory Phase 1 run: corpus treatments to baselines, sc
 
 labels:           ## build the Phase 2 label table, modelling table and held-out splits
 	uv run bitterload labels build
+
+gate3:            ## Gate 3: fits, evaluations, sensitivity, figure and short-peptide shares
+	uv run bitterload gate3 --stage all
 
 check:            ## validate configs, curated tables and the prediction lock (offline)
 	uv run bitterload check

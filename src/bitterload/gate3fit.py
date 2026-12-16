@@ -225,11 +225,16 @@ def factor_tables(values: Mapping[str, float]) -> dict[str, dict[str, float]]:
 
 
 def _samples(
-    samples: Mapping[str, Observed], evaluation: gate3.Evaluation, classes: str | None
+    samples: Mapping[str, Observed],
+    evaluations: Mapping[str, gate3.Evaluation],
+    ids: list[str],
+    classes: str | None,
 ) -> list[Observed]:
+    """The fit samples of the named evaluations, restricted to some protein classes."""
     return [
-        samples[i].restricted(classes, evaluation.region)
-        for i in evaluation.samples
+        samples[i].restricted(classes, evaluations[e].region)
+        for e in ids
+        for i in evaluations[e].samples
         if samples[i].dh_percent > 0
     ]
 
@@ -239,11 +244,15 @@ def _pepsin_length(problem: Problem, params: EngineParams, phi: float) -> float:
 
 
 def fit_pepsin(
-    samples: Mapping[str, Observed], evaluations: Mapping[str, gate3.Evaluation]
+    samples: Mapping[str, Observed],
+    evaluations: Mapping[str, gate3.Evaluation],
+    on: list[str] | None = None,
 ) -> FitResult:
+    """phi of pepsin on the length loss; `on` overrides the fit evaluations of the config."""
     config = gate3.load_config()["fits"]
     spec = gate3.load_config()["fits"]["pepsin"]
-    problem = Problem(_samples(samples, evaluations[spec["evaluations"][0]], None))
+    on = on or list(spec["evaluations"])
+    problem = Problem(_samples(samples, evaluations, on, None))
     base = parameters.preset("phase3")
     bounds = (float(config["phi_bounds"][0]), float(config["phi_bounds"][1]))
     comparison = []
@@ -269,7 +278,7 @@ def fit_pepsin(
         replace(
             s,
             status="fitted",
-            source=f"phi fitted on vreeke2023-pepsin pH 2 (length loss); value {phi:.4f}",
+            source=f"phi fitted on vreeke2023-pepsin {', '.join(on)} (length loss)",
         )
         for s in params.plans["pepsin"]
     )
@@ -308,16 +317,20 @@ def _with_settings(
 
 
 def fit_blp(
-    samples: Mapping[str, Observed], evaluations: Mapping[str, gate3.Evaluation]
+    samples: Mapping[str, Observed],
+    evaluations: Mapping[str, gate3.Evaluation],
+    on: list[str] | None = None,
 ) -> FitResult:
+    """BLP factors, phi and allocation; `on` overrides the fit evaluations of the config."""
     config = gate3.load_config()["fits"]
     spec = config["blp"]
-    problem = Problem(_samples(samples, evaluations[spec["evaluations"][0]], None))
+    on = on or list(spec["evaluations"])
+    problem = Problem(_samples(samples, evaluations, on, None))
     base = parameters.preset("phase3")
     model = SiteModel(mode="rule", status="fitted")
     blocks = [Block("P1", "P1", "D"), Block("P1'", "P1'", specificity.RESIDUES)]
     bounds = (float(config["phi_bounds"][0]), float(config["phi_bounds"][1]))
-    source = "fitted on butre2014 1% WPI pH 8 (site loss)"
+    source = f"fitted on butre2014 {', '.join(on)} (site loss)"
 
     def build(values: dict[str, float], allocation: str, phi: float) -> EngineParams:
         params = with_factors(base, "S01.271", model, factor_tables(values), source)
@@ -416,15 +429,19 @@ def fit_potato(
     samples: Mapping[str, Observed],
     evaluations: Mapping[str, gate3.Evaluation],
     blp: FitResult | None,
+    *,
+    all_classes: bool = False,
 ) -> FitResult:
-    """Neutrase or Alcalase factors (and Alcalase's shares) on one class split of potato."""
+    """Neutrase or Alcalase factors (and Alcalase's shares) on one class split of potato,
+    or on every class with all_classes."""
     config = gate3.load_config()["fits"]
     spec = config[name]
     enzyme = name.split("-", maxsplit=1)[0]
-    problem = Problem(_samples(samples, evaluations[spec["evaluations"][0]], spec["classes"]))
+    classes = None if all_classes else spec["classes"]
+    problem = Problem(_samples(samples, evaluations, list(spec["evaluations"]), classes))
     base = parameters.preset("phase3")
     fitted_on = ", ".join(s.sample_id for s in problem.samples)
-    source = f"fitted on pxd034139 {fitted_on}, classes '{spec['classes']}' (site loss)"
+    source = f"fitted on pxd034139 {fitted_on}, classes '{classes or 'all'}' (site loss)"
     if enzyme == "neutrase":
         key = "neutrase/bacillolysin"
         model = base.models["M04.014"]
@@ -503,6 +520,28 @@ def fit_all(samples: Mapping[str, Observed]) -> dict[str, FitResult]:
     out = {"pepsin": fit_pepsin(samples, evaluations), "blp": fit_blp(samples, evaluations)}
     for name in FITS[2:]:
         out[name] = fit_potato(name, samples, evaluations, out["blp"])
+    return out
+
+
+REFIT_DATA = {
+    "pepsin": ["pepsin-ph1", "pepsin-ph2", "pepsin-ph3"],
+    "blp": ["blp-ph7", "blp-ph8", "blp-ph9"],
+}
+
+
+def refit_all(samples: Mapping[str, Observed]) -> dict[str, FitResult]:
+    """The same fits on all calibration data: pepsin pH 1-3, Butre 1% WPI pH 7-9, every
+    potato class; the source of the fitted preset in configs/engine.toml."""
+    evaluations = {e.id: e for e in gate3.expand(gate3.load_config()["evaluations"], samples)}
+    out = {
+        "pepsin": fit_pepsin(samples, evaluations, REFIT_DATA["pepsin"]),
+        "blp": fit_blp(samples, evaluations, REFIT_DATA["blp"]),
+    }
+    for name in ("neutrase-fit-patatin", "alcalase-fit-patatin"):
+        enzyme = name.split("-", maxsplit=1)[0]
+        fit = fit_potato(name, samples, evaluations, out["blp"], all_classes=True)
+        fit.name = enzyme
+        out[enzyme] = fit
     return out
 
 

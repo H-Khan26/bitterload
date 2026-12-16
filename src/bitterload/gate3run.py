@@ -22,7 +22,17 @@ from typing import Any
 
 import pandas as pd
 
-from bitterload import gate3, gate3fit, paths, peptidome, runs, substrate, thesis
+from bitterload import (
+    gate3,
+    gate3fit,
+    gate3report,
+    parameters,
+    paths,
+    peptidome,
+    runs,
+    substrate,
+    thesis,
+)
 from bitterload.parameters import EngineParams
 
 EXPERIMENT = "phase3/gate3"
@@ -179,15 +189,19 @@ def intact_table(
     return pd.DataFrame(rows)
 
 
-def run_fitted(resamples: int | None = None) -> Path:
-    """Stage 2: every fit on its own data, then the evaluations under both parameter sets."""
+def run_fitted(resamples: int | None = None, *, full: bool = False) -> Path:
+    """Stage 2: every fit on its own data, then the evaluations under both parameter sets.
+
+    full (stage 3) adds the refit on all calibration data checked against the fitted preset,
+    the sensitivity table, the figure and the numbers the simulator cannot see.
+    """
     config = gate3.load_config()
     resamples = resamples or int(config["bootstrap"]["resamples"])
     samples = gate3.all_samples()
     evaluations = gate3.expand(config["evaluations"], samples)
     run = runs.start_run(
         EXPERIMENT,
-        {"stage": "fitted", "resamples": resamples, "gate3": config},
+        {"stage": "all" if full else "fitted", "resamples": resamples, "gate3": config},
         seed=int(config["seed"]),
     )
     _record_inputs(run)
@@ -209,20 +223,34 @@ def run_fitted(resamples: int | None = None) -> Path:
         per_sample.append(per)
         verdicts[label] = gate3.verdict(scored)
     table = pd.concat(rows, ignore_index=True)
-    directory = _write(
-        run,
-        {
-            "samples": gate3.sample_table(samples),
-            "evaluations": table,
-            "per_sample": pd.concat(per_sample, ignore_index=True),
-            **fit_tables(fits),
-            "intact": intact_table(samples, fits),
-        },
-        {
-            "verdict": verdicts,
-            "fitted_params": {name: fit.params.to_dict() for name, fit in fits.items()},
-        },
-    )
+    tables = {
+        "samples": gate3.sample_table(samples),
+        "evaluations": table,
+        "per_sample": pd.concat(per_sample, ignore_index=True),
+        **fit_tables(fits),
+        "intact": intact_table(samples, fits),
+    }
+    extra: dict[str, Any] = {
+        "verdict": verdicts,
+        "fitted_params": {name: fit.params.to_dict() for name, fit in fits.items()},
+    }
+    if full:
+        refits = gate3fit.refit_all(samples)
+        refit = fit_tables(refits)
+        tables["refit"] = refit["fits"]
+        tables["refit_summary"] = refit["fit_summary"]
+        tables["refit_mechanism"] = refit["mechanism"]
+        tables["preset_check"] = gate3report.preset_check(refits)
+        sensitivity, scenario_verdicts = gate3report.sensitivity(
+            evaluations, samples, sets["fitted"], int(config["seed"])
+        )
+        tables["sensitivity"] = sensitivity
+        tables["sensitivity_verdicts"] = scenario_verdicts
+        tables["cannot_see"] = gate3report.cannot_see(parameters.preset("fitted"))
+        gate3report.figure(
+            evaluations, samples, sets["fitted"], run.directory / "gate3_primary.png"
+        )
+    directory = _write(run, tables, extra)
     print_summary(table, verdicts)
     print(f"-> {directory}")
     return directory
