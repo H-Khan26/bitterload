@@ -1,0 +1,45 @@
+{
+  "experiment": "phase3/alcalase_share_weighting",
+  "started_utc": "20261222T231235Z",
+  "git_sha": "e5d35c9fed154c88b54b30526c2e7c4788ae861d",
+  "git_dirty": false,
+  "config": {
+    "final_run": "results/phase3/gate3/20261216T005554Z-de0d7d6",
+    "resamples": 2000,
+    "grid": [
+      0.05,
+      0.1,
+      0.15,
+      0.2,
+      0.25,
+      0.3,
+      0.35,
+      0.4,
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ]
+  },
+  "config_sha256": "1615a30316022ca6c4aadc25d4d9f34af5c8e2ad8fab5f4536a815b8c2b71dea",
+  "seed": 3,
+  "datasets": {
+    "results/phase3/gate3/20261216T005554Z-de0d7d6/fitted_params.json": "83c749bf280d0293bfca11fffcf965b88f1007fd2f88a5bf71e67d93a4bcabb3",
+    "analysis/phase3/alcalase_share_weighting.py": "5488b606e4b4a084b4d8c5ab1ce3bd350d1b61ea4261889892174941c67b36af"
+  },
+  "python": "3.12.16",
+  "platform": "macOS-27.0-arm64-arm-64bit",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1"
+  }
+}
