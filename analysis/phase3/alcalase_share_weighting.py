@@ -21,7 +21,7 @@ S01.271 factors of the Butre fit (pH 8 for the two leave-one-class-out folds, pH
 classes, as committed), allocation shared, phi 0.
 
 Three fits: patatin sites (tested on the other classes), the other classes (tested on patatin),
-all classes (scored in sample; no fold is held out). Four settings each: the fit start (share
+all classes (scored in sample; no fold is held out). Three settings each: the fit start (share
 0.10, subtilisin factors 1, S01.271 from the Butre fit), the committed intensity fit, and the
 equal-weight fit. G3a is scored for the model, complete digestion and random cleavage under the
 intensity rule and the equal-weight version, with percentile lower bounds of null minus model
